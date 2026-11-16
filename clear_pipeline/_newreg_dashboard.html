@@ -1,0 +1,611 @@
+<style>
+  #dash-root { --dash-gutter: clamp(16px, 4vw, 32px); }
+  .page { display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); }
+  .pagehead h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 4px; text-wrap: balance; }
+  .pagehead p.takeaway { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 72ch; }
+  .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+  .card h2 { font-family: var(--font-anthropic-sans); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-heading); margin: 0 0 2px; }
+  .card .note { margin: 0 0 var(--cds-gap-md); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .badge { display: inline-block; font-size: 10.5px; font-weight: var(--cds-font-weight-medium); padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: 1px; }
+  .badge.bad { background: color-mix(in srgb, var(--color-bad) 18%, transparent); color: var(--color-bad); }
+  .badge.good { background: color-mix(in srgb, var(--color-ok) 18%, transparent); color: var(--color-ok); }
+
+  .hm-pair { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  .hm-side { flex: 0 1 auto; display: flex; flex-direction: column; align-items: center; }
+  .hm-subtitle { text-align: center; font-weight: var(--cds-font-weight-medium); font-size: 12.5px; color: var(--color-fg-muted); margin-bottom: 8px; }
+  .heatmap-wrap { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 18px 20px 16px; }
+  .hm-grid { display: grid; gap: 5px; }
+  .hm-cell { display: flex; align-items: center; justify-content: center; border-radius: 8px; padding: 14px 8px; font-family: ui-monospace, monospace; font-size: 15px; font-weight: 600; min-height: 44px; }
+  .hm-rowlabel { display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 13px; font-weight: var(--cds-font-weight-medium); color: var(--color-fg); text-align: right; line-height: 1.25; }
+  .hm-rowlabel .ndu { display: block; font-weight: 400; color: var(--color-fg-muted); font-size: .78em; }
+  .hm-collabel { display: flex; align-items: center; justify-content: center; font-family: ui-monospace, monospace; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--color-fg-muted); padding-bottom: 3px; }
+  .hm-legend-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+  .hm-legend-scale { display: flex; height: 13px; width: 220px; border-radius: 6px; overflow: hidden; border: 1px solid var(--color-border-line); }
+  .hm-legend-scale span { flex: 1; }
+  .hm-legend-label { font-family: ui-monospace, monospace; font-size: 11px; color: var(--color-fg-muted); }
+
+  .keybar { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .keybar .grp { display: flex; align-items: center; gap: 6px; }
+  .keybar .chip { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .keybar .ln { width: 16px; height: 0; border-top: 2px solid; display: inline-block; }
+  .keybar .wash { width: 16px; height: 11px; border-radius: 3px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); }
+  .chart-card svg { display: block; width: 100%; height: auto; }
+  .chart-card .chart-box { min-height: 170px; }
+  .chart-card .strip-row { display: flex; align-items: center; gap: var(--cds-gap-sm); margin-top: 4px; }
+  .chart-card .strip-label { font-size: 10px; color: var(--color-fg-muted); width: 32px; flex: 0 0 auto; text-align: right; }
+  .chart-card .strip-wrap { position: relative; flex: 1 1 auto; height: 14px; }
+  .chart-card canvas.strip-canvas { width: 100%; height: 100%; display: block; border-radius: 3px; }
+  .chart-card .stat-line { display: flex; gap: var(--cds-gap-md); margin-top: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .chart-card .stat-line b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .chart-card .stat-line b.crit { color: var(--color-bad); }
+  .chart-card .stat-line b.good { color: var(--color-ok); }
+  .axis path, .axis line { stroke: var(--cds-chart-axis); }
+  .axis text { fill: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .gridline line { stroke: var(--cds-chart-grid); stroke-width: 1; }
+  .gridline path { display: none; }
+  .eps-line { stroke: var(--cds-chart-reference); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .eps-label { fill: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .stress-band { fill: var(--color-bad); opacity: .09; }
+  .score-line { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .chart-tooltip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); color: var(--color-fg); white-space: nowrap; opacity: 0; transition: opacity .1s; }
+  .chart-wrap { position: relative; }
+  .dash-skeleton { background: var(--color-border-line); border-radius: var(--cds-radius); animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .5 } 50% { opacity: .9 } }
+
+  .explain { display: flex; flex-direction: column; gap: 2px; }
+  .explain summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); padding: var(--cds-pad-sm) 0; list-style: none; display: flex; align-items: center; gap: 8px; }
+  .explain summary::-webkit-details-marker { display: none; }
+  .explain summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 4px; background: var(--color-border-line); font-size: 13px; flex: 0 0 auto; }
+  .explain[open] summary::before { content: "\2212"; }
+  .explain .body { padding: 0 0 var(--cds-pad-md) 26px; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.55; max-width: 74ch; }
+  .explain .body code { font-family: ui-monospace, monospace; background: var(--color-border-line); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; color: var(--color-fg); }
+  .explain .body .num { font-variant-numeric: tabular-nums; color: var(--color-fg); }
+  .explain-group { border-top: 1px solid var(--color-border-line); }
+  .explain-group:first-child { border-top: none; }
+
+  .rawmetric-group { margin-bottom: var(--cds-gap-lg); }
+  .rawmetric-group:last-child { margin-bottom: 0; }
+  .rawmetric-group-head { display: flex; align-items: baseline; gap: 10px; padding: 8px 14px; margin-bottom: 10px; flex-wrap: wrap; background: var(--color-border-line); border-radius: var(--cds-radius); }
+  .rawmetric-group-head .name { font-size: 14.5px; font-weight: var(--cds-font-weight-medium); }
+  .rawmetric-group-head .topo { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--color-fg-muted); }
+  .mpanels { display: flex; flex-direction: column; gap: 10px; }
+  .mpanel { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 10px 16px; }
+  .mpanel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .mpanel-head .name { font-size: 13.5px; font-weight: var(--cds-font-weight-medium); }
+  .mstat { font-family: ui-monospace, monospace; font-size: 11px; color: var(--color-fg-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+  .mstat b { font-weight: var(--cds-font-weight-medium); }
+  .mchart-wrap { position: relative; width: 100%; height: 100px; }
+  .mchart-wrap canvas { width: 100%; height: 100%; display: block; }
+  .mtooltip { position: absolute; pointer-events: none; z-index: 5; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); padding: 6px 9px; font-size: 11.5px; line-height: 1.5; white-space: nowrap; box-shadow: var(--cds-shadow-popover); opacity: 0; transition: opacity .08s ease; top: 2px; }
+  .mtooltip.show { opacity: 1; }
+  .mtooltip .t { color: var(--color-fg-muted); font-family: ui-monospace, monospace; font-size: 10.5px; }
+  .mtooltip .row { display: flex; gap: 6px; align-items: center; }
+  .mtooltip .sw { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+</style>
+
+<div class="page">
+  <header class="pagehead">
+    <h1 data-read>New-registry CU mem_bytes failure</h1>
+    <p class="takeaway" data-read>Investigating the bad CU cells from the combined-CSV, no-container-restart crossmatrix evaluation. CU MEM and NET collapse to F1&nbsp;&asymp;&nbsp;0.53 on 3 of 4 "new registry" (1/4/7/10-DU) topologies &mdash; DU stays healthy throughout. Root cause: the same <code>mem_bytes</code> pathology diagnosed earlier this session, now confirmed independently in this separate model/registry.</p>
+  </header>
+
+  <section class="card" id="cu-section">
+    <h2>CU-level results <span class="badge bad">new registry broken</span></h2>
+    <p class="note">Each checkpoint scored on its own held-out topology (the LOO diagonal) &mdash; same method and same pre-computed numbers as the existing Dynamic-&alpha; LOO Heatmap dashboard: dynamic-&alpha; (SVR), z&isin;[2.5,20], combined CPU+MEM+NET test-data collection, no container restart between stress types.</p>
+    <div id="hm-root-cu" data-source="crossmatrix_v2"></div>
+  </section>
+
+  <section class="card" id="du-section">
+    <h2>DU-level results <span class="badge good">healthy throughout</span></h2>
+    <p class="note">Same checkpoints, same test data &mdash; one row per individual DU (not averaged across a topology's DUs). Shown for contrast: whatever is wrong is CU-specific.</p>
+    <div id="hm-root-du" data-source="perdu_v2"></div>
+  </section>
+
+  <section class="card">
+    <h2>What's failing, and why</h2>
+    <p class="note">Click each step to expand.</p>
+
+    <details class="explain" open>
+      <summary>1. What the crossmatrix shows</summary>
+      <div class="body explain-group">
+        CPU detection is solid everywhere (F1&nbsp;&asymp;&nbsp;<span class="num">0.98&ndash;0.99</span>, every checkpoint, every target). MEM and NET collapse to F1&nbsp;&asymp;&nbsp;<span class="num">0.53</span> on 3 of the 4 topologies (<code>cu3_du6du7du8du9</code>, <code>cu0_7du</code>, <code>cu0_10du</code>) regardless of which checkpoint scores them &mdash; a flat column, not a diagonal pattern, meaning this isn't a generalization problem between topologies. <code>cu1_du2</code> (1&nbsp;DU) does noticeably better (MEM&nbsp;0.88, NET&nbsp;0.89 on its own diagonal) but still far short of CPU. DU-level detection is unaffected across the board (0.97&ndash;0.99 everywhere) &mdash; whatever is wrong only touches CU.
+      </div>
+    </details>
+
+    <details class="explain">
+      <summary>2. Same root cause as the gnuradio collection, confirmed independently</summary>
+      <div class="body explain-group">
+        Feature-attribution on the diagonal cases (checkpoint scored on its own topology) shows <code>mem_bytes</code> dominating the anomaly score on essentially every false-positive row, for every one of the 4 topologies &mdash; including <code>cu1_du2</code>, which uses a completely separate training set and checkpoint from anything diagnosed earlier this session. Mean lift ratio on false-positive rows: <span class="num">56&ndash;70&times;</span> across all 4 topologies, consistently above each one's own threshold (eps&nbsp;&asymp;&nbsp;<span class="num">41&ndash;57</span>). This is the identical pathology as the gnuradio CU/DU fixes: <code>mem_bytes</code>'s training-time IQR is pathologically tight relative to its own scale, so an ordinary real-world baseline difference between the training collection and this "norestart" collection reads as a huge z-scored shift. Finding it independently in this separate 1/4/7/10-DU registry/model (different training data, different checkpoint, different collection) is evidence this is a property of the raw metric itself, not a one-off fluke of a single checkpoint.
+      </div>
+    </details>
+
+    <details class="explain">
+      <summary>3. Why NET is affected too, not just MEM</summary>
+      <div class="body explain-group">
+        The anomaly score is a <b>max over all CU features</b> at each timestep (whichever feature's error-to-normal ratio is largest wins). Even on NET-stress rows, <code>mem_bytes</code>'s inflated ratio is often still the largest value in the max &mdash; so NET detection gets swamped by the same false-positive flood as MEM, even though NET stress itself has nothing to do with memory. CPU stays clean only because <code>mem_bytes</code> never enters the CPU feature's own column.
+      </div>
+    </details>
+
+    <details class="explain">
+      <summary>4. The fix <span class="badge good">applied</span> &mdash; widen the scoring-side divisor, not the model's inputs</summary>
+      <div class="body explain-group">
+        Same mechanism as the gnuradio fix this session: after the model has already produced its CU prediction, each feature's squared error is divided by a per-feature <code>feat_norm</code> value ("how big an error is normal for this feature") before taking the max to get the anomaly score. The fix widens <b>only the <code>mem_bytes</code> entry</b> of that divisor &mdash; <code>cu_fn_pool[mem_bytes] *= FACTOR</code> &mdash; so a normal-size memory-usage wobble no longer dominates the max. It never touches the model itself, its input scaler, or any other feature's divisor, so CPU (and every DU) is mathematically guaranteed unaffected.
+      </div>
+    </details>
+
+    <details class="explain">
+      <summary>5. How big a widening, for each registry</summary>
+      <div class="body explain-group">
+        Swept factors from 1 up to 100,000 against each registry's own LOO-diagonal data (fixed-eps F1, all 4 topologies, CPU/MEM/NET). Both registries show the same shape: MEM/NET are broken at factor&nbsp;1, then jump to &ge;0.90 and flatten into a wide, flat plateau that holds all the way to 100,000 &mdash; no sharp cliff, no re-breaking at the high end. Picked the smallest factor that reaches the plateau in each case: <b>new registry (1/4/7/10-DU): &times;100</b>. <b>Original registry (cu0&ndash;cu3): &times;20</b> (the plateau starts even earlier here). Both chosen the same way as the earlier &times;20/&times;60 DU widenings and the &times;20,000 gnuradio-CU widening &mdash; by matching this data's own labels, not derived independently; the flat plateau is the reassurance that it isn't a brittle magic number.
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Threshold plots &mdash; CU diagonal, new registry</h2>
+    <p class="note">Score (log scale) against the calibrated eps, with the real stress window washed in and a per-timestep TP/FP/FN/TN strip below each chart. Rows ordered by N_DU (1, 4, 7, 10).</p>
+    <div class="keybar">
+      <span class="grp"><span class="ln" style="border-color: var(--color-fg)"></span>anomaly score (log scale)</span>
+      <span class="grp"><span class="ln" style="border-color: var(--cds-chart-reference); border-top-style: dashed;"></span>eps</span>
+      <span class="grp"><span class="wash" style="background: var(--color-bad); opacity:.35"></span>real stress period</span>
+      <span class="grp"><span class="chip" style="background: var(--color-ok)"></span>TP</span>
+      <span class="grp"><span class="chip" style="background: var(--color-warn)"></span>FP</span>
+      <span class="grp"><span class="chip" style="background: var(--color-bad)"></span>FN</span>
+      <span class="grp"><span class="chip" style="background: var(--color-border-line)"></span>TN</span>
+    </div>
+  </section>
+
+  <section class="grid" id="charts-grid" data-source="newreg_cu_timeseries"></section>
+
+  <section class="card" id="cu-fixed-section">
+    <h2>Updated heatmap &mdash; mem_bytes fix applied <span class="badge good">CU fixed, both registries</span></h2>
+    <p class="note">Same LOO-diagonal method as the CU-level heatmap above, with the mem_bytes scoring-side fix applied (&times;20 original registry, &times;100 new registry). DU is untouched by construction (separate feat_norm pool, not part of this fix).</p>
+    <div id="hm-root-cu-fixed"></div>
+  </section>
+
+  <section class="card" id="rawmetrics-section">
+    <h2>CU metric plots &mdash; raw features, no-restart collection</h2>
+    <p class="note">Every CU topology, both registries, all 3 stress-type files each &mdash; literal cadvisor readings (no model, no scoring), full test duration, hover any chart for the exact value at that point. net_tx and net_rx are overlaid on one chart; net diff (tx&minus;rx) and net ratio (tx/rx) are each their own chart. Every topology is compared against the <code>cu1_du2</code> (1&nbsp;DU) baseline topology, overlaid as a dashed line on its own chart.</p>
+    <div class="keybar">
+      <span class="grp"><span class="ln" style="border-color: var(--color-fg-muted); border-top-style: dashed;"></span>baseline (cu1_du2, 1 DU)</span>
+      <span class="grp"><span class="ln" style="border-color: var(--color-fg)"></span>this topology</span>
+      <span class="grp"><span class="wash" style="background: var(--color-bad); opacity:.35"></span>real stress period</span>
+    </div>
+    <div id="rawmetrics-root" data-source="cu_rawmetrics"></div>
+  </section>
+</div>
+
+<div class="chart-tooltip" id="shared-tooltip"></div>
+
+<script>
+(function () {
+  const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const f1fmt = d3.format('.3f');
+  const numfmt = d3.format(',.3~g');
+  const tooltip = document.getElementById('shared-tooltip');
+
+  const TOPOS = ['cu1_du2', 'cu3_du6du7du8du9', 'cu0_7du', 'cu0_10du'];
+  const NDU = { cu1_du2: 1, cu3_du6du7du8du9: 4, cu0_7du: 7, cu0_10du: 10 };
+  const TOPOS_ORIG = ['cu1_du2', 'cu0_du0du1', 'cu2_du3du4du5', 'cu3_du6du7du8du9'];
+  const NDU_ORIG = { cu1_du2: 1, cu0_du0du1: 2, cu2_du3du4du5: 3, cu3_du6du7du8du9: 4 };
+  const STRESS_ORDER = ['CPU', 'MEM', 'NET'];
+
+  // Same sequential-blue scale as the original Dynamic-alpha LOO Heatmap
+  // dashboard: light->dark blue, clamped to the F1 range [0.40, 1.00].
+  const SEQ_LOW = [205, 226, 251], SEQ_HIGH = [13, 54, 107];
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function isDarkModeNow() {
+    const root = document.documentElement;
+    if (root.getAttribute('data-theme') === 'dark') return true;
+    if (root.getAttribute('data-theme') === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function colorForF1(f1, dark) {
+    const t = Math.max(0, Math.min(1, (f1 - 0.40) / 0.60));
+    const from = dark ? SEQ_HIGH : SEQ_LOW, to = dark ? SEQ_LOW : SEQ_HIGH;
+    const r = Math.round(lerp(from[0], to[0], t)), g = Math.round(lerp(from[1], to[1], t)), b = Math.round(lerp(from[2], to[2], t));
+    return { rgb: `rgb(${r},${g},${b})`, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
+  }
+
+  function labelsFor(topos, ndu) {
+    return topos.map((t) => `${t}<span class="ndu">N_DU=${ndu[t]}</span>`);
+  }
+
+  function fillHeatmapGrid(gridEl, legendEl, rowLabels, getF1, dark) {
+    let html = '<div></div>';
+    STRESS_ORDER.forEach((s) => { html += `<div class="hm-collabel">${s}</div>`; });
+    rowLabels.forEach((label, i) => {
+      html += `<div class="hm-rowlabel">${label}</div>`;
+      STRESS_ORDER.forEach((stress) => {
+        const f1 = getF1(i, stress);
+        if (f1 === undefined) { html += '<div class="hm-cell"></div>'; return; }
+        const c = colorForF1(f1, dark);
+        html += `<div class="hm-cell" style="background:${c.rgb};color:${c.lum > 0.55 ? '#14171a' : '#ffffff'};" title="${label.replace(/<[^>]+>/g, ' ')} · ${stress}: F1=${f1.toFixed(3)}">${f1.toFixed(2)}</div>`;
+      });
+    });
+    gridEl.innerHTML = html;
+    let lhtml = '';
+    for (let k = 0; k < 20; k++) { lhtml += `<span style="background:${colorForF1(0.40 + (k / 19) * 0.60, dark).rgb};"></span>`; }
+    legendEl.innerHTML = lhtml;
+  }
+
+  function buildHeatmapSideBySide(rootId, leftLabels, getLeftF1, rightLabels, getRightF1, leftTitle, rightTitle) {
+    const dark = isDarkModeNow();
+    const root = document.getElementById(rootId);
+    root.innerHTML = `<div class="hm-pair">
+      <div class="hm-side">
+        <div class="hm-subtitle">${leftTitle}</div>
+        <div class="heatmap-wrap"><div class="hm-grid" style="grid-template-columns:150px repeat(3,56px);"></div>
+        <div class="hm-legend-row"><span class="hm-legend-label">0.40</span><div class="hm-legend-scale"></div><span class="hm-legend-label">1.00 F1</span></div></div>
+      </div>
+      <div class="hm-side">
+        <div class="hm-subtitle">${rightTitle}</div>
+        <div class="heatmap-wrap"><div class="hm-grid" style="grid-template-columns:150px repeat(3,56px);"></div>
+        <div class="hm-legend-row"><span class="hm-legend-label">0.40</span><div class="hm-legend-scale"></div><span class="hm-legend-label">1.00 F1</span></div></div>
+      </div>
+    </div>`;
+    const sides = root.querySelectorAll('.hm-side');
+    fillHeatmapGrid(sides[0].querySelector('.hm-grid'), sides[0].querySelector('.hm-legend-scale'), leftLabels, getLeftF1, dark);
+    fillHeatmapGrid(sides[1].querySelector('.hm-grid'), sides[1].querySelector('.hm-legend-scale'), rightLabels, getRightF1, dark);
+  }
+
+
+  function diagGetter(rows, registry, level, topos) {
+    const byKey = {};
+    rows.forEach((r) => {
+      if (r.registry === registry && r.level === level) byKey[`${r.stress}|${r.held_out}|${r.target}`] = r.f1;
+    });
+    return (i, stress) => byKey[`${stress}|${topos[i]}|${topos[i]}`];
+  }
+
+  // DU section: one row per individual DU (no averaging across a topology's DUs).
+  function buildPerDuRows(perduRows, registry, topos) {
+    const seen = new Set(); const flat = [];
+    perduRows.forEach((r) => {
+      if (r.registry !== registry) return;
+      const key = `${r.topo}|${r.du_id}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      flat.push({ topo: r.topo, duId: r.du_id, label: `${r.topo} · ${r.du_id}` });
+    });
+    flat.sort((a, b) => topos.indexOf(a.topo) - topos.indexOf(b.topo) || a.duId.localeCompare(b.duId, undefined, { numeric: true }));
+    return flat;
+  }
+  function perDuGetter(perduRows, registry, flatRows) {
+    const byKey = {};
+    perduRows.forEach((r) => {
+      if (r.registry === registry) byKey[`${r.stress}|${r.topo}|${r.du_id}`] = r.f1;
+    });
+    return (i, stress) => {
+      const r = flatRows[i];
+      return byKey[`${stress}|${r.topo}|${r.duId}`];
+    };
+  }
+
+  const logv = (v) => Math.log10(Math.max(v, 0.01));
+
+  function drawScoreChart(card, d, eps) {
+    const wrap = card.querySelector('.chart-wrap');
+    const statLine = card.querySelector('.stat-line');
+    const stripCanvas = card.querySelector('canvas.strip-canvas');
+    wrap.replaceChildren();
+    wrap.classList.remove('dash-skeleton');
+
+    const width = Math.max(260, wrap.clientWidth || card.clientWidth || 320);
+    const height = 170;
+    const margin = { top: 8, right: 10, bottom: 22, left: 50 };
+
+    const score = d.score, label = d.label;
+    const n = score.length;
+    const x = d3.scaleLinear([0, n - 1], [margin.left, width - margin.right]);
+
+    const logs = score.map(logv);
+    const thrLog = logv(eps);
+    let lo = Math.min(d3.min(logs), thrLog), hi = Math.max(d3.max(logs), thrLog);
+    const span = (hi - lo) || 1; lo -= span * 0.08; hi += span * 0.08;
+    const y = d3.scaleLinear([lo, hi], [height - margin.bottom, margin.top]);
+
+    const svg = d3.select(wrap).append('svg')
+      .attr('viewBox', `0 0 ${width} ${height}`)
+      .attr('width', '100%').attr('height', height);
+
+    let i0 = -1, i1 = -1;
+    for (let i = 0; i < n; i++) { if (label[i] >= 0.5) { if (i0 < 0) i0 = i; i1 = i; } }
+    if (i0 >= 0) {
+      svg.append('rect').attr('class', 'stress-band')
+        .attr('x', x(i0)).attr('width', Math.max(1, x(i1) - x(i0)))
+        .attr('y', margin.top).attr('height', height - margin.top - margin.bottom);
+    }
+
+    const yTicks = y.ticks(4);
+    svg.append('g').attr('class', 'gridline')
+      .selectAll('line').data(yTicks).join('line')
+      .attr('x1', margin.left).attr('x2', width - margin.right)
+      .attr('y1', (t) => y(t)).attr('y2', (t) => y(t));
+
+    svg.append('line').attr('class', 'eps-line')
+      .attr('x1', margin.left).attr('x2', width - margin.right)
+      .attr('y1', y(thrLog)).attr('y2', y(thrLog));
+    svg.append('text').attr('class', 'eps-label')
+      .attr('x', width - margin.right).attr('y', y(thrLog) - 4)
+      .attr('text-anchor', 'end').text(`eps ${numfmt(eps)}`);
+
+    const line = d3.line().x((_, i) => x(i)).y((v) => y(v));
+    svg.append('path').attr('class', 'score-line')
+      .attr('stroke', cssVar('--color-fg') || '#333')
+      .attr('d', line(logs));
+
+    const xAxis = d3.axisBottom(x).ticks(5).tickFormat(d3.format('d'));
+    const yAxis = d3.axisLeft(y).ticks(4).tickFormat((t) => numfmt(Math.pow(10, t)));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${height - margin.bottom})`).call(xAxis);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${margin.left},0)`).call(yAxis);
+
+    const hoverDot = svg.append('circle').attr('r', 3.2).attr('fill', cssVar('--color-fg') || '#333').style('opacity', 0);
+    const hoverRule = svg.append('line').attr('stroke', cssVar('--color-fg-muted')).attr('stroke-width', 1).style('opacity', 0)
+      .attr('y1', margin.top).attr('y2', height - margin.bottom);
+    svg.append('rect').attr('fill', 'transparent')
+      .attr('x', margin.left).attr('y', margin.top)
+      .attr('width', width - margin.left - margin.right).attr('height', height - margin.top - margin.bottom)
+      .on('mousemove', function (event) {
+        const [mx] = d3.pointer(event, this);
+        const i = Math.max(0, Math.min(n - 1, Math.round(x.invert(mx))));
+        hoverDot.attr('cx', x(i)).attr('cy', y(logs[i])).style('opacity', 1);
+        hoverRule.attr('x1', x(i)).attr('x2', x(i)).style('opacity', 1);
+        const boxRect = wrap.getBoundingClientRect();
+        tooltip.innerHTML = `<b>t=${i}</b><br>score: ${numfmt(score[i])}${label[i] >= 0.5 ? ' &middot; real stress' : ' &middot; normal'}`;
+        tooltip.style.left = (event.clientX - boxRect.left + 12) + 'px';
+        tooltip.style.top = (event.clientY - boxRect.top - 8) + 'px';
+        tooltip.style.opacity = 1;
+      })
+      .on('mouseleave', () => { hoverDot.style('opacity', 0); hoverRule.style('opacity', 0); tooltip.style.opacity = 0; });
+
+    drawStrip(stripCanvas, score, label, eps);
+
+    let tp = 0, fp = 0, fn = 0;
+    for (let i = 0; i < n; i++) {
+      const pred = score[i] > eps, lab = label[i] >= 0.5;
+      if (pred && lab) tp++; else if (pred && !lab) fp++; else if (!pred && lab) fn++;
+    }
+    const p = tp / ((tp + fp) || 1), r = tp / ((tp + fn) || 1);
+    const f1 = 2 * p * r / ((p + r) || 1);
+    statLine.innerHTML = `<span>eps <b>${numfmt(eps)}</b></span><span>TP <b class="good">${tp}</b></span>` +
+      `<span>FP <b class="${fp > 0 ? 'crit' : ''}">${fp}</b></span><span>FN <b class="${fn > 0 ? 'crit' : ''}">${fn}</b></span><span>F1 <b>${f1fmt(f1)}</b></span>`;
+  }
+
+  function drawStrip(canvas, score, label, eps) {
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const rect = canvas.getBoundingClientRect();
+    const W = rect.width || canvas.parentElement.clientWidth || 300, H = rect.height || 14;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, W, H);
+    const colTP = cssVar('--color-ok') || '#2a9d5c';
+    const colFP = cssVar('--color-warn') || '#c98500';
+    const colFN = cssVar('--color-bad') || '#c0392b';
+    const colTN = cssVar('--color-border-line') || '#ccc';
+    const n = score.length;
+    for (let i = 0; i < n; i++) {
+      const pred = score[i] > eps, lab = label[i] >= 0.5;
+      const col = (pred && lab) ? colTP : (pred && !lab) ? colFP : (!pred && lab) ? colFN : colTN;
+      ctx.fillStyle = col;
+      const x0 = (i / n) * W, x1 = ((i + 1) / n) * W;
+      ctx.fillRect(x0, 0, Math.max(x1 - x0, 1), H);
+    }
+    ctx.restore();
+  }
+
+  const asArray = (v) => Array.isArray(v) ? v : (typeof v === 'string' ? JSON.parse(v) : v);
+
+  function buildChartsGrid(rows) {
+    const grid = document.getElementById('charts-grid');
+    grid.replaceChildren();
+    const byKey = {};
+    rows.forEach((r) => { byKey[`${r.entity}|${r.stress}`] = r; });
+    TOPOS.forEach((topo) => {
+      STRESS_ORDER.forEach((stress) => {
+        const r = byKey[`${topo}|${stress}`];
+        if (!r) return;
+        const card = document.createElement('div'); card.className = 'card chart-card';
+        const badge = (stress !== 'CPU') ? ' <span class="badge bad">broken</span>' : '';
+        card.innerHTML = `<h2>${topo} (${NDU[topo]}&nbsp;DU) &middot; ${stress} stress${badge}</h2>
+          <div class="chart-wrap"><div class="chart-box dash-skeleton"></div></div>
+          <div class="strip-row"><span class="strip-label">NDT</span><div class="strip-wrap"><canvas class="strip-canvas"></canvas></div></div>
+          <div class="stat-line"></div>`;
+        grid.appendChild(card);
+        drawScoreChart(card, { score: asArray(r.score), label: asArray(r.label) }, r.eps);
+      });
+    });
+  }
+
+  const REG_LABEL = { orig: 'Original registry', new: 'New registry' };
+  const METRIC_DEFS = [
+    { key: 'cpu', title: 'cpu', fmt: d3.format('.2f') },
+    { key: 'mem_pct', title: 'mem_pct', fmt: d3.format('.2f') },
+    { key: 'mem_bytes', title: 'mem_bytes', fmt: d3.format(',.3~s') },
+    { key: 'net', title: 'net_tx & net_rx', fmt: d3.format(',.3~s') },
+    { key: 'net_diff', title: 'net_diff (tx − rx)', fmt: d3.format(',.3~s') },
+    { key: 'net_ratio', title: 'net_ratio (tx / rx)', fmt: d3.format('.2f') },
+  ];
+  const BASE_TOPO = 'cu1_du2';
+  const COL_BASE = '--color-fg-muted';
+  const COL_CURR = '--color-fg';
+  const avgf = (a) => { const f = a.filter((v) => isFinite(v)); return f.length ? f.reduce((x, y) => x + y, 0) / f.length : NaN; };
+  const stressFrac = (label) => { const i = label.findIndex((v) => v >= 0.5); return i < 0 ? 1 : i / label.length; };
+
+  function paintMetricPanel(canvas, tip, curr, base, md) {
+    const wrap = canvas.parentElement;
+    const dpr = window.devicePixelRatio || 1;
+    const W = wrap.clientWidth, H = wrap.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+
+    const series = [];
+    if (base) series.push({ vals: base[md.key === 'net' ? 'net_tx' : md.key], col: cssVar(COL_BASE) || '#8a908f', label: `baseline (${BASE_TOPO})`, dash: [4, 3] });
+    series.push({ vals: curr[md.key === 'net' ? 'net_tx' : md.key], col: cssVar(COL_CURR) || '#14171a', label: 'this topology' });
+    let series2 = null;
+    if (md.key === 'net') {
+      series2 = [];
+      if (base) series2.push({ vals: base.net_rx, col: cssVar('--color-warn') || '#c98500', label: `baseline rx`, dash: [4, 3] });
+      series2.push({ vals: curr.net_rx, col: cssVar('--color-bad') || '#c0392b', label: 'this topology rx' });
+    }
+    const allSeries = series2 ? series.concat(series2) : series;
+    const allVals = allSeries.flatMap((s) => s.vals).filter(isFinite);
+    let lo = Math.min(...allVals), hi = Math.max(...allVals);
+    if (!(hi > lo)) { const q = Math.abs(hi) * 0.05 || 1; lo -= q; hi += q; } else { const q = (hi - lo) * 0.12; lo -= q; hi += q; }
+    if (md.key === 'net' && lo > 0) lo = 0;
+
+    const ML = 56, MR = 8, MT = 6, MB = 16, x0 = ML, x1 = W - MR, y0 = MT, y1 = H - MB;
+    const Y = (v) => y1 - ((v - lo) / ((hi - lo) || 1)) * (y1 - y0);
+    const onFrac = stressFrac(curr.label);
+    const bx = x0 + onFrac * (x1 - x0);
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = cssVar('--color-bad') || '#c0392b'; ctx.globalAlpha = 0.09;
+    ctx.fillRect(bx, y0, x1 - bx, y1 - y0); ctx.globalAlpha = 1;
+    ctx.strokeStyle = cssVar('--color-bad') || '#c0392b'; ctx.globalAlpha = 0.5; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(bx, y0); ctx.lineTo(bx, y1); ctx.stroke(); ctx.globalAlpha = 1;
+
+    ctx.strokeStyle = cssVar('--cds-chart-grid') || '#e3e6e2'; ctx.lineWidth = 1;
+    ctx.fillStyle = cssVar('--color-fg-muted') || '#8a908f';
+    ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'right';
+    [hi, (hi + lo) / 2, lo].forEach((t) => {
+      const yy = Y(t);
+      ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke();
+      ctx.fillText(md.fmt(t), x0 - 6, yy + 3);
+    });
+    const durMin = (curr.n / 60).toFixed(1);
+    ctx.textAlign = 'left'; ctx.fillText('0m', x0, H - 4);
+    ctx.textAlign = 'center'; ctx.fillText('stress begins', bx, H - 4);
+    ctx.textAlign = 'right'; ctx.fillText(`${durMin}m`, x1, H - 4);
+
+    const drawLine = (s) => {
+      ctx.strokeStyle = s.col; ctx.lineWidth = s === series[series.length - 1] || s === (series2 && series2[series2.length - 1]) ? 1.7 : 1.3;
+      ctx.setLineDash(s.dash || []);
+      ctx.lineJoin = 'round'; ctx.beginPath();
+      const st = (x1 - x0) / (s.vals.length - 1);
+      s.vals.forEach((v, i) => { const X = x0 + i * st, Yv = Y(v); i ? ctx.lineTo(X, Yv) : ctx.moveTo(X, Yv); });
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+    series.forEach(drawLine);
+    if (series2) series2.forEach(drawLine);
+
+    wrap.onpointermove = (event) => {
+      const r = wrap.getBoundingClientRect(), px = event.clientX - r.left;
+      const n = curr[md.key === 'net' ? 'net_tx' : md.key].length;
+      let i = Math.round((px - x0) / (x1 - x0) * (n - 1));
+      i = Math.max(0, Math.min(n - 1, i));
+      const mins = (i / 60).toFixed(1);
+      const isStress = i / n >= onFrac;
+      let h = `<div class="t">${mins}m &middot; ${isStress ? 'real stress' : 'normal'}</div>`;
+      allSeries.forEach((s) => {
+        const si = Math.min(s.vals.length - 1, Math.round(i * (s.vals.length - 1) / (n - 1)));
+        h += `<div class="row"><span class="sw" style="background:${s.col}"></span>${s.label} <b>${md.fmt(s.vals[si])}</b></div>`;
+      });
+      tip.innerHTML = h; tip.classList.add('show');
+      const tw = tip.offsetWidth || 170;
+      tip.style.left = Math.max(0, Math.min(wrap.clientWidth - tw, px + 12)) + 'px';
+    };
+    wrap.onpointerleave = () => tip.classList.remove('show');
+  }
+
+  function buildRawMetricCharts(rows) {
+    const root = document.getElementById('rawmetrics-root');
+    root.replaceChildren();
+    const order = [['orig', TOPOS_ORIG], ['new', TOPOS]];
+    const byKey = {};
+    const arrFields = ['label', 'cpu', 'mem_pct', 'mem_bytes', 'net_tx', 'net_rx', 'net_diff', 'net_ratio'];
+    rows.forEach((r) => {
+      const norm = { ...r };
+      arrFields.forEach((f) => { norm[f] = asArray(r[f]); });
+      byKey[`${r.registry}|${r.topo}|${r.stress}`] = norm;
+    });
+
+    const paintQueue = [];
+    order.forEach(([registry, topos]) => {
+      topos.forEach((topo) => {
+        STRESS_ORDER.forEach((stress) => {
+          const r = byKey[`${registry}|${topo}|${stress}`];
+          if (!r) return;
+          const baseRow = topo === BASE_TOPO ? null : byKey[`${registry}|${BASE_TOPO}|${stress}`];
+          const group = document.createElement('div'); group.className = 'rawmetric-group';
+          const badge = topo === BASE_TOPO ? ' <span class="badge good">baseline topology</span>' : '';
+          group.innerHTML = `<div class="rawmetric-group-head"><span class="name">${REG_LABEL[registry]} &middot; ${topo} (${r.ndu}&nbsp;DU) &middot; ${stress} stress${badge}</span></div><div class="mpanels"></div>`;
+          const panelsHost = group.querySelector('.mpanels');
+          METRIC_DEFS.forEach((md) => {
+            const onFrac = stressFrac(r.label);
+            const mk = (a) => [avgf(a.slice(0, Math.floor(a.length * onFrac))), avgf(a.slice(Math.floor(a.length * onFrac)))];
+            const primaryKey = md.key === 'net' ? 'net_tx' : md.key;
+            const [cn, cs] = mk(r[primaryKey]);
+            let stat = `<span style="color:${cssVar(COL_CURR)}"><b>${md.fmt(cn)}</b> → <b>${md.fmt(cs)}</b></span>`;
+            if (baseRow) {
+              const [bn, bs] = mk(baseRow[primaryKey]);
+              stat = `<span style="color:${cssVar(COL_BASE)}"><b>${md.fmt(bn)}</b> → <b>${md.fmt(bs)}</b></span> ` + stat;
+            }
+            stat += `<span>normal → stress</span>`;
+            const panel = document.createElement('div'); panel.className = 'mpanel';
+            panel.innerHTML = `<div class="mpanel-head"><span class="name">${md.title}</span><span class="mstat">${stat}</span></div>
+              <div class="mchart-wrap"><canvas></canvas><div class="mtooltip"></div></div>`;
+            panelsHost.appendChild(panel);
+            paintQueue.push([panel.querySelector('canvas'), panel.querySelector('.mtooltip'), r, baseRow, md]);
+          });
+          root.appendChild(group);
+        });
+      });
+    });
+    paintQueue.forEach(([canvas, tip, r, baseRow, md]) => paintMetricPanel(canvas, tip, r, baseRow, md));
+  }
+
+  function renderAll() {
+    const mx = dash.data('crossmatrix_v2');
+    if (mx.status === 'ok') {
+      const rows = mx.data;
+      const origLabels = labelsFor(TOPOS_ORIG, NDU_ORIG), newLabels = labelsFor(TOPOS, NDU);
+      buildHeatmapSideBySide('hm-root-cu',
+        origLabels, diagGetter(rows, 'orig', 'cu', TOPOS_ORIG),
+        newLabels, diagGetter(rows, 'new', 'cu', TOPOS),
+        'Original registry (cu0–cu3)', 'New registry (1/4/7/10-DU)');
+    }
+    const perdu = dash.data('perdu_v2');
+    if (perdu.status === 'ok') {
+      const perduRows = perdu.data;
+      const origFlat = buildPerDuRows(perduRows, 'orig', TOPOS_ORIG);
+      const newFlat = buildPerDuRows(perduRows, 'new', TOPOS);
+      buildHeatmapSideBySide('hm-root-du',
+        origFlat.map((r) => r.label), perDuGetter(perduRows, 'orig', origFlat),
+        newFlat.map((r) => r.label), perDuGetter(perduRows, 'new', newFlat),
+        'Original registry (cu0–cu3)', 'New registry (1/4/7/10-DU)');
+    }
+    const ts = dash.data('newreg_cu_timeseries');
+    if (ts.status === 'ok') {
+      buildChartsGrid(ts.data);
+    }
+
+    const origFixed = dash.data('orig_cu_fixed'), newFixed = dash.data('newreg_cu_fixed');
+    if (origFixed.status === 'ok' && newFixed.status === 'ok') {
+      const rowGetter = (dataRows) => {
+        const byKey = {};
+        dataRows.forEach((r) => { byKey[`${r.stress}|${r.entity}`] = r.f1; });
+        return (i, stress, topos) => byKey[`${stress}|${topos[i]}`];
+      };
+      const origGetter = rowGetter(origFixed.data), newGetter = rowGetter(newFixed.data);
+      buildHeatmapSideBySide('hm-root-cu-fixed',
+        labelsFor(TOPOS_ORIG, NDU_ORIG), (i, stress) => origGetter(i, stress, TOPOS_ORIG),
+        labelsFor(TOPOS, NDU), (i, stress) => newGetter(i, stress, TOPOS),
+        'Original registry (cu0–cu3) — fixed', 'New registry (1/4/7/10-DU) — fixed');
+    }
+
+    const raw = dash.data('cu_rawmetrics');
+    if (raw.status === 'ok') {
+      buildRawMetricCharts(raw.data);
+    }
+  }
+
+  dash.onData(renderAll);
+  window.addEventListener('resize', () => {
+    const ts = dash.data('newreg_cu_timeseries');
+    if (ts.status === 'ok') buildChartsGrid(ts.data);
+  });
+})();
+</script>

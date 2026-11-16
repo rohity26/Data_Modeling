@@ -1,0 +1,62 @@
+{
+ "ckpt": "cu0_10du",
+ "train_topos": [
+  "cu1_du2",
+  "cu3_du6du7du8du9",
+  "cu0_7du"
+ ],
+ "cu_eps": 45.28125223403583,
+ "cu_mu": 4.054819125517666,
+ "cu_sigma": 18.11918729901808,
+ "note": "RECOVERY-phase rows scored (kept in sequence for correct windowing/EWMA) but EXCLUDED from the F1/TP/FP/FN count.",
+ "cu": {
+  "CPU": {
+   "f1": {
+    "tp": 242,
+    "fp": 7,
+    "fn": 0,
+    "f1": 0.9857433803514836
+   },
+   "f1_including_recovery_rows": {
+    "tp": 242,
+    "fp": 144,
+    "fn": 0,
+    "f1": 0.7707006364665099
+   },
+   "n_total": 808,
+   "n_recovery_excluded": 144
+  },
+  "MEM": {
+   "f1": {
+    "tp": 236,
+    "fp": 392,
+    "fn": 0,
+    "f1": 0.5462962958979553
+   },
+   "f1_including_recovery_rows": {
+    "tp": 236,
+    "fp": 534,
+    "fn": 0,
+    "f1": 0.4691848902960132
+   },
+   "n_total": 788,
+   "n_recovery_excluded": 142
+  },
+  "NET": {
+   "f1": {
+    "tp": 233,
+    "fp": 342,
+    "fn": 0,
+    "f1": 0.5767326728554768
+   },
+   "f1_including_recovery_rows": {
+    "tp": 233,
+    "fp": 475,
+    "fn": 0,
+    "f1": 0.4952178529738526
+   },
+   "n_total": 774,
+   "n_recovery_excluded": 139
+  }
+ }
+}

@@ -1,0 +1,50 @@
+
+===============================================================================================
+1) LOO -- orig-registry cu1-4, own held-out topology, test_csv_dl_udp_2iface, beta1+NDT+SVR
+===============================================================================================
+  cu1 (cu1_du2) cu_eps=43.98: CPU=0.996, MEM=0.996, NET=0.921
+  cu2 (cu0_du0du1) cu_eps=40.69: CPU=0.994, MEM=0.991, NET=0.942
+  cu3 (cu2_du3du4du5) cu_eps=37.06: CPU=0.994, MEM=0.996, NET=0.945
+  cu4 (cu3_du6du7du8du9) cu_eps=39.73: CPU=0.994, MEM=0.995, NET=0.966
+
+===============================================================================================
+2) LOO -- new-registry cu1,4,7,10, own held-out topology, test_csv_dl_udp_2iface, beta1+NDT+SVR
+===============================================================================================
+  cu1_du2 cu_eps=56.96: CPU=0.996, MEM=0.996, NET=0.740
+  cu3_du6du7du8du9 cu_eps=44.93: CPU=0.994, MEM=0.991, NET=0.968
+  cu0_7du cu_eps=40.71: CPU=0.536, MEM=0.538, NET=0.540
+  cu0_10du cu_eps=45.28: CPU=0.536, MEM=0.538, NET=0.540
+
+===============================================================================================
+3) Small->Big -- orig-registry cu1-4 -> cu0_7du / cu0_10du, test_csv_dl_udp_2iface, beta1+NDT+SVR
+===============================================================================================
+  ckpt=cu1 (cu1_du2):
+    -> cu0_7du: CPU=0.536, MEM=0.538, NET=0.540
+    -> cu0_10du: CPU=0.536, MEM=0.538, NET=0.540
+  ckpt=cu2 (cu0_du0du1):
+    -> cu0_7du: CPU=0.536, MEM=0.538, NET=0.540
+    -> cu0_10du: CPU=0.536, MEM=0.538, NET=0.540
+  ckpt=cu3 (cu2_du3du4du5):
+    -> cu0_7du: CPU=0.536, MEM=0.538, NET=0.540
+    -> cu0_10du: CPU=0.536, MEM=0.538, NET=0.540
+  ckpt=cu4 (cu3_du6du7du8du9):
+    -> cu0_7du: CPU=0.536, MEM=0.538, NET=0.540
+    -> cu0_10du: CPU=0.536, MEM=0.538, NET=0.540
+
+===============================================================================================
+4) Big->Small -- new-registry cu1,4,7,10 -> cu0_du0du1 / cu2_du3du4du5, test_csv_dl_udp_2iface, beta1+NDT+SVR
+===============================================================================================
+  ckpt=cu1_du2:
+    -> cu0_du0du1: CPU=0.994, MEM=0.991, NET=0.994
+    -> cu2_du3du4du5: CPU=0.994, MEM=0.996, NET=0.845
+  ckpt=cu3_du6du7du8du9:
+    -> cu0_du0du1: CPU=0.994, MEM=0.991, NET=0.981
+    -> cu2_du3du4du5: CPU=0.994, MEM=0.996, NET=0.967
+  ckpt=cu0_7du:
+    -> cu0_du0du1: CPU=0.987, MEM=0.989, NET=0.959
+    -> cu2_du3du4du5: CPU=0.984, MEM=0.986, NET=0.935
+  ckpt=cu0_10du:
+    -> cu0_du0du1: CPU=0.987, MEM=0.987, NET=0.977
+    -> cu2_du3du4du5: CPU=0.986, MEM=0.988, NET=0.963
+
+ALL DONE -- saved eval_2iface_old_full_matrix_results.json

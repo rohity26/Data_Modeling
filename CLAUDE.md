@@ -1,0 +1,181 @@
+# Project: O-RAN/Topaz CU-NET/CPU/MEM anomaly detection
+
+**Read this first in any new session.** It is the durable index — it points at
+the files that hold the actual facts (code, logs, dashboards) rather than
+duplicating them, so it won't go stale as fast as a wall of prose would.
+
+User: cs26mtech02007@iith.ac.in. GitHub: `rohity26/Data_Modeling`.
+
+## Where things live
+
+- Main work dir: `clear_pipeline/` (almost everything happens here).
+- `src/` — shared modules (`preprocess.py`, `model_calibrated.py`, `model.py`,
+  `scoring.py`, `ndt_threshold.py`, `build_dataset.py`,
+  `build_dataset_1_4_7_10.py`). **Convention: never modify these, only import
+  from them.** All per-checkpoint fixes live in the `eval_*.py` scripts
+  instead (see below).
+- `clear_pipeline/eval_results_log.jsonl` — **append-only history of every
+  evaluation run.** Check this before starting new evaluation work (to avoid
+  redoing something already done), and append an entry after every eval
+  (`ts`, `script`, `desc`, `results`/`results_file`/`results_summary`). This
+  is the single most important file for reconstructing "what have we already
+  found."
+- `eval_gnuradio_1cu{1,2,3,4}du.py`, `eval_broker_1cu1du.py` — one script per
+  test collection/checkpoint. Each has the current best-known fix (feat_norm
+  widening factors) **baked in as constants at the top** — read the script
+  itself for the authoritative current fix, don't trust a chat summary.
+- Dashboards (Claude Artifacts, user-owned, private):
+  - `https://claude.ai/artifact/9is3dqwJXpFqEc39DUhsGv` — "New-registry CU
+    mem_bytes failure" (orig vs new registry CU/DU heatmaps, raw metric
+    plots).
+  - `https://claude.ai/artifact/JEnFPWGNFSFh5dzHZ2puDR` — "Gnuradio
+    1CU1DU/2DU/3DU/4DU evaluation" (per-checkpoint collapse + fix story,
+    heatmaps, threshold plots).
+- `DATASET_CONTEXT_VARUE.md` (repo root) — detailed provenance/schema doc for
+  the "varying UEs per DU" test collection (the `test_csv_gnuradio_*` dirs
+  are this dataset — same data, "gnuradio" is just this session's working
+  name for it). Explains the **cell-count-scales-CPU/MEM artifact** that is
+  the real mechanism behind most of the collapses found so far — read §4c
+  before assuming a collapse is a pure threshold bug.
+
+## Core architecture facts (don't re-derive by re-reading code every time)
+
+- Model: joint multi-key attention over CU + all DUs in **one forward pass**
+  (`cu_hat, du_hat = model(cu_t, du_t)`). Changing one entity's model *input*
+  can corrupt another entity's prediction — this is why every fix so far
+  touches only the post-inference scoring-side `feat_norm` divisor, never the
+  model or its input scaler.
+- Scoring formula:
+  - `sqerr[row,feat] = (pred - actual)**2`
+  - `feat_norm[feat] = max(mean_over_calib_normal_rows(sqerr[feat]), floor)`
+    where `floor = max(0.1 * median(feat_norm), 1e-6)`
+    (`src/model_calibrated.py: feat_norm_calibrated`)
+  - `anomaly_score[row] = max_over_feat( sqerr[row,feat] / feat_norm[feat] )`
+    (`src/scoring.py: lift_score`)
+  - Threshold `eps = mu + z*sigma` from NDT calibration
+    (`ndt_threshold.py: select_threshold`), swept `z in [2.5, 20]` step 0.5.
+  - A "widen feat_norm[X] by factor F" fix = **multiply the divisor by F**,
+    which *shrinks* that feature's contribution to the max-pool (it does NOT
+    multiply the anomaly score up).
+- Constants: `WINDOW_LEN=64`, `COLD_START_K=64`, `CAL_FRAC=0.2`,
+  `Z_VALUES=np.arange(2.5,20.01,0.5)`, `BASE_ALPHA=0.05`.
+- Feature order: CU = cpu(0), mem_pct(1), mem_bytes(2), net_tx(3), net_rx(4),
+  net_tx-rx(5,derived), net_tx/rx(6,derived). DU = cpu(0), mem_pct(1),
+  mem_bytes(2), fs_writes(3), net_tx(4), net_rx(5), 22 radio fields(6-27),
+  net_tx-rx(28,derived), net_tx/rx(29,derived).
+- Two topology registries exist — **don't mix them up**:
+  - *Original* (`build_dataset.py`): `cu1_du2`(1DU), `cu0_du0du1`(2DU),
+    `cu2_du3du4du5`(3DU), `cu3_du6du7du8du9`(4DU). Uses named cu/du ids
+    (srscu1/2/3, srsdu2-9).
+  - *New* (`build_dataset_1_4_7_10.py`): `cu1_du2`(1DU), `cu3_du6du7du8du9`
+    (4DU), `cu0_7du`(7DU), `cu0_10du`(10DU). Uses generic srscu0/srsdu0..N-1.
+  - Gnuradio/varying-UE collections use **generic** srscu0/srsdu0..N-1 naming
+    regardless of which registry's checkpoint is being evaluated against
+    them — the checkpoint's own `cu_id`/`du_ids` get overridden to match.
+
+## Found-so-far pattern (see eval_results_log.jsonl for exact numbers)
+
+Every checkpoint tried against a gnuradio/varying-UE/broker test collection
+has shown the same shape of failure: CU and/or some DUs collapse to
+F1≈0.53 (near-chance) on MEM/NET due to one or two mem-related features
+(`mem_bytes`, sometimes also `mem_pct`) whose test-time value sits only
+slightly outside the training distribution but **wildly outside the model's
+learned tolerance** (because that tolerance/`feat_norm` was pathologically
+tiny on near-constant training features). Widening that feature's
+`feat_norm` by an empirically-swept factor fixes it, checkpoint by
+checkpoint — factors differ per checkpoint/entity (see each `eval_*.py`'s
+constants).
+
+**Status as of 2026-11-01: the feat_norm-widening approach is REJECTED by
+the user as not an acceptable fix** — it's a patch/diagnostic only, never
+present it as a solution. Root cause for the CU `mem_bytes` collapse on
+no-restart collections (cu7/cu10 new-registry, confirmed independently by
+the person running the testbed/collection, cross-checked numerically and
+agreed):
+- The `mem_bytes` column is `container_memory_usage_bytes - container_memory_cache`
+  (cache-subtracted by construction) — it is **anonymous/RSS memory, not
+  page cache**. (Earlier "no restart = no cache reset" framing was WRONG —
+  corrected here.)
+- **CPU stress specifically** leaves a small (~1.2 MB) permanent anonymous-memory
+  residue (glibc/heap growth srsRAN never returns to the OS) that persists
+  for many hours until the container is restarted. MEM stress (`stress-ng
+  --vm-bytes`) leaves a much larger (~10 MB) residue that fully clears
+  within the few-minute inter-file gap. NET stress leaves ~nothing.
+- Collection run order is stress-major (all CPU files, then all MEM, then
+  all NET) and restart-free within a topology's 3 files — so each entity's
+  **CPU file is collected before any CPU-stress residue exists**, while its
+  MEM/NET files are collected *after*, inheriting the CPU residue. This is
+  why CPU detection is always clean (F1≈0.99) and MEM/NET collapse
+  (F1≈0.53) on no-restart collections — it's a collection-order artifact,
+  not an inherent asymmetry in detectability. (Falsifiable: reversing file
+  order should move the failure onto CPU instead.)
+- The model's `mem_bytes` tolerance (`feat_norm`) and input-scaler IQR were
+  both calibrated on training data where this residue never appears (IQR ≈
+  0.228 MB), so even this small, real, physically-tiny residue reads as
+  ~47x the model's tolerance and ~6.8 scaled-IQR-units away from anything
+  trained on — confirmed directly from the frozen checkpoint's own
+  predictions (model keeps predicting ~2.5 scaled units while actual sits
+  at ~6.3-8.0, for hundreds of consecutive NORMAL rows).
+- Verified this reproduces on a **second, independent, freshly-collected**
+  CU-recovery dataset (`test_csv_cu_recovery_1cu10du_11gb`) — same ~1.2-1.3MB
+  step-up pattern, not a one-off.
+- Restart-between-files collections (`test_csv_1cu{7,10}du_11gb_all`) never
+  show this because the container is torn down and rebuilt before each
+  file, so the residue never accumulates — confirmed via direct F1 (0.978-0.998
+  across CU+all DUs, no fix needed at all) and via raw `mem_bytes` staying
+  flat across CPU/MEM/NET files (unlike the ~1.2MB step-up in no-restart).
+- **Known collection-parameter difference to account for before re-testing
+  CU NET**: the newer cu_recovery collections use a higher NET-loss
+  injection (~4.4-4.8%) than the older norestart collections (~2.5%) —
+  produces a 24% tx drop vs 2.4% at cu10. CU NET detection may score very
+  differently (possibly much better) on the newer collections for this
+  reason alone, independent of the mem_bytes issue.
+- **Falsifiable prediction CONFIRMED (2026-11-01)**: user collected 4 new
+  no-restart collections with the stress file order reversed
+  (`test_csv_cu_reorder_1cu{1,4,7,10}du_11gb` — confirmed via each file's own
+  Timestamp column to have been collected NET -> MEM -> CPU, the mirror of
+  the usual CPU -> MEM -> NET order; filenames are still CPU/MEM/NET-labelled
+  as always). Evaluated with no fix, no detrending
+  (`eval_cu_reorder_nofix.py`): the failure **moved onto CPU** (now collected
+  last) — F1 drops to 0.53-0.76 across all 4 topologies — while MEM and NET
+  (now collected first/second) **recovered** to F1 0.98-1.00. This is the
+  mirror image of the original-order result (CPU clean ~0.98-0.99, MEM/NET
+  collapsed ~0.53). Strong, independent, pre-registered-prediction
+  confirmation that this is a pure **collection-order artifact**: whichever
+  stress type's file is collected LAST inherits the accumulated
+  anonymous-memory residue from the stress(es) run before it and collapses,
+  regardless of which stress type it is. Logged ts 2026-11-01T06:00:00.
+- **Candidate fix found and tested (2026-11-01, NOT YET CONFIRMED ACCEPTED
+  by user as final)**: instead of widening `feat_norm` (REJECTED, see above),
+  subtract a **flat common offset of 1.2 MB** from the raw `mem_bytes` column
+  of the MEM and NET stress files only (CPU files untouched), same value for
+  every topology (not a per-topology measured offset — user explicitly asked
+  for one shared constant). Tested with NO feat_norm widening anywhere on all
+  4 new-registry topologies' no-restart collections
+  (`eval_detrend_mem_bytes_norestart.py`): MEM/NET F1 jumps from ~0.53-0.88 up
+  to 0.97-0.995, matching CPU's own quality, with 0-6 false positives.
+  This is a direct correction of the measured confound rather than a
+  tolerance hack, but it's still an empirically-derived constant — whether
+  this satisfies the user's objection to the feat_norm-widening approach has
+  not yet been explicitly discussed/confirmed with them.
+- **Not yet solved**: whether the testbed/collection side should instead fix
+  this upstream (restart between files, randomize file order, or an explicit
+  allocator-trim step after CPU stress) rather than correcting it
+  downstream in the eval pipeline — open question raised to the person
+  running the testbed, response not yet received as of this writing.
+
+**1CU4DU checkpoint (`cu3_du6du7du8du9`, 4-DU)**: initial broken result
+established (CU + DU1/DU2/DU3 collapse, DU0 already clean) and plotted to
+the dashboard, but **no fix/sweep has been run yet** — do the feature
+attribution first (check `mem_pct` as well as `mem_bytes`, per the 1CU3DU
+precedent) before sweeping.
+
+## Working conventions
+
+- Check `eval_results_log.jsonl` before starting new eval work; append after.
+- Never modify `src/`; put fixes/constants in the `eval_*.py` script instead.
+- User has given standing blanket approval for all tool calls/commands in
+  this project — don't ask for permission or narrate "waiting for approval"
+  check-ins. Still pause for genuinely destructive/irreversible git ops or
+  real ambiguity about *what* to build.
+- Only commit to git when the user explicitly asks.

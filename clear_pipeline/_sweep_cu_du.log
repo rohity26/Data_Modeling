@@ -1,0 +1,23 @@
+=== CU factor sweep (DU untouched by construction) ===
+[CU] factor=      1  eps=   40.69  1du-CPU:F1=0.998(fp=0) 1du-MEM:F1=0.997(fp=0) 1du-NET:F1=0.979(fp=0) 2du-CPU:F1=0.529(fp=535) 2du-MEM:F1=0.529(fp=535) 2du-NET:F1=0.526(fp=537) 
+[CU] factor=     20  eps=   41.07  1du-CPU:F1=0.995(fp=0) 1du-MEM:F1=0.997(fp=0) 1du-NET:F1=0.978(fp=0) 2du-CPU:F1=0.529(fp=535) 2du-MEM:F1=0.529(fp=535) 2du-NET:F1=0.526(fp=537) 
+[CU] factor=     50  eps=   41.07  1du-CPU:F1=0.995(fp=0) 1du-MEM:F1=0.997(fp=0) 1du-NET:F1=0.978(fp=0) 2du-CPU:F1=0.529(fp=535) 2du-MEM:F1=0.529(fp=535) 2du-NET:F1=0.526(fp=537) 
+[CU] factor=    100  eps=   41.07  1du-CPU:F1=0.995(fp=0) 1du-MEM:F1=0.997(fp=0) 1du-NET:F1=0.978(fp=0) 2du-CPU:F1=0.529(fp=535) 2du-MEM:F1=0.529(fp=535) 2du-NET:F1=0.526(fp=537) 
+[CU] factor=    200  eps=   41.07  1du-CPU:F1=0.995(fp=0) 1du-MEM:F1=0.997(fp=0) 1du-NET:F1=0.978(fp=0) 2du-CPU:F1=0.529(fp=535) 2du-MEM:F1=0.529(fp=535) 2du-NET:F1=0.526(fp=537) 
+[CU] factor=    500  eps=   41.07  1du-CPU:F1=0.995(fp=0) 1du-MEM:F1=0.997(fp=0) 1du-NET:F1=0.978(fp=0) 2du-CPU:F1=0.529(fp=535) 2du-MEM:F1=0.529(fp=535) 2du-NET:F1=0.526(fp=537) 
+[CU] factor=   1000  eps=   41.07  1du-CPU:F1=0.995(fp=0) 1du-MEM:F1=0.997(fp=0) 1du-NET:F1=0.978(fp=0) 2du-CPU:F1=0.529(fp=535) 2du-MEM:F1=0.529(fp=535) 2du-NET:F1=0.526(fp=537) 
+[CU] factor=   5000  eps=   41.07  1du-CPU:F1=0.995(fp=0) 1du-MEM:F1=0.997(fp=0) 1du-NET:F1=0.978(fp=0) 2du-CPU:F1=0.529(fp=535) 2du-MEM:F1=0.529(fp=535) 2du-NET:F1=0.526(fp=537) 
+[CU] factor=  20000  eps=   41.07  1du-CPU:F1=0.995(fp=0) 1du-MEM:F1=0.995(fp=0) 1du-NET:F1=0.978(fp=0) 2du-CPU:F1=0.995(fp=0) 2du-MEM:F1=0.997(fp=0) 2du-NET:F1=0.986(fp=0) 
+[CU] factor= 100000  eps=   41.07  1du-CPU:F1=0.995(fp=0) 1du-MEM:F1=0.993(fp=0) 1du-NET:F1=0.978(fp=0) 2du-CPU:F1=0.995(fp=0) 2du-MEM:F1=0.993(fp=0) 2du-NET:F1=0.986(fp=0) 
+
+=== DU factor sweep (shared across DU0+DU1; CU untouched by construction) ===
+[DU] factor=      1  eps=  154.32  1du-DU0-CPU:F1=0.529(fp=535) 1du-DU0-MEM:F1=0.529(fp=535) 1du-DU0-NET:F1=0.526(fp=537) 2du-DU0-CPU:F1=0.529(fp=535) 2du-DU0-MEM:F1=0.529(fp=535) 2du-DU0-NET:F1=0.526(fp=537) DU1-CPU:F1=0.529(fp=535) DU1-MEM:F1=0.529(fp=535) DU1-NET:F1=0.526(fp=537) 
+[DU] factor=     20  eps=  151.56  1du-DU0-CPU:F1=0.974(fp=0) 1du-DU0-MEM:F1=0.997(fp=0) 1du-DU0-NET:F1=0.997(fp=0) 2du-DU0-CPU:F1=0.978(fp=0) 2du-DU0-MEM:F1=0.997(fp=0) 2du-DU0-NET:F1=0.998(fp=0) DU1-CPU:F1=0.529(fp=535) DU1-MEM:F1=0.529(fp=535) DU1-NET:F1=0.526(fp=537) 
+[DU] factor=     40  eps=  151.56  1du-DU0-CPU:F1=0.967(fp=0) 1du-DU0-MEM:F1=0.997(fp=0) 1du-DU0-NET:F1=0.997(fp=0) 2du-DU0-CPU:F1=0.967(fp=0) 2du-DU0-MEM:F1=0.997(fp=0) 2du-DU0-NET:F1=0.998(fp=0) DU1-CPU:F1=0.529(fp=535) DU1-MEM:F1=0.529(fp=535) DU1-NET:F1=0.526(fp=537) 
+[DU] factor=     60  eps=  151.56  1du-DU0-CPU:F1=0.967(fp=0) 1du-DU0-MEM:F1=0.997(fp=0) 1du-DU0-NET:F1=0.997(fp=0) 2du-DU0-CPU:F1=0.964(fp=0) 2du-DU0-MEM:F1=0.997(fp=0) 2du-DU0-NET:F1=0.998(fp=0) DU1-CPU:F1=0.995(fp=0) DU1-MEM:F1=0.997(fp=0) DU1-NET:F1=0.995(fp=0) 
+[DU] factor=     80  eps=  151.56  1du-DU0-CPU:F1=0.967(fp=0) 1du-DU0-MEM:F1=0.997(fp=0) 1du-DU0-NET:F1=0.997(fp=0) 2du-DU0-CPU:F1=0.964(fp=0) 2du-DU0-MEM:F1=0.997(fp=0) 2du-DU0-NET:F1=0.998(fp=0) DU1-CPU:F1=0.985(fp=0) DU1-MEM:F1=0.997(fp=0) DU1-NET:F1=0.992(fp=0) 
+[DU] factor=    100  eps=  151.56  1du-DU0-CPU:F1=0.967(fp=0) 1du-DU0-MEM:F1=0.997(fp=0) 1du-DU0-NET:F1=0.997(fp=0) 2du-DU0-CPU:F1=0.964(fp=0) 2du-DU0-MEM:F1=0.997(fp=0) 2du-DU0-NET:F1=0.998(fp=0) DU1-CPU:F1=0.980(fp=0) DU1-MEM:F1=0.997(fp=0) DU1-NET:F1=0.992(fp=0) 
+[DU] factor=    150  eps=  151.56  1du-DU0-CPU:F1=0.967(fp=0) 1du-DU0-MEM:F1=0.997(fp=0) 1du-DU0-NET:F1=0.997(fp=0) 2du-DU0-CPU:F1=0.964(fp=0) 2du-DU0-MEM:F1=0.997(fp=0) 2du-DU0-NET:F1=0.998(fp=0) DU1-CPU:F1=0.974(fp=0) DU1-MEM:F1=0.997(fp=0) DU1-NET:F1=0.992(fp=0) 
+[DU] factor=    200  eps=  151.56  1du-DU0-CPU:F1=0.967(fp=0) 1du-DU0-MEM:F1=0.997(fp=0) 1du-DU0-NET:F1=0.997(fp=0) 2du-DU0-CPU:F1=0.962(fp=0) 2du-DU0-MEM:F1=0.997(fp=0) 2du-DU0-NET:F1=0.998(fp=0) DU1-CPU:F1=0.973(fp=0) DU1-MEM:F1=0.997(fp=0) DU1-NET:F1=0.992(fp=0) 
+
+DONE

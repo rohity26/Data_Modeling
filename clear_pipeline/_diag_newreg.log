@@ -1,0 +1,72 @@
+
+==========================================================================================
+Checkpoint (diagonal): cu1_du2  N_DU=1  train=['cu3_du6du7du8du9', 'cu0_7du', 'cu0_10du']
+==========================================================================================
+  cu_eps=56.96
+  [cu1_du2 CU CPU] n=835 stress_rows=300 flagged_total=313 tp=298 fp=15 fn=2
+    argmax during STRESS rows: cpu=299/300, mem_bytes=1/300
+    argmax during FALSE-POSITIVE rows: net_tx-rx=13/15, mem_pct=2/15
+    mean ratio (fp rows) top5: net_tx-rx=113.2, net_tx/rx=51.3, mem_pct=21.3, cpu=3.2, net_tx=1.2
+  [cu1_du2 CU MEM] n=835 stress_rows=300 flagged_total=473 tp=300 fp=173 fn=0
+    argmax during STRESS rows: mem_bytes=300/300
+    argmax during FALSE-POSITIVE rows: mem_bytes=167/173, net_tx-rx=4/173, mem_pct=2/173
+    mean ratio (fp rows) top5: mem_bytes=61.7, net_tx-rx=5.2, net_rx=4.8, net_tx=4.8, mem_pct=3.5
+  [cu1_du2 CU NET] n=835 stress_rows=298 flagged_total=474 tp=289 fp=185 fn=9
+    argmax during STRESS rows: net_tx-rx=258/298, mem_bytes=40/298
+    argmax during FALSE-POSITIVE rows: mem_bytes=179/185, net_tx-rx=4/185, mem_pct=2/185
+    mean ratio (fp rows) top5: mem_bytes=61.9, net_tx-rx=3.5, mem_pct=3.1, net_tx=3.0, net_rx=3.0
+
+==========================================================================================
+Checkpoint (diagonal): cu3_du6du7du8du9  N_DU=4  train=['cu1_du2', 'cu0_7du', 'cu0_10du']
+==========================================================================================
+  cu_eps=44.93
+  [cu3_du6du7du8du9 CU CPU] n=835 stress_rows=300 flagged_total=299 tp=298 fp=1 fn=2
+    argmax during STRESS rows: cpu=298/300, mem_bytes=1/300, net_rx=1/300
+    argmax during FALSE-POSITIVE rows: mem_pct=1/1
+    mean ratio (fp rows) top5: mem_pct=201.9, net_tx=4.7, net_rx=4.6, cpu=1.1, net_tx-rx=0.8
+  [cu3_du6du7du8du9 CU MEM] n=835 stress_rows=300 flagged_total=771 tp=300 fp=471 fn=0
+    argmax during STRESS rows: mem_bytes=299/300, mem_pct=1/300
+    argmax during FALSE-POSITIVE rows: mem_bytes=470/471, mem_pct=1/471
+    mean ratio (fp rows) top5: mem_bytes=57.9, cpu=4.5, net_tx=4.4, net_rx=4.4, mem_pct=0.6
+  [cu3_du6du7du8du9 CU NET] n=835 stress_rows=298 flagged_total=767 tp=298 fp=469 fn=0
+    argmax during STRESS rows: mem_bytes=223/298, net_tx-rx=74/298, mem_pct=1/298
+    argmax during FALSE-POSITIVE rows: mem_bytes=467/469, mem_pct=2/469
+    mean ratio (fp rows) top5: mem_bytes=61.7, net_tx=3.6, net_rx=3.6, cpu=3.3, mem_pct=1.1
+
+==========================================================================================
+Checkpoint (diagonal): cu0_7du  N_DU=7  train=['cu1_du2', 'cu3_du6du7du8du9', 'cu0_10du']
+==========================================================================================
+  cu_eps=40.71
+  [cu0_7du CU CPU] n=724 stress_rows=262 flagged_total=261 tp=260 fp=1 fn=2
+    argmax during STRESS rows: cpu=262/262
+    argmax during FALSE-POSITIVE rows: mem_pct=1/1
+    mean ratio (fp rows) top5: mem_pct=190.1, net_tx-rx=2.5, net_tx/rx=1.1, mem_bytes=0.3, cpu=0.0
+  [cu0_7du CU MEM] n=792 stress_rows=280 flagged_total=583 tp=280 fp=303 fn=0
+    argmax during STRESS rows: mem_bytes=277/280, cpu=3/280
+    argmax during FALSE-POSITIVE rows: mem_bytes=301/303, mem_pct=2/303
+    mean ratio (fp rows) top5: mem_bytes=54.4, cpu=2.8, mem_pct=1.3, net_rx=0.2, net_tx=0.1
+  [cu0_7du CU NET] n=721 stress_rows=260 flagged_total=570 tp=260 fp=310 fn=0
+    argmax during STRESS rows: mem_bytes=198/260, net_tx-rx=62/260
+    argmax during FALSE-POSITIVE rows: mem_bytes=308/310, mem_pct=2/310
+    mean ratio (fp rows) top5: mem_bytes=56.2, cpu=2.1, mem_pct=1.3, net_rx=0.2, net_tx=0.2
+
+==========================================================================================
+Checkpoint (diagonal): cu0_10du  N_DU=10  train=['cu1_du2', 'cu3_du6du7du8du9', 'cu0_7du']
+==========================================================================================
+  cu_eps=45.28
+  [cu0_10du CU CPU] n=659 stress_rows=243 flagged_total=247 tp=241 fp=6 fn=2
+    argmax during STRESS rows: cpu=243/243
+    argmax during FALSE-POSITIVE rows: mem_pct=5/6, cpu=1/6
+    mean ratio (fp rows) top5: mem_pct=100.5, cpu=13.3, mem_bytes=2.8, net_tx=0.7, net_rx=0.7
+  [cu0_10du CU MEM] n=635 stress_rows=236 flagged_total=561 tp=235 fp=326 fn=1
+    argmax during STRESS rows: mem_bytes=236/236
+    argmax during FALSE-POSITIVE rows: mem_bytes=323/326, mem_pct=2/326, cpu=1/326
+    mean ratio (fp rows) top5: mem_bytes=66.4, cpu=16.6, mem_pct=1.8, net_tx=0.2, net_rx=0.2
+  [cu0_10du CU NET] n=618 stress_rows=224 flagged_total=565 tp=224 fp=341 fn=0
+    argmax during STRESS rows: mem_bytes=170/224, net_tx-rx=53/224, mem_pct=1/224
+    argmax during FALSE-POSITIVE rows: mem_bytes=339/341, mem_pct=2/341
+    mean ratio (fp rows) top5: mem_bytes=69.9, cpu=15.5, mem_pct=1.6, net_tx-rx=0.2, net_tx=0.2
+
+DONE
+
+[exited with code 0]

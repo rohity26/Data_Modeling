@@ -1,0 +1,108 @@
+
+===============================================================================================
+1) LOO -- RETRAINED (beta1-baked-in) checkpoints, own held-out topology, RESTART_NOSLAB csv, beta1+NDT+SVR
+===============================================================================================
+  cu1 (cu1_du2, n_du=1) beta1={'cpu': 0.0031717, 'mem_pct': 0.0276154, 'mem_bytes': 18957400.0} cu_eps=40.81 du_eps=153.58:
+    cu: CPU=0.880, MEM=0.883, NET=0.966
+    du0: CPU=0.991, MEM=0.965, NET=0.972
+  cu2 (cu0_du0du1, n_du=2) beta1={'cpu': 0.00479329, 'mem_pct': 0.0277313, 'mem_bytes': 18996300.0} cu_eps=39.88 du_eps=152.25:
+    cu: CPU=0.438, MEM=0.880, NET=0.956
+    du0: CPU=0.987, MEM=0.963, NET=0.977
+    du1: CPU=0.985, MEM=0.967, NET=0.981
+  cu3 (cu2_du3du4du5, n_du=3) beta1={'cpu': 0.00358238, 'mem_pct': 0.0276745, 'mem_bytes': 18991600.0} cu_eps=35.30 du_eps=153.66:
+    cu: CPU=0.973, MEM=0.953, NET=0.987
+    du0: CPU=0.972, MEM=0.957, NET=0.972
+    du1: CPU=0.964, MEM=0.957, NET=0.970
+    du2: CPU=0.972, MEM=0.953, NET=0.970
+  cu4 (cu3_du6du7du8du9, n_du=4) beta1={'cpu': 0.00410854, 'mem_pct': 0.0280129, 'mem_bytes': 18990400.0} cu_eps=35.27 du_eps=146.15:
+    cu: CPU=0.893, MEM=0.876, NET=0.963
+    du0: CPU=0.965, MEM=0.965, NET=0.962
+    du1: CPU=0.965, MEM=0.967, NET=0.441
+    du2: CPU=0.963, MEM=0.967, NET=0.968
+    du3: CPU=0.967, MEM=0.965, NET=0.945
+
+===============================================================================================
+2) Small -> Big: RETRAINED (beta1-baked-in) checkpoints -> cu7/cu10 RESTART csvs, beta1+NDT+SVR
+===============================================================================================
+  ckpt=cu1 (cu1_du2) beta1={'cpu': 0.0031717, 'mem_pct': 0.0276154, 'mem_bytes': 18957400.0} cu_eps=40.81:
+    -> cu7 cu: CPU=0.995, MEM=0.995, NET=0.975
+    -> cu7 du0: CPU=0.978, MEM=0.995, NET=0.995
+    -> cu7 du1: CPU=0.973, MEM=0.994, NET=0.997
+    -> cu7 du2: CPU=0.978, MEM=0.994, NET=0.985
+    -> cu7 du3: CPU=0.979, MEM=0.997, NET=0.987
+    -> cu7 du4: CPU=0.980, MEM=0.995, NET=0.997
+    -> cu7 du5: CPU=0.980, MEM=0.994, NET=0.984
+    -> cu7 du6: CPU=0.977, MEM=0.978, NET=0.986
+    -> cu10 cu: CPU=0.993, MEM=0.996, NET=0.971
+    -> cu10 du0: CPU=0.972, MEM=0.996, NET=0.986
+    -> cu10 du1: CPU=0.973, MEM=0.993, NET=0.984
+    -> cu10 du2: CPU=0.972, MEM=0.996, NET=0.981
+    -> cu10 du3: CPU=0.972, MEM=0.995, NET=0.987
+    -> cu10 du4: CPU=0.973, MEM=0.994, NET=0.986
+    -> cu10 du5: CPU=0.973, MEM=0.996, NET=0.974
+    -> cu10 du6: CPU=0.972, MEM=0.996, NET=0.978
+    -> cu10 du7: CPU=0.967, MEM=0.993, NET=0.986
+    -> cu10 du8: CPU=0.971, MEM=0.991, NET=0.981
+    -> cu10 du9: CPU=0.975, MEM=0.996, NET=0.985
+  ckpt=cu2 (cu0_du0du1) beta1={'cpu': 0.00479329, 'mem_pct': 0.0277313, 'mem_bytes': 18996300.0} cu_eps=39.88:
+    -> cu7 cu: CPU=0.995, MEM=0.995, NET=0.975
+    -> cu7 du0: CPU=0.980, MEM=0.995, NET=0.997
+    -> cu7 du1: CPU=0.983, MEM=0.994, NET=0.997
+    -> cu7 du2: CPU=0.980, MEM=0.994, NET=0.991
+    -> cu7 du3: CPU=0.979, MEM=0.997, NET=0.987
+    -> cu7 du4: CPU=0.980, MEM=0.995, NET=0.995
+    -> cu7 du5: CPU=0.978, MEM=0.994, NET=0.984
+    -> cu7 du6: CPU=0.981, MEM=0.978, NET=0.984
+    -> cu10 cu: CPU=0.993, MEM=0.996, NET=0.953
+    -> cu10 du0: CPU=0.987, MEM=0.996, NET=0.986
+    -> cu10 du1: CPU=0.988, MEM=0.993, NET=0.989
+    -> cu10 du2: CPU=0.987, MEM=0.996, NET=0.981
+    -> cu10 du3: CPU=0.991, MEM=0.995, NET=0.992
+    -> cu10 du4: CPU=0.973, MEM=0.994, NET=0.990
+    -> cu10 du5: CPU=0.990, MEM=0.996, NET=0.992
+    -> cu10 du6: CPU=0.989, MEM=0.996, NET=0.985
+    -> cu10 du7: CPU=0.970, MEM=0.993, NET=0.986
+    -> cu10 du8: CPU=0.990, MEM=0.991, NET=0.988
+    -> cu10 du9: CPU=0.988, MEM=0.996, NET=0.985
+  ckpt=cu3 (cu2_du3du4du5) beta1={'cpu': 0.00358238, 'mem_pct': 0.0276745, 'mem_bytes': 18991600.0} cu_eps=35.30:
+    -> cu7 cu: CPU=0.995, MEM=0.995, NET=0.935
+    -> cu7 du0: CPU=0.975, MEM=0.995, NET=0.997
+    -> cu7 du1: CPU=0.977, MEM=0.994, NET=0.998
+    -> cu7 du2: CPU=0.984, MEM=0.994, NET=0.985
+    -> cu7 du3: CPU=0.984, MEM=0.997, NET=0.989
+    -> cu7 du4: CPU=0.985, MEM=0.995, NET=0.997
+    -> cu7 du5: CPU=0.987, MEM=0.994, NET=0.986
+    -> cu7 du6: CPU=0.983, MEM=0.976, NET=0.986
+    -> cu10 cu: CPU=0.993, MEM=0.996, NET=0.937
+    -> cu10 du0: CPU=0.978, MEM=0.996, NET=0.986
+    -> cu10 du1: CPU=0.979, MEM=0.993, NET=0.986
+    -> cu10 du2: CPU=0.978, MEM=0.996, NET=0.981
+    -> cu10 du3: CPU=0.978, MEM=0.995, NET=0.990
+    -> cu10 du4: CPU=0.986, MEM=0.994, NET=0.988
+    -> cu10 du5: CPU=0.977, MEM=0.996, NET=0.975
+    -> cu10 du6: CPU=0.976, MEM=0.996, NET=0.978
+    -> cu10 du7: CPU=0.983, MEM=0.993, NET=0.986
+    -> cu10 du8: CPU=0.976, MEM=0.991, NET=0.986
+    -> cu10 du9: CPU=0.977, MEM=0.988, NET=0.989
+  ckpt=cu4 (cu3_du6du7du8du9) beta1={'cpu': 0.00410854, 'mem_pct': 0.0280129, 'mem_bytes': 18990400.0} cu_eps=35.27:
+    -> cu7 cu: CPU=0.993, MEM=0.995, NET=0.988
+    -> cu7 du0: CPU=0.965, MEM=0.995, NET=0.997
+    -> cu7 du1: CPU=0.965, MEM=0.994, NET=0.998
+    -> cu7 du2: CPU=0.974, MEM=0.994, NET=0.985
+    -> cu7 du3: CPU=0.975, MEM=0.997, NET=0.989
+    -> cu7 du4: CPU=0.976, MEM=0.995, NET=0.997
+    -> cu7 du5: CPU=0.978, MEM=0.994, NET=0.986
+    -> cu7 du6: CPU=0.974, MEM=0.974, NET=0.986
+    -> cu10 cu: CPU=0.993, MEM=0.996, NET=0.981
+    -> cu10 du0: CPU=0.963, MEM=0.996, NET=0.986
+    -> cu10 du1: CPU=0.966, MEM=0.993, NET=0.986
+    -> cu10 du2: CPU=0.967, MEM=0.996, NET=0.981
+    -> cu10 du3: CPU=0.965, MEM=0.995, NET=0.990
+    -> cu10 du4: CPU=0.971, MEM=0.994, NET=0.986
+    -> cu10 du5: CPU=0.965, MEM=0.996, NET=0.968
+    -> cu10 du6: CPU=0.965, MEM=0.996, NET=0.978
+    -> cu10 du7: CPU=0.969, MEM=0.993, NET=0.986
+    -> cu10 du8: CPU=0.966, MEM=0.991, NET=0.986
+    -> cu10 du9: CPU=0.968, MEM=0.996, NET=0.985
+
+ALL DONE -- saved eval_retrain_beta1norm_loo_smalltobig_results.json

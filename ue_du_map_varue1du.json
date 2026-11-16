@@ -1,0 +1,14 @@
+{
+ "srsue0": {
+  "du": "srsdu0",
+  "slot": 0,
+  "pci": 1,
+  "share": 2
+ },
+ "srsue1": {
+  "du": "srsdu0",
+  "slot": 1,
+  "pci": 2,
+  "share": 2
+ }
+}

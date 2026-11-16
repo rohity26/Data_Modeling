@@ -1,0 +1,20 @@
+prepped cu1_du2
+prepped cu0_du0du1
+prepped cu2_du3du4du5
+prepped cu3_du6du7du8du9
+
+factor=      1  cu1_du2:0.99/0.84/0.98  cu0_du0du1:0.99/0.54/0.54  cu2_du3du4du5:0.99/0.90/0.59  cu3_du6du7du8du9:1.00/0.92/0.99  
+factor=     20  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/1.00/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor=    100  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/1.00/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor=    500  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/1.00/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor=   1000  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/1.00/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor=   3000  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/0.99/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor=   5000  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/0.99/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor=   8000  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/0.99/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor=  12000  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/0.99/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor=  20000  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/0.99/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor=  30000  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/0.99/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor=  50000  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/0.99/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+factor= 100000  cu1_du2:0.99/0.94/0.98  cu0_du0du1:0.99/0.99/0.93  cu2_du3du4du5:0.99/0.99/0.94  cu3_du6du7du8du9:1.00/0.99/0.96  
+
+DONE

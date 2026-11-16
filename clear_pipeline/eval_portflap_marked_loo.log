@@ -1,0 +1,24 @@
+
+===============================================================================================
+LOO -- RETRAINED (beta1-baked-in) checkpoints, own held-out topology, NEW stress type FLAP, beta1+NDT+SVR
+===============================================================================================
+  cu1 (cu1_du2, n_du=1) cu_eps=40.81 du_eps=153.58:
+    cu (srscu1): FLAP=0.997 (n=835)
+    du0 (srsdu2): FLAP=0.993 (n=835)
+  cu2 (cu0_du0du1, n_du=2) cu_eps=39.88 du_eps=152.25:
+    cu (srscu0): FLAP=0.988 (n=835)
+    du0 (srsdu0): FLAP=0.993 (n=835)
+    du1 (srsdu1): FLAP=0.993 (n=835)
+  cu3 (cu2_du3du4du5, n_du=3) cu_eps=35.30 du_eps=153.66:
+    cu (srscu2): FLAP=0.997 (n=835)
+    du0 (srsdu3): FLAP=0.993 (n=835)
+    du1 (srsdu4): FLAP=0.995 (n=835)
+    du2 (srsdu5): FLAP=0.993 (n=835)
+  cu4 (cu3_du6du7du8du9, n_du=4) cu_eps=35.27 du_eps=146.15:
+    cu (srscu3): FLAP=0.992 (n=835)
+    du0 (srsdu6): FLAP=0.995 (n=835)
+    du1 (srsdu7): FLAP=0.995 (n=835)
+    du2 (srsdu8): FLAP=0.995 (n=835)
+    du3 (srsdu9): FLAP=0.993 (n=835)
+
+ALL DONE -- saved eval_portflap_marked_loo_results.json

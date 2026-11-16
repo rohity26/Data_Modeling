@@ -1,0 +1,62 @@
+{
+ "srsue0": {
+  "du": "srsdu0",
+  "slot": 0,
+  "pci": 1,
+  "share": 1
+ },
+ "srsue1": {
+  "du": "srsdu1",
+  "slot": 0,
+  "pci": 2,
+  "share": 2
+ },
+ "srsue2": {
+  "du": "srsdu1",
+  "slot": 1,
+  "pci": 3,
+  "share": 2
+ },
+ "srsue3": {
+  "du": "srsdu2",
+  "slot": 0,
+  "pci": 4,
+  "share": 3
+ },
+ "srsue4": {
+  "du": "srsdu2",
+  "slot": 1,
+  "pci": 5,
+  "share": 3
+ },
+ "srsue5": {
+  "du": "srsdu2",
+  "slot": 2,
+  "pci": 6,
+  "share": 3
+ },
+ "srsue6": {
+  "du": "srsdu3",
+  "slot": 0,
+  "pci": 7,
+  "share": 4
+ },
+ "srsue7": {
+  "du": "srsdu3",
+  "slot": 1,
+  "pci": 8,
+  "share": 4
+ },
+ "srsue8": {
+  "du": "srsdu3",
+  "slot": 2,
+  "pci": 9,
+  "share": 4
+ },
+ "srsue9": {
+  "du": "srsdu3",
+  "slot": 3,
+  "pci": 10,
+  "share": 4
+ }
+}

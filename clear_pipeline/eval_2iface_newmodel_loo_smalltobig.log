@@ -1,0 +1,26 @@
+
+===============================================================================================
+1) LOO -- model_DLUDP_NET_beta1norm_retrain (NEWLY TRAINED), own held-out topology, test_csv_dl_udp_2iface, beta1+NDT+SVR
+===============================================================================================
+  cu1 (cu1_du2) cu_eps=40.81: CPU=0.996, MEM=0.996, NET=0.871
+  cu2 (cu0_du0du1) cu_eps=39.88: CPU=0.994, MEM=0.991, NET=0.921
+  cu3 (cu2_du3du4du5) cu_eps=35.30: CPU=0.994, MEM=0.996, NET=0.954
+  cu4 (cu3_du6du7du8du9) cu_eps=35.27: CPU=0.992, MEM=0.988, NET=0.973
+
+===============================================================================================
+2) Small->Big -- model_DLUDP_NET_beta1norm_retrain (NEWLY TRAINED) -> cu0_7du / cu0_10du, test_csv_dl_udp_2iface, beta1+NDT+SVR
+===============================================================================================
+  ckpt=cu1 (cu1_du2):
+    -> cu0_7du: CPU=0.536, MEM=0.538, NET=0.540
+    -> cu0_10du: CPU=0.536, MEM=0.538, NET=0.540
+  ckpt=cu2 (cu0_du0du1):
+    -> cu0_7du: CPU=0.536, MEM=0.538, NET=0.540
+    -> cu0_10du: CPU=0.536, MEM=0.538, NET=0.540
+  ckpt=cu3 (cu2_du3du4du5):
+    -> cu0_7du: CPU=0.536, MEM=0.538, NET=0.540
+    -> cu0_10du: CPU=0.536, MEM=0.538, NET=0.540
+  ckpt=cu4 (cu3_du6du7du8du9):
+    -> cu0_7du: CPU=0.536, MEM=0.538, NET=0.540
+    -> cu0_10du: CPU=0.536, MEM=0.538, NET=0.540
+
+ALL DONE -- saved eval_2iface_newmodel_loo_smalltobig_results.json

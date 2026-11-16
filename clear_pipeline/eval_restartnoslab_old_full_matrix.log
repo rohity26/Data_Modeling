@@ -1,0 +1,50 @@
+
+===============================================================================================
+1) LOO -- orig-registry cu1-4, own held-out topology, test_csv_4cu_restart_noslab_11gb, beta1+NDT+SVR
+===============================================================================================
+  cu1 (cu1_du2) cu_eps=43.98: CPU=0.878, MEM=0.897, NET=0.966
+  cu2 (cu0_du0du1) cu_eps=40.69: CPU=0.438, MEM=0.880, NET=0.956
+  cu3 (cu2_du3du4du5) cu_eps=37.06: CPU=0.944, MEM=0.907, NET=0.977
+  cu4 (cu3_du6du7du8du9) cu_eps=39.73: CPU=0.897, MEM=0.883, NET=0.977
+
+===============================================================================================
+2) LOO -- new-registry cu1,4,7,10, own held-out topology, test_csv_4cu_restart_noslab_11gb, beta1+NDT+SVR
+===============================================================================================
+  cu1_du2 cu_eps=56.96: CPU=0.880, MEM=0.862, NET=0.949
+  cu3_du6du7du8du9 cu_eps=44.93: CPU=0.880, MEM=0.878, NET=0.960
+  cu0_7du cu_eps=40.71: CPU=0.438, MEM=0.438, NET=0.441
+  cu0_10du cu_eps=45.28: CPU=0.438, MEM=0.438, NET=0.441
+
+===============================================================================================
+3) Small->Big -- orig-registry cu1-4 -> cu0_7du / cu0_10du, test_csv_4cu_restart_noslab_11gb, beta1+NDT+SVR
+===============================================================================================
+  ckpt=cu1 (cu1_du2):
+    -> cu0_7du: CPU=0.438, MEM=0.438, NET=0.441
+    -> cu0_10du: CPU=0.438, MEM=0.438, NET=0.441
+  ckpt=cu2 (cu0_du0du1):
+    -> cu0_7du: CPU=0.438, MEM=0.438, NET=0.441
+    -> cu0_10du: CPU=0.438, MEM=0.438, NET=0.441
+  ckpt=cu3 (cu2_du3du4du5):
+    -> cu0_7du: CPU=0.438, MEM=0.438, NET=0.441
+    -> cu0_10du: CPU=0.438, MEM=0.438, NET=0.441
+  ckpt=cu4 (cu3_du6du7du8du9):
+    -> cu0_7du: CPU=0.438, MEM=0.438, NET=0.441
+    -> cu0_10du: CPU=0.438, MEM=0.438, NET=0.441
+
+===============================================================================================
+4) Big->Small -- new-registry cu1,4,7,10 -> cu0_du0du1 / cu2_du3du4du5, test_csv_4cu_restart_noslab_11gb, beta1+NDT+SVR
+===============================================================================================
+  ckpt=cu1_du2:
+    -> cu0_du0du1: CPU=0.438, MEM=0.880, NET=0.971
+    -> cu2_du3du4du5: CPU=0.919, MEM=0.880, NET=0.981
+  ckpt=cu3_du6du7du8du9:
+    -> cu0_du0du1: CPU=0.438, MEM=0.880, NET=0.960
+    -> cu2_du3du4du5: CPU=0.880, MEM=0.880, NET=0.971
+  ckpt=cu0_7du:
+    -> cu0_du0du1: CPU=0.438, MEM=0.870, NET=0.955
+    -> cu2_du3du4du5: CPU=0.873, MEM=0.875, NET=0.973
+  ckpt=cu0_10du:
+    -> cu0_du0du1: CPU=0.438, MEM=0.872, NET=0.963
+    -> cu2_du3du4du5: CPU=0.872, MEM=0.873, NET=0.975
+
+ALL DONE -- saved eval_restartnoslab_old_full_matrix_results.json

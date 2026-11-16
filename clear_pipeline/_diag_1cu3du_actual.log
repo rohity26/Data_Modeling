@@ -1,0 +1,36 @@
+cu_eps=37.22  du_eps=149.22
+
+=== CU (srscu0) ===
+  [CU CPU] n=835 stress_rows=300 flagged_total=607 tp=299 fp=308 fn=1
+    argmax feature during FALSE-POSITIVE rows: mem_pct=304/308, net_tx-rx=4/308
+    mean ratio (fp rows) top6: mem_pct=214.4, cpu=2.3, net_tx-rx=2.1, net_tx=2.0, net_rx=2.0, net_tx/rx=1.1
+  [CU MEM] n=835 stress_rows=300 flagged_total=524 tp=300 fp=224 fn=0
+    argmax feature during FALSE-POSITIVE rows: mem_pct=224/224
+    mean ratio (fp rows) top6: mem_pct=192.9, net_tx=2.7, cpu=2.6, net_rx=2.6, net_tx-rx=1.1, net_tx/rx=0.7
+  [CU NET] n=835 stress_rows=298 flagged_total=600 tp=292 fp=308 fn=6
+    argmax feature during FALSE-POSITIVE rows: mem_pct=308/308
+    mean ratio (fp rows) top6: mem_pct=215.4, cpu=1.9, net_tx=1.8, net_rx=1.8, net_tx-rx=1.2, net_tx/rx=0.6
+
+=== DU0 (srsdu0) ===
+  [DU0 CPU] n=835 stress_rows=300 flagged_total=492 tp=299 fp=193 fn=1
+    argmax feature during FALSE-POSITIVE rows: mem_pct=193/193
+    mean ratio (fp rows) top6: mem_pct=307.2, radio34=6.6, radio31=6.5, radio15=3.5, radio7=3.3, radio17=3.3
+  [DU0 MEM] n=834 stress_rows=300 flagged_total=444 tp=253 fp=191 fn=47
+    argmax feature during FALSE-POSITIVE rows: mem_pct=191/191
+    mean ratio (fp rows) top6: mem_pct=333.3, radio34=5.4, radio31=5.4, radio7=3.4, radio17=3.4, radio18=3.4
+  [DU0 NET] n=835 stress_rows=298 flagged_total=515 tp=296 fp=219 fn=2
+    argmax feature during FALSE-POSITIVE rows: mem_pct=219/219
+    mean ratio (fp rows) top6: mem_pct=342.4, radio34=8.8, radio31=8.8, radio7=7.5, radio17=7.4, radio18=7.4
+
+=== DU2 (srsdu2) ===
+  [DU2 CPU] n=835 stress_rows=300 flagged_total=491 tp=298 fp=193 fn=2
+    argmax feature during FALSE-POSITIVE rows: mem_pct=193/193
+    mean ratio (fp rows) top6: mem_pct=307.1, radio7=34.1, radio17=33.6, radio18=33.5, radio6=33.5, radio10=28.8
+  [DU2 MEM] n=835 stress_rows=300 flagged_total=313 tp=148 fp=165 fn=152
+    argmax feature during FALSE-POSITIVE rows: mem_pct=165/165
+    mean ratio (fp rows) top6: mem_pct=310.0, radio7=32.2, radio17=31.7, radio18=31.7, radio6=31.6, radio10=27.2
+  [DU2 NET] n=835 stress_rows=298 flagged_total=454 tp=298 fp=156 fn=0
+    argmax feature during FALSE-POSITIVE rows: mem_pct=155/156, radio7=1/156
+    mean ratio (fp rows) top6: mem_pct=306.2, radio7=20.7, radio17=20.3, radio6=20.3, radio18=20.2, radio10=16.9
+
+DONE

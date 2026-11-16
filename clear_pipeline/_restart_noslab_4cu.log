@@ -1,0 +1,166 @@
+
+==========================================================================================
+1) LOO -- original registry (cu1,cu2,cu3,cu4) on NEW restart_noslab CSV, no-beta1, no-detrend
+==========================================================================================
+  cu1 (cu1_du2, n_du=1) cu_eps=52.79 du_eps=152.59:
+    cu: CPU=0.878, MEM=0.874, NET=0.893
+    du0: CPU=0.957, MEM=0.878, NET=0.875
+  cu2 (cu0_du0du1, n_du=2) cu_eps=63.03 du_eps=154.30:
+    cu: CPU=0.880, MEM=0.875, NET=0.923
+    du0: CPU=0.932, MEM=0.878, NET=0.878
+    du1: CPU=0.938, MEM=0.880, NET=0.875
+  cu3 (cu2_du3du4du5, n_du=3) cu_eps=56.69 du_eps=143.76:
+    cu: CPU=0.880, MEM=0.875, NET=0.939
+    du0: CPU=0.940, MEM=0.880, NET=0.873
+    du1: CPU=0.942, MEM=0.880, NET=0.867
+    du2: CPU=0.940, MEM=0.878, NET=0.867
+  cu4 (cu3_du6du7du8du9, n_du=4) cu_eps=47.66 du_eps=145.44:
+    cu: CPU=0.880, MEM=0.878, NET=0.921
+    du0: CPU=0.940, MEM=0.880, NET=0.877
+    du1: CPU=0.940, MEM=0.880, NET=0.441
+    du2: CPU=0.935, MEM=0.878, NET=0.859
+    du3: CPU=0.940, MEM=0.878, NET=0.857
+
+==========================================================================================
+2) Small -> Big: orig-registry (cu1-4) checkpoints -> cu7/cu10 RESTART csvs (test_csv_1cu{7,10}du_11gb_all)
+==========================================================================================
+  ckpt=cu1 (cu1_du2) cu_eps=52.79:
+    -> cu7 cu: CPU=0.912, MEM=0.815, NET=0.803
+    -> cu7 du0: CPU=0.978, MEM=0.995, NET=0.997
+    -> cu7 du1: CPU=0.971, MEM=0.994, NET=0.997
+    -> cu7 du2: CPU=0.978, MEM=0.994, NET=0.985
+    -> cu7 du3: CPU=0.979, MEM=0.997, NET=0.987
+    -> cu7 du4: CPU=0.978, MEM=0.995, NET=0.995
+    -> cu7 du5: CPU=0.978, MEM=0.994, NET=0.984
+    -> cu7 du6: CPU=0.979, MEM=0.983, NET=0.984
+    -> cu10 cu: CPU=0.993, MEM=0.992, NET=0.973
+    -> cu10 du0: CPU=0.972, MEM=0.996, NET=0.986
+    -> cu10 du1: CPU=0.971, MEM=0.993, NET=0.984
+    -> cu10 du2: CPU=0.970, MEM=0.996, NET=0.981
+    -> cu10 du3: CPU=0.969, MEM=0.995, NET=0.985
+    -> cu10 du4: CPU=0.973, MEM=0.994, NET=0.986
+    -> cu10 du5: CPU=0.971, MEM=0.996, NET=0.979
+    -> cu10 du6: CPU=0.969, MEM=0.996, NET=0.978
+    -> cu10 du7: CPU=0.967, MEM=0.993, NET=0.986
+    -> cu10 du8: CPU=0.968, MEM=0.991, NET=0.981
+    -> cu10 du9: CPU=0.973, MEM=0.996, NET=0.985
+  ckpt=cu2 (cu0_du0du1) cu_eps=63.03:
+    -> cu7 cu: CPU=0.995, MEM=0.993, NET=0.350
+    -> cu7 du0: CPU=0.972, MEM=0.995, NET=0.997
+    -> cu7 du1: CPU=0.965, MEM=0.994, NET=0.997
+    -> cu7 du2: CPU=0.971, MEM=0.994, NET=0.985
+    -> cu7 du3: CPU=0.973, MEM=0.997, NET=0.987
+    -> cu7 du4: CPU=0.970, MEM=0.995, NET=0.995
+    -> cu7 du5: CPU=0.972, MEM=0.994, NET=0.984
+    -> cu7 du6: CPU=0.974, MEM=0.985, NET=0.984
+    -> cu10 cu: CPU=0.993, MEM=0.990, NET=0.567
+    -> cu10 du0: CPU=0.960, MEM=0.996, NET=0.986
+    -> cu10 du1: CPU=0.964, MEM=0.993, NET=0.984
+    -> cu10 du2: CPU=0.961, MEM=0.996, NET=0.981
+    -> cu10 du3: CPU=0.962, MEM=0.995, NET=0.983
+    -> cu10 du4: CPU=0.960, MEM=0.994, NET=0.984
+    -> cu10 du5: CPU=0.962, MEM=0.996, NET=0.979
+    -> cu10 du6: CPU=0.958, MEM=0.996, NET=0.978
+    -> cu10 du7: CPU=0.958, MEM=0.993, NET=0.986
+    -> cu10 du8: CPU=0.958, MEM=0.991, NET=0.981
+    -> cu10 du9: CPU=0.966, MEM=0.996, NET=0.985
+  ckpt=cu3 (cu2_du3du4du5) cu_eps=56.69:
+    -> cu7 cu: CPU=0.995, MEM=0.993, NET=0.211
+    -> cu7 du0: CPU=0.978, MEM=0.995, NET=0.997
+    -> cu7 du1: CPU=0.969, MEM=0.994, NET=0.997
+    -> cu7 du2: CPU=0.976, MEM=0.994, NET=0.985
+    -> cu7 du3: CPU=0.979, MEM=0.997, NET=0.987
+    -> cu7 du4: CPU=0.976, MEM=0.995, NET=0.995
+    -> cu7 du5: CPU=0.976, MEM=0.994, NET=0.984
+    -> cu7 du6: CPU=0.975, MEM=0.982, NET=0.986
+    -> cu10 cu: CPU=0.968, MEM=0.992, NET=0.478
+    -> cu10 du0: CPU=0.969, MEM=0.996, NET=0.986
+    -> cu10 du1: CPU=0.971, MEM=0.993, NET=0.986
+    -> cu10 du2: CPU=0.970, MEM=0.996, NET=0.981
+    -> cu10 du3: CPU=0.969, MEM=0.995, NET=0.987
+    -> cu10 du4: CPU=0.973, MEM=0.994, NET=0.986
+    -> cu10 du5: CPU=0.969, MEM=0.996, NET=0.979
+    -> cu10 du6: CPU=0.967, MEM=0.996, NET=0.978
+    -> cu10 du7: CPU=0.967, MEM=0.993, NET=0.986
+    -> cu10 du8: CPU=0.966, MEM=0.991, NET=0.986
+    -> cu10 du9: CPU=0.971, MEM=0.996, NET=0.985
+  ckpt=cu4 (cu3_du6du7du8du9) cu_eps=47.66:
+    -> cu7 cu: CPU=0.995, MEM=0.993, NET=0.991
+    -> cu7 du0: CPU=0.968, MEM=0.995, NET=0.997
+    -> cu7 du1: CPU=0.961, MEM=0.994, NET=0.997
+    -> cu7 du2: CPU=0.969, MEM=0.994, NET=0.985
+    -> cu7 du3: CPU=0.969, MEM=0.997, NET=0.987
+    -> cu7 du4: CPU=0.969, MEM=0.995, NET=0.995
+    -> cu7 du5: CPU=0.968, MEM=0.994, NET=0.984
+    -> cu7 du6: CPU=0.970, MEM=0.983, NET=0.984
+    -> cu10 cu: CPU=0.628, MEM=0.650, NET=0.594
+    -> cu10 du0: CPU=0.958, MEM=0.996, NET=0.986
+    -> cu10 du1: CPU=0.960, MEM=0.993, NET=0.984
+    -> cu10 du2: CPU=0.961, MEM=0.996, NET=0.981
+    -> cu10 du3: CPU=0.958, MEM=0.995, NET=0.985
+    -> cu10 du4: CPU=0.962, MEM=0.994, NET=0.986
+    -> cu10 du5: CPU=0.958, MEM=0.996, NET=0.979
+    -> cu10 du6: CPU=0.958, MEM=0.996, NET=0.978
+    -> cu10 du7: CPU=0.956, MEM=0.993, NET=0.986
+    -> cu10 du8: CPU=0.958, MEM=0.991, NET=0.981
+    -> cu10 du9: CPU=0.962, MEM=0.996, NET=0.985
+
+==========================================================================================
+3) Big -> Small: new-registry (cu1,4,7,10) checkpoints -> orig-registry cu1-4 targets on NEW restart_noslab CSV
+==========================================================================================
+  ckpt=cu1 (cu1_du2, n_du=1) cu_eps=78.69:
+    -> cu1 cu: CPU=0.875, MEM=0.875, NET=0.877
+    -> cu1 du0: CPU=0.953, MEM=0.878, NET=0.865
+    -> cu2 cu: CPU=0.880, MEM=0.882, NET=0.885
+    -> cu2 du0: CPU=0.929, MEM=0.878, NET=0.870
+    -> cu3 cu: CPU=0.880, MEM=0.880, NET=0.898
+    -> cu3 du0: CPU=0.935, MEM=0.880, NET=0.871
+    -> cu4 cu: CPU=0.880, MEM=0.878, NET=0.893
+    -> cu4 du0: CPU=0.933, MEM=0.878, NET=0.867
+  ckpt=cu4 (cu3_du6du7du8du9, n_du=4) cu_eps=54.57:
+    -> cu1 cu: CPU=0.875, MEM=0.867, NET=0.912
+    -> cu1 du0: CPU=0.945, MEM=0.878, NET=0.867
+    -> cu2 cu: CPU=0.880, MEM=0.875, NET=0.911
+    -> cu2 du0: CPU=0.926, MEM=0.878, NET=0.870
+    -> cu2 du1: CPU=0.936, MEM=0.880, NET=0.874
+    -> cu3 cu: CPU=0.880, MEM=0.875, NET=0.924
+    -> cu3 du0: CPU=0.934, MEM=0.880, NET=0.868
+    -> cu3 du1: CPU=0.930, MEM=0.875, NET=0.867
+    -> cu3 du2: CPU=0.932, MEM=0.878, NET=0.867
+    -> cu4 cu: CPU=0.880, MEM=0.875, NET=0.916
+    -> cu4 du0: CPU=0.932, MEM=0.880, NET=0.864
+    -> cu4 du1: CPU=0.932, MEM=0.880, NET=0.441
+    -> cu4 du2: CPU=0.932, MEM=0.878, NET=0.863
+    -> cu4 du3: CPU=0.934, MEM=0.878, NET=0.840
+  ckpt=cu7 (cu0_7du, n_du=7) cu_eps=44.36:
+    -> cu1 cu: CPU=0.868, MEM=0.875, NET=0.914
+    -> cu1 du0: CPU=0.957, MEM=0.878, NET=0.872
+    -> cu2 cu: CPU=0.876, MEM=0.874, NET=0.902
+    -> cu2 du0: CPU=0.933, MEM=0.878, NET=0.876
+    -> cu2 du1: CPU=0.939, MEM=0.880, NET=0.874
+    -> cu3 cu: CPU=0.880, MEM=0.875, NET=0.922
+    -> cu3 du0: CPU=0.936, MEM=0.880, NET=0.875
+    -> cu3 du1: CPU=0.939, MEM=0.878, NET=0.865
+    -> cu3 du2: CPU=0.938, MEM=0.878, NET=0.870
+    -> cu4 cu: CPU=0.880, MEM=0.878, NET=0.912
+    -> cu4 du0: CPU=0.935, MEM=0.880, NET=0.874
+    -> cu4 du1: CPU=0.937, MEM=0.880, NET=0.441
+    -> cu4 du2: CPU=0.943, MEM=0.878, NET=0.861
+    -> cu4 du3: CPU=0.941, MEM=0.878, NET=0.855
+  ckpt=cu10 (cu0_10du, n_du=10) cu_eps=47.28:
+    -> cu1 cu: CPU=0.880, MEM=0.875, NET=0.912
+    -> cu1 du0: CPU=0.959, MEM=0.878, NET=0.870
+    -> cu2 cu: CPU=0.880, MEM=0.878, NET=0.909
+    -> cu2 du0: CPU=0.929, MEM=0.878, NET=0.870
+    -> cu2 du1: CPU=0.935, MEM=0.880, NET=0.874
+    -> cu3 cu: CPU=0.880, MEM=0.875, NET=0.924
+    -> cu3 du0: CPU=0.935, MEM=0.880, NET=0.871
+    -> cu3 du1: CPU=0.924, MEM=0.875, NET=0.870
+    -> cu3 du2: CPU=0.935, MEM=0.878, NET=0.867
+    -> cu4 cu: CPU=0.880, MEM=0.878, NET=0.915
+    -> cu4 du0: CPU=0.935, MEM=0.878, NET=0.860
+    -> cu4 du1: CPU=0.937, MEM=0.880, NET=0.441
+    -> cu4 du2: CPU=0.937, MEM=0.878, NET=0.867
+    -> cu4 du3: CPU=0.931, MEM=0.878, NET=0.834
+
+ALL DONE -- saved eval_restart_noslab_4cu_results.json

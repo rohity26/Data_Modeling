@@ -1,0 +1,14 @@
+ckpt=cu1 (cu1_du2):
+  -> cu0_7du: FLAP=0.9881956150110708
+  -> cu0_10du: FLAP=0.9949748738685387
+ckpt=cu2 (cu0_du0du1):
+  -> cu0_7du: FLAP=0.9881956150110708
+  -> cu0_10du: FLAP=0.9949748738685387
+ckpt=cu3 (cu2_du3du4du5):
+  -> cu0_7du: FLAP=0.9813242779348728
+  -> cu0_10du: FLAP=0.989898989395708
+ckpt=cu4 (cu3_du6du7du8du9):
+  -> cu0_7du: FLAP=0.9881956150110708
+  -> cu0_10du: FLAP=0.9916527540876753
+
+ALL DONE -- saved eval_portflap_newmodel_smalltobig_results.json

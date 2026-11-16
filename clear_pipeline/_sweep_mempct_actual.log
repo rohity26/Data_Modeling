@@ -1,0 +1,25 @@
+=== CU: mem_pct factor sweep (mem_bytes fixed at x20000) ===
+factor=     1  eps=  37.22  CPU:F1=0.529(fp=535) MEM:F1=0.540(fp=511) NET:F1=0.526(fp=537) 
+factor=    50  eps=  32.00  CPU:F1=0.997(fp=0) MEM:F1=0.995(fp=0) NET:F1=0.988(fp=0) 
+factor=   100  eps=  32.00  CPU:F1=0.997(fp=0) MEM:F1=0.995(fp=0) NET:F1=0.988(fp=0) 
+factor=   200  eps=  32.00  CPU:F1=0.997(fp=0) MEM:F1=0.995(fp=0) NET:F1=0.988(fp=0) 
+factor=   300  eps=  32.00  CPU:F1=0.997(fp=0) MEM:F1=0.995(fp=0) NET:F1=0.988(fp=0) 
+factor=   500  eps=  32.00  CPU:F1=0.997(fp=0) MEM:F1=0.995(fp=0) NET:F1=0.988(fp=0) 
+factor=  1000  eps=  32.00  CPU:F1=0.997(fp=0) MEM:F1=0.995(fp=0) NET:F1=0.988(fp=0) 
+factor=  2000  eps=  32.00  CPU:F1=0.997(fp=0) MEM:F1=0.995(fp=0) NET:F1=0.988(fp=0) 
+factor=  5000  eps=  32.00  CPU:F1=0.997(fp=0) MEM:F1=0.995(fp=0) NET:F1=0.988(fp=0) 
+factor= 10000  eps=  32.00  CPU:F1=0.997(fp=0) MEM:F1=0.995(fp=0) NET:F1=0.988(fp=0) 
+
+=== DU: mem_pct factor sweep (mem_bytes fixed at x60, shared du0/1/2) ===
+factor=     1  eps= 149.22  DU0-CPU:F1=0.88(fp=78) DU0-MEM:F1=0.69(fp=262) DU0-NET:F1=0.58(fp=439) DU1-CPU:F1=0.90(fp=68) DU1-MEM:F1=0.62(fp=372) DU1-NET:F1=0.82(fp=124) DU2-CPU:F1=0.53(fp=527) DU2-MEM:F1=0.53(fp=535) DU2-NET:F1=0.53(fp=537) 
+factor=    50  eps= 124.46  DU0-CPU:F1=0.97(fp=0) DU0-MEM:F1=1.00(fp=0) DU0-NET:F1=0.99(fp=0) DU1-CPU:F1=0.98(fp=0) DU1-MEM:F1=0.99(fp=0) DU1-NET:F1=1.00(fp=0) DU2-CPU:F1=0.53(fp=535) DU2-MEM:F1=0.53(fp=535) DU2-NET:F1=0.53(fp=537) 
+factor=   100  eps= 124.46  DU0-CPU:F1=0.97(fp=0) DU0-MEM:F1=1.00(fp=0) DU0-NET:F1=0.99(fp=0) DU1-CPU:F1=0.98(fp=0) DU1-MEM:F1=0.99(fp=0) DU1-NET:F1=1.00(fp=0) DU2-CPU:F1=0.53(fp=535) DU2-MEM:F1=0.53(fp=535) DU2-NET:F1=0.53(fp=537) 
+factor=   200  eps= 124.46  DU0-CPU:F1=0.97(fp=0) DU0-MEM:F1=1.00(fp=0) DU0-NET:F1=0.99(fp=0) DU1-CPU:F1=0.98(fp=0) DU1-MEM:F1=0.99(fp=0) DU1-NET:F1=1.00(fp=0) DU2-CPU:F1=0.53(fp=535) DU2-MEM:F1=0.53(fp=535) DU2-NET:F1=0.53(fp=537) 
+factor=   300  eps= 124.46  DU0-CPU:F1=0.97(fp=0) DU0-MEM:F1=1.00(fp=0) DU0-NET:F1=0.99(fp=0) DU1-CPU:F1=0.98(fp=0) DU1-MEM:F1=0.99(fp=0) DU1-NET:F1=1.00(fp=0) DU2-CPU:F1=0.53(fp=535) DU2-MEM:F1=0.53(fp=535) DU2-NET:F1=0.53(fp=537) 
+factor=   500  eps= 124.46  DU0-CPU:F1=0.97(fp=0) DU0-MEM:F1=1.00(fp=0) DU0-NET:F1=0.99(fp=0) DU1-CPU:F1=0.98(fp=0) DU1-MEM:F1=0.99(fp=0) DU1-NET:F1=1.00(fp=0) DU2-CPU:F1=0.53(fp=535) DU2-MEM:F1=0.53(fp=535) DU2-NET:F1=0.53(fp=537) 
+factor=  1000  eps= 124.46  DU0-CPU:F1=0.97(fp=0) DU0-MEM:F1=1.00(fp=0) DU0-NET:F1=0.99(fp=0) DU1-CPU:F1=0.98(fp=0) DU1-MEM:F1=0.99(fp=0) DU1-NET:F1=1.00(fp=0) DU2-CPU:F1=0.53(fp=535) DU2-MEM:F1=0.53(fp=535) DU2-NET:F1=0.53(fp=537) 
+factor=  2000  eps= 124.46  DU0-CPU:F1=0.97(fp=0) DU0-MEM:F1=1.00(fp=0) DU0-NET:F1=0.99(fp=0) DU1-CPU:F1=0.98(fp=0) DU1-MEM:F1=0.99(fp=0) DU1-NET:F1=1.00(fp=0) DU2-CPU:F1=0.53(fp=535) DU2-MEM:F1=0.53(fp=535) DU2-NET:F1=0.53(fp=537) 
+factor=  5000  eps= 124.46  DU0-CPU:F1=0.97(fp=0) DU0-MEM:F1=1.00(fp=0) DU0-NET:F1=0.99(fp=0) DU1-CPU:F1=0.98(fp=0) DU1-MEM:F1=0.99(fp=0) DU1-NET:F1=1.00(fp=0) DU2-CPU:F1=0.53(fp=535) DU2-MEM:F1=0.53(fp=535) DU2-NET:F1=0.53(fp=537) 
+factor= 10000  eps= 124.46  DU0-CPU:F1=0.97(fp=0) DU0-MEM:F1=1.00(fp=0) DU0-NET:F1=0.99(fp=0) DU1-CPU:F1=0.98(fp=0) DU1-MEM:F1=0.99(fp=0) DU1-NET:F1=1.00(fp=0) DU2-CPU:F1=0.53(fp=535) DU2-MEM:F1=0.53(fp=535) DU2-NET:F1=0.53(fp=537) 
+
+DONE

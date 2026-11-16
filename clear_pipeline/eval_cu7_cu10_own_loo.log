@@ -1,0 +1,4 @@
+cu0_7du cu_eps=40.71 csv=test_csv_1cu7du_11gb_all: CPU=0.991, MEM=0.991, NET=0.990
+cu0_10du cu_eps=45.28 csv=test_csv_1cu10du_11gb_all: CPU=0.981, MEM=0.990, NET=0.976
+
+ALL DONE -- saved eval_cu7_cu10_own_loo_results.json
