@@ -1,0 +1,22 @@
+[cu0_du0du1] feats=67 rows=129453 vae_windows=129406
+  vae epoch 5/30 train=48515.4 val=46983.6
+  vae epoch 10/30 train=46736.8 val=45507.9
+  vae epoch 15/30 train=45823.6 val=44820.0
+  vae epoch 20/30 train=45390.8 val=44290.4
+  vae epoch 25/30 train=45121.5 val=44221.0
+  vae epoch 30/30 train=44870.5 val=44083.8
+[cu0_du0du1] lstm sequences=(10752, 12, 48, 67)
+  lstm epoch 5/20 mse=0.14861
+  lstm epoch 10/20 mse=0.14067
+  lstm epoch 15/20 mse=0.13713
+  lstm epoch 20/20 mse=0.13465
+saved trained model -> checkpoints/vaelstm_native_cu0_du0du1.pt
+[cu0_du0du1] held-out max score (val threshold) = 319.49230
+
+================================================================================
+VAE-LSTM baseline -- cu0_du0du1
+================================================================================
+  FLAP CU : F1_val=0.747
+  FLAP DU0: F1_val=0.652
+  FLAP DU1: F1_val=0.670
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/vaelstm_native_cu0_du0du1_results.json

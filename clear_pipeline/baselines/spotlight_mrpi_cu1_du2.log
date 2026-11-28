@@ -1,0 +1,41 @@
+[cu1_du2] feats=37 chunks=[(0, 37)] JVGAN stage reused from checkpoint; held-out-max thr median=0.9125
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/spotlight_repo/src_extract/SpotLight-internal/CSDI/diff_models.py:11: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  return nn.TransformerEncoder(encoder_layer, num_layers=layers)
+  [cu1_du2 cols 0:37] CSDI epoch 1/300 loss=0.31486 elapsed=9s
+  [cu1_du2 cols 0:37] CSDI epoch 10/300 loss=0.13407 elapsed=91s
+  [cu1_du2 cols 0:37] CSDI epoch 20/300 loss=0.10251 elapsed=182s
+  [cu1_du2 cols 0:37] CSDI epoch 30/300 loss=0.09068 elapsed=272s
+  [cu1_du2 cols 0:37] CSDI epoch 40/300 loss=0.08913 elapsed=363s
+  [cu1_du2 cols 0:37] CSDI epoch 50/300 loss=0.08623 elapsed=454s
+  [cu1_du2 cols 0:37] CSDI epoch 60/300 loss=0.08482 elapsed=545s
+  [cu1_du2 cols 0:37] CSDI epoch 70/300 loss=0.08299 elapsed=636s
+  [cu1_du2 cols 0:37] CSDI epoch 80/300 loss=0.08329 elapsed=727s
+  [cu1_du2 cols 0:37] CSDI epoch 90/300 loss=0.08260 elapsed=818s
+  [cu1_du2 cols 0:37] CSDI epoch 100/300 loss=0.08027 elapsed=909s
+  [cu1_du2 cols 0:37] CSDI epoch 110/300 loss=0.08045 elapsed=999s
+  [cu1_du2 cols 0:37] CSDI epoch 120/300 loss=0.08217 elapsed=1090s
+  [cu1_du2 cols 0:37] CSDI epoch 130/300 loss=0.08031 elapsed=1180s
+  [cu1_du2 cols 0:37] CSDI epoch 140/300 loss=0.07744 elapsed=1271s
+  [cu1_du2 cols 0:37] CSDI epoch 150/300 loss=0.07713 elapsed=1362s
+  [cu1_du2 cols 0:37] CSDI epoch 160/300 loss=0.07752 elapsed=1452s
+  [cu1_du2 cols 0:37] CSDI epoch 170/300 loss=0.07248 elapsed=1543s
+  [cu1_du2 cols 0:37] CSDI epoch 180/300 loss=0.07304 elapsed=1634s
+  [cu1_du2 cols 0:37] CSDI epoch 190/300 loss=0.07172 elapsed=1724s
+  [cu1_du2 cols 0:37] CSDI epoch 200/300 loss=0.07238 elapsed=1815s
+  [cu1_du2 cols 0:37] CSDI epoch 210/300 loss=0.07243 elapsed=1905s
+  [cu1_du2 cols 0:37] CSDI epoch 220/300 loss=0.06455 elapsed=1996s
+  [cu1_du2 cols 0:37] CSDI epoch 230/300 loss=0.06722 elapsed=2087s
+  [cu1_du2 cols 0:37] CSDI epoch 240/300 loss=0.06536 elapsed=2178s
+  [cu1_du2 cols 0:37] CSDI epoch 250/300 loss=0.06314 elapsed=2268s
+  [cu1_du2 cols 0:37] CSDI epoch 260/300 loss=0.06578 elapsed=2359s
+  [cu1_du2 cols 0:37] CSDI epoch 270/300 loss=0.06286 elapsed=2450s
+  [cu1_du2 cols 0:37] CSDI epoch 280/300 loss=0.06583 elapsed=2541s
+  [cu1_du2 cols 0:37] CSDI epoch 290/300 loss=0.06691 elapsed=2631s
+  [cu1_du2 cols 0:37] CSDI epoch 300/300 loss=0.06512 elapsed=2722s
+  CPU cu: JVGAN F1=0.542 (tp=250 fp=423 fn=0)  ->  +MRPI F1=0.869 (tp=248 fp=73 fn=2)  [14s]
+  CPU du0: JVGAN F1=0.864 (tp=244 fp=74 fn=3)  ->  +MRPI F1=0.948 (tp=244 fp=24 fn=3)  [13s]
+  MEM cu: JVGAN F1=0.541 (tp=237 fp=402 fn=0)  ->  +MRPI F1=0.916 (tp=235 fp=41 fn=2)  [13s]
+  MEM du0: JVGAN F1=0.978 (tp=240 fp=2 fn=9)  ->  +MRPI F1=0.980 (tp=239 fp=0 fn=10)  [6s]
+  NET cu: JVGAN F1=0.008 (tp=1 fp=6 fn=242)  ->  +MRPI F1=0.000 (tp=0 fp=0 fn=243)  [9s]
+  NET du0: JVGAN F1=0.541 (tp=261 fp=442 fn=0)  ->  +MRPI F1=0.924 (tp=260 fp=42 fn=1)  [14s]
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/spotlight_mrpi_cu1_du2_results.json

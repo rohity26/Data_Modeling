@@ -179,3 +179,34 @@ precedent) before sweeping.
   check-ins. Still pause for genuinely destructive/irreversible git ops or
   real ambiguity about *what* to build.
 - Only commit to git when the user explicitly asks.
+
+## ABLATION STUDY (paper: github.com/rohity26/Topaz topaz-pl.pdf §VI-E) — DOWNLINK-ONLY data
+
+Context (set 2026-11-28): the ablation uses the **downlink-only** training sets
+(`CU_DL_UDP_STRESS` for cu1-4, `CU_1_4_7_10_STRESS` for cu1,4,7,10), NOT the bidir
+(UL+DL) sets. Every variant is retrained from scratch in LOO, same hyperparameters
+(EMBED 32, WINDOW 64, BATCH 256, EPOCHS 150, PATIENCE 5, LR 5e-4, VAL 0.1, CAL 0.2, SEED 42).
+Planned ablations (current vs removed):
+1. **Normalization** — current: beta1 N_DU correction on CU cpu/mem_pct/mem_bytes + /N_DU on CU tx/rx. Removed: both. (DUs have no N-dependent normalization, nothing to remove there.)
+2. Fully shared encoder (one encoder for CU+DU)   3. Mean pooling instead of learned attention
+4. Stateless MLP instead of LSTM   5. No LayerNorm on hidden state
+6. Fixed alpha (0.05) EWMA instead of SVR dynamic alpha (re-scoring only, no retrain)
+(No d_a sweep, no calibration-cleaning ablation — user removed those.)
+
+**Ablation 1 scripts** (copies of `retrain_loo_cu1234_beta1.py` / `retrain_loo_newreg_beta1.py`
+with beta1 + /N_DU removed; never modify `src/`):
+- cu1-4:      `retrain_loo_abl1_nonorm.py`  -> `model_ABL1_noNorm_DLUDP/`
+- cu1,4,7,10: `retrain_loo_abl1_nonorm_1_4_7_10.py` -> `model_ABL1_noNorm_1_4_7_10/`
+Run from `clear_pipeline/`:  `nohup python3 -u <script> > <script>.log 2>&1 &`
+Tracking (required): each split appends a line to `ablation1[_1_4_7_10]_training_log.jsonl`
+(epochs_run, best_epoch, stop_reason, train_seconds, split_total_seconds); the
+`..._training_summary.json` holds the total time over all 4 LOO models. Report
+total time + epoch each model stopped at. Append to `eval_results_log.jsonl` too.
+Epochs are slow (~330 s/epoch on the first GPU) and the loss starts huge (~2e4)
+because raw CU aggregates are unnormalized — expected for this ablation.
+Required file layout on a new machine: `<root>/src/` and `<root>/clear_pipeline/`
+(scripts import `../src`). Evaluate afterwards with the same eval_* LOO style
+(thresholds NDT + dynamic alpha), then compare against the beta1norm models.
+Note: `src/` already contains `model_ablation_A1..A6_*.py` variants (A1 no topology norm, A2 fully shared / no type sharing, A3 meanpool, A4 stateless MLP, A5 no hidden LayerNorm, A6 open-loop only) — reuse these for ablations 2-5 (import only; don't modify). Ablation-1 training on cu1,4,7,10 is meant to be run on a second GPU server (copy `src/`, `CLAUDE.md`, `clear_pipeline/retrain_loo_abl1_nonorm_1_4_7_10.py`, `clear_pipeline/CU_1_4_7_10_STRESS/`; the cu1-4 run was started on the first server and writes `model_ABL1_noNorm_DLUDP/`).
+
+**Ablation 2 (fully shared encoder), cu1-4 downlink:** `retrain_loo_abl2_shared.py` -> `model_ABL2_sharedEnc_DLUDP/`, logs `ablation2_training_log.jsonl` + `ablation2_training_summary.json`. Uses `FullySharedTopoAR` unchanged; the script overrides `model.cu_idx=[0,1,2,4,5,28,29]` so CU keeps all 7 features (DU 30). Any eval must set `model.cu_idx` that way BEFORE `load_state_dict`. Normalization ON. Eval uses the same metrics/heatmaps as Ablation 1 (F1, NDT + SVR dynamic alpha, vartraffic test sets).

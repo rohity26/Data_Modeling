@@ -1,0 +1,7 @@
+[cu1_du2] feats=37 chunks=[(0, 37)] JVGAN stage reused from checkpoint; held-out-max thr median=0.9125
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/spotlight_repo/src_extract/SpotLight-internal/CSDI/diff_models.py:11: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  return nn.TransformerEncoder(encoder_layer, num_layers=layers)
+  loaded /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/checkpoints/csdi_mrpi_cu1_du2_chunk0.pt
+  FLAP cu: JVGAN F1=0.000 (tp=0 fp=0 fn=300)  ->  +MRPI F1=0.000 (tp=0 fp=0 fn=300)  [0s]
+  FLAP du0: JVGAN F1=0.537 (tp=300 fp=518 fn=0)  ->  +MRPI F1=0.755 (tp=262 fp=132 fn=38)  [17s]
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/spotlight_mrpi_flap_cu1_du2_results.json

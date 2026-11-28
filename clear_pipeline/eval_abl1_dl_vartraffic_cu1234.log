@@ -1,0 +1,27 @@
+cu1-held cu_eps=41.40 du_eps=151.57
+ LOO CU {'CPU': 0.945, 'MEM': 0.975, 'NET': 0.946, 'FLAP': 0.967}
+ LOO DU du0 {'CPU': 0.983, 'MEM': 0.998, 'NET': 0.981, 'FLAP': 0.995}
+ S2B cu1->cu7 CU {'CPU': 0.529, 'MEM': 0.529, 'NET': 0.529, 'FLAP': 0.529}
+ S2B cu1->cu10 CU {'CPU': 0.526, 'MEM': 0.526, 'NET': 0.526, 'FLAP': 0.529}
+cu2-held cu_eps=35.01 du_eps=151.79
+ LOO CU {'CPU': 0.998, 'MEM': 1.0, 'NET': 0.985, 'FLAP': 0.99}
+ LOO DU du0 {'CPU': 0.993, 'MEM': 0.998, 'NET': 0.858, 'FLAP': 0.995}
+ LOO DU du1 {'CPU': 0.992, 'MEM': 0.998, 'NET': 0.848, 'FLAP': 0.997}
+ S2B cu2->cu7 CU {'CPU': 0.563, 'MEM': 0.686, 'NET': 0.61, 'FLAP': 0.569}
+ S2B cu2->cu10 CU {'CPU': 0.526, 'MEM': 0.526, 'NET': 0.526, 'FLAP': 0.529}
+cu3-held cu_eps=34.03 du_eps=151.39
+ LOO CU {'CPU': 1.0, 'MEM': 0.998, 'NET': 0.958, 'FLAP': 0.997}
+ LOO DU du0 {'CPU': 0.99, 'MEM': 0.998, 'NET': 0.992, 'FLAP': 0.993}
+ LOO DU du1 {'CPU': 0.99, 'MEM': 1.0, 'NET': 0.99, 'FLAP': 0.995}
+ LOO DU du2 {'CPU': 0.986, 'MEM': 0.998, 'NET': 0.974, 'FLAP': 0.997}
+ S2B cu3->cu7 CU {'CPU': 0.529, 'MEM': 0.537, 'NET': 0.548, 'FLAP': 0.545}
+ S2B cu3->cu10 CU {'CPU': 0.526, 'MEM': 0.526, 'NET': 0.526, 'FLAP': 0.529}
+cu4-held cu_eps=36.49 du_eps=142.61
+ LOO CU {'CPU': 0.998, 'MEM': 0.998, 'NET': 0.981, 'FLAP': 0.988}
+ LOO DU du0 {'CPU': 0.998, 'MEM': 1.0, 'NET': 0.983, 'FLAP': 0.995}
+ LOO DU du1 {'CPU': 0.998, 'MEM': 1.0, 'NET': 0.976, 'FLAP': 0.995}
+ LOO DU du2 {'CPU': 0.998, 'MEM': 1.0, 'NET': 0.99, 'FLAP': 0.983}
+ LOO DU du3 {'CPU': 0.995, 'MEM': 1.0, 'NET': 0.963, 'FLAP': 0.997}
+ S2B cu4->cu7 CU {'CPU': 0.529, 'MEM': 0.529, 'NET': 0.529, 'FLAP': 0.529}
+ S2B cu4->cu10 CU {'CPU': 0.526, 'MEM': 0.526, 'NET': 0.526, 'FLAP': 0.529}
+ALL DONE

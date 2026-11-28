@@ -1,0 +1,10 @@
+
+===============================================================================================
+test_csv_vartraffic_1cu2du -- CU + DU0 + DU1, 4 stresses, OLD checkpoint, cu0_du0du1 held-out (trained_on=[cu1,cu3,cu4])
+===============================================================================================
+  cu_eps=40.69 du_eps=154.08:
+    cu (srscu0): CPU=0.998 (tp=297,fp=0,fn=1), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.985 (tp=290,fp=0,fn=9), FLAP=0.990 (tp=294,fp=0,fn=6)
+    du0 (srsdu0): CPU=0.541 (tp=298,fp=506,fn=0), MEM=0.579 (tp=298,fp=433,fn=0), NET=0.654 (tp=188,fp=88,fn=111), FLAP=0.700 (tp=297,fp=251,fn=3)
+    du1 (srsdu1): CPU=0.604 (tp=298,fp=391,fn=0), MEM=0.746 (tp=298,fp=203,fn=0), NET=0.839 (tp=216,fp=0,fn=83), FLAP=0.867 (tp=300,fp=92,fn=0)
+
+ALL DONE -- saved eval_vartraffic_1cu2du_4stress_results.json

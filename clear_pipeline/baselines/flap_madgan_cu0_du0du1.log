@@ -1,0 +1,17 @@
+[cu0_du0du1] feats=15 rows=143836 windows=12944
+  epoch 20/100 D=1.3866 G=0.6936
+  epoch 40/100 D=1.3866 G=0.6936
+  epoch 60/100 D=1.3863 G=0.6937
+  epoch 80/100 D=1.3866 G=0.6929
+  epoch 100/100 D=1.3864 G=0.6930
+[cu0_du0du1] inversion sigma=6.002
+saved trained model -> checkpoints/madgan_native_cu0_du0du1.pt
+[cu0_du0du1] held-out max DR score (val threshold) = 0.4730
+
+================================================================================
+MAD-GAN baseline -- cu0_du0du1
+================================================================================
+  FLAP CU : F1_val=0.007 F1_tau0.5=0.000
+  FLAP DU0: F1_val=0.753 F1_tau0.5=0.522
+  FLAP DU1: F1_val=0.844 F1_tau0.5=0.667
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/madgan_native_cu0_du0du1_results.json

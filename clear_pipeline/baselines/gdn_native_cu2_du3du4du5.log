@@ -1,0 +1,24 @@
+[cu2_du3du4du5] nodes=97 windows total=28765 train=25889 val=2876
+  epoch 1 train=0.072490 val=0.015783 best=0.015783
+  epoch 2 train=0.017365 val=0.013197 best=0.013197
+  epoch 3 train=0.014471 val=0.012700 best=0.012700
+  epoch 10 train=0.010304 val=0.010752 best=0.010752
+  epoch 20 train=0.009765 val=0.010741 best=0.010131
+  epoch 30 train=0.008425 val=0.009547 best=0.009428
+  epoch 40 train=0.008111 val=0.009077 best=0.009077
+  epoch 50 train=0.008315 val=0.010055 best=0.009077
+  early stop at epoch 55
+[cu2_du3du4du5] validation-max threshold = 80.8350
+  CPU cu  : F1_val=0.000 F1_best(oracle)=0.557
+  CPU du0 : F1_val=0.000 F1_best(oracle)=0.566
+  CPU du1 : F1_val=0.000 F1_best(oracle)=0.557
+  CPU du2 : F1_val=0.000 F1_best(oracle)=0.586
+  MEM cu  : F1_val=0.000 F1_best(oracle)=0.604
+  MEM du0 : F1_val=0.000 F1_best(oracle)=0.570
+  MEM du1 : F1_val=0.000 F1_best(oracle)=0.594
+  MEM du2 : F1_val=0.000 F1_best(oracle)=0.663
+  NET cu  : F1_val=0.000 F1_best(oracle)=0.552
+  NET du0 : F1_val=0.000 F1_best(oracle)=0.714
+  NET du1 : F1_val=0.000 F1_best(oracle)=0.875
+  NET du2 : F1_val=0.000 F1_best(oracle)=0.771
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/gdn_native_cu2_du3du4du5_results.json

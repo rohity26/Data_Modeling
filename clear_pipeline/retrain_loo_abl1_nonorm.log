@@ -1,0 +1,182 @@
+RETRAIN LOO cu1,cu2,cu3,cu4 WITH BETA1 -- device=cuda  out_dir=model_ABL1_noNorm_DLUDP  TRAIN_ONLY=True
+
+==========================================================================================
+  LOO SPLIT 1/4:  held_out=cu4 (cu3_du6du7du8du9)   train=[cu1, cu2, cu3]
+==========================================================================================
+
+[0] ABLATION 1: no beta1, no /N_DU
+
+[1] Loading 3 train topologies, fitting v0 scaler ...
+  topo[0] cu1_du2             cu_s (143836, 7)  du_s (143836, 1, 30)  (mu=-0.464, sigma=12.977)
+  topo[1] cu0_du0du1          cu_s (143836, 7)  du_s (143836, 2, 30)  (mu=+0.022, sigma=8.139)
+  topo[2] cu2_du3du4du5       cu_s (143836, 7)  du_s (143836, 3, 30)  (mu=+0.466, sigma=7.342)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu1_du2            total=143836  fit=115069  cal=28767
+  topo[1] cu0_du0du1         total=143836  fit=115069  cal=28767
+  topo[2] cu2_du3du4du5      total=143836  fit=115069  cal=28767
+
+[3] Training CalibratedTopoAR on 3 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu1_du2            N_DU=1  windows=115006  (train=103505, val=11501)
+  topo[1] cu0_du0du1         N_DU=2  windows=115006  (train=103505, val=11501)
+  topo[2] cu2_du3du4du5      N_DU=3  windows=115006  (train=103505, val=11501)
+  epoch   1/150  tr=23140.96029  val=21565.57995  best=inf  patience=0/5  elapsed=328s
+  epoch   5/150  tr=21289.20099  val=21255.55956  best=21285.38335  patience=0/5  elapsed=1641s
+  epoch  10/150  tr=21156.22957  val=21113.19929  best=21148.94310  patience=0/5  elapsed=3294s
+  epoch  15/150  tr=21067.54123  val=21041.18070  best=21047.40414  patience=1/5  elapsed=4934s
+  epoch  20/150  tr=20997.09334  val=20999.62593  best=20958.55299  patience=0/5  elapsed=6571s
+  epoch  25/150  tr=20872.89473  val=20841.51687  best=20873.24929  patience=0/5  elapsed=8219s
+  epoch  30/150  tr=20800.07822  val=20784.01843  best=20781.82156  patience=0/5  elapsed=9863s
+  epoch  35/150  tr=20810.20372  val=20706.29113  best=20741.27549  patience=1/5  elapsed=11513s
+  epoch  40/150  tr=20750.35699  val=20842.74806  best=20706.17603  patience=2/5  elapsed=13144s
+  epoch  45/150  tr=20801.79126  val=20803.29444  best=20617.87742  patience=0/5  elapsed=14797s
+  epoch  50/150  tr=20586.62543  val=20779.94933  best=20561.87063  patience=1/5  elapsed=16441s
+  epoch  55/150  tr=20477.34423  val=20486.81266  best=20502.75472  patience=1/5  elapsed=18086s
+  epoch  60/150  tr=20633.38832  val=20638.12465  best=20412.62300  patience=2/5  elapsed=19741s
+  epoch  65/150  tr=20360.85221  val=20392.31341  best=20352.81692  patience=0/5  elapsed=21398s
+  epoch  70/150  tr=20294.51177  val=20269.94191  best=20277.52842  patience=0/5  elapsed=23042s
+  epoch  75/150  tr=20240.95228  val=20233.48805  best=20245.42797  patience=1/5  elapsed=24688s
+  epoch  80/150  tr=20688.05266  val=20775.70127  best=20183.57475  patience=1/5  elapsed=26335s
+  Early stop at epoch 83  (best_val=20183.57475)
+  Model saved -> model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu3_du6du7du8du9.pt  (train time 27321s)
+
+[4] Inference on held-out CAL streams (pooled for calibration) ...
+
+[5] Calibrating thresholds on pooled cal stream ...
+  CU threshold (p99.9): 174.8991   DU threshold (p99.9): 223.0024
+
+[DONE] split 1/4 (held_out=cu4) complete. Checkpoint: model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu3_du6du7du8du9.pt
+
+==========================================================================================
+  LOO SPLIT 2/4:  held_out=cu1 (cu1_du2)   train=[cu2, cu3, cu4]
+==========================================================================================
+
+[0] ABLATION 1: no beta1, no /N_DU
+
+[1] Loading 3 train topologies, fitting v0 scaler ...
+  topo[0] cu0_du0du1          cu_s (143836, 7)  du_s (143836, 2, 30)  (mu=-0.402, sigma=10.363)
+  topo[1] cu2_du3du4du5       cu_s (143836, 7)  du_s (143836, 3, 30)  (mu=-0.012, sigma=9.306)
+  topo[2] cu3_du6du7du8du9    cu_s (143836, 7)  du_s (143836, 4, 30)  (mu=+0.368, sigma=6.266)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu0_du0du1         total=143836  fit=115069  cal=28767
+  topo[1] cu2_du3du4du5      total=143836  fit=115069  cal=28767
+  topo[2] cu3_du6du7du8du9   total=143836  fit=115069  cal=28767
+
+[3] Training CalibratedTopoAR on 3 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu0_du0du1         N_DU=2  windows=115006  (train=103505, val=11501)
+  topo[1] cu2_du3du4du5      N_DU=3  windows=115006  (train=103505, val=11501)
+  topo[2] cu3_du6du7du8du9   N_DU=4  windows=115006  (train=103505, val=11501)
+  epoch   1/150  tr=23934.33360  val=22180.13887  best=inf  patience=0/5  elapsed=330s
+  epoch   5/150  tr=21877.92732  val=21872.77541  best=21898.19277  patience=0/5  elapsed=1654s
+  epoch  10/150  tr=21783.58050  val=21778.15149  best=21793.85942  patience=0/5  elapsed=3309s
+  epoch  15/150  tr=21722.14101  val=21720.61183  best=21740.13594  patience=1/5  elapsed=4967s
+  epoch  20/150  tr=21792.62998  val=21763.78492  best=21673.38274  patience=0/5  elapsed=6609s
+  epoch  25/150  tr=21639.81160  val=21640.07577  best=21651.38620  patience=0/5  elapsed=8276s
+  epoch  30/150  tr=21614.50344  val=21616.70998  best=21613.06134  patience=0/5  elapsed=9936s
+  epoch  35/150  tr=21585.22110  val=21580.11220  best=21584.17033  patience=0/5  elapsed=11590s
+  epoch  40/150  tr=21568.81347  val=21567.83595  best=21566.37559  patience=0/5  elapsed=13239s
+  epoch  45/150  tr=21580.29119  val=21547.98176  best=21561.82856  patience=2/5  elapsed=14891s
+  epoch  50/150  tr=21553.25368  val=21541.05771  best=21545.89334  patience=2/5  elapsed=16543s
+  epoch  55/150  tr=21528.64101  val=21528.61017  best=21518.57323  patience=0/5  elapsed=18205s
+  epoch  60/150  tr=21556.30982  val=21698.49822  best=21514.83419  patience=2/5  elapsed=19855s
+  epoch  65/150  tr=21502.77310  val=21508.84039  best=21509.93899  patience=0/5  elapsed=21506s
+  epoch  70/150  tr=21518.88225  val=21495.49021  best=21506.54295  patience=3/5  elapsed=23156s
+  epoch  75/150  tr=21530.95969  val=21488.04177  best=21491.23310  patience=0/5  elapsed=24818s
+  epoch  80/150  tr=21488.02367  val=21496.31380  best=21485.85726  patience=3/5  elapsed=26477s
+  Early stop at epoch 81  (best_val=21485.85726)
+  Model saved -> model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu1_du2.pt  (train time 26808s)
+
+[4] Inference on held-out CAL streams (pooled for calibration) ...
+
+[5] Calibrating thresholds on pooled cal stream ...
+  CU threshold (p99.9): 190.9689   DU threshold (p99.9): 220.8251
+
+[DONE] split 2/4 (held_out=cu1) complete. Checkpoint: model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu1_du2.pt
+
+==========================================================================================
+  LOO SPLIT 3/4:  held_out=cu2 (cu0_du0du1)   train=[cu1, cu3, cu4]
+==========================================================================================
+
+[0] ABLATION 1: no beta1, no /N_DU
+
+[1] Loading 3 train topologies, fitting v0 scaler ...
+  topo[0] cu1_du2             cu_s (143836, 7)  du_s (143836, 1, 30)  (mu=-0.545, sigma=14.600)
+  topo[1] cu2_du3du4du5       cu_s (143836, 7)  du_s (143836, 3, 30)  (mu=+0.093, sigma=8.102)
+  topo[2] cu3_du6du7du8du9    cu_s (143836, 7)  du_s (143836, 4, 30)  (mu=+0.379, sigma=5.383)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu1_du2            total=143836  fit=115069  cal=28767
+  topo[1] cu2_du3du4du5      total=143836  fit=115069  cal=28767
+  topo[2] cu3_du6du7du8du9   total=143836  fit=115069  cal=28767
+
+[3] Training CalibratedTopoAR on 3 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu1_du2            N_DU=1  windows=115006  (train=103505, val=11501)
+  topo[1] cu2_du3du4du5      N_DU=3  windows=115006  (train=103505, val=11501)
+  topo[2] cu3_du6du7du8du9   N_DU=4  windows=115006  (train=103505, val=11501)
+  epoch   1/150  tr=23541.10721  val=21900.18615  best=inf  patience=0/5  elapsed=329s
+  epoch   5/150  tr=21555.95489  val=21533.49566  best=21559.26134  patience=0/5  elapsed=1634s
+  epoch  10/150  tr=21486.04284  val=21473.29337  best=21479.62873  patience=1/5  elapsed=3273s
+  epoch  15/150  tr=21584.27451  val=21563.27995  best=21416.70433  patience=3/5  elapsed=4919s
+  Early stop at epoch 16  (best_val=21416.70433)
+  Model saved -> model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu0_du0du1.pt  (train time 5247s)
+
+[4] Inference on held-out CAL streams (pooled for calibration) ...
+
+[5] Calibrating thresholds on pooled cal stream ...
+  CU threshold (p99.9): 180.3974   DU threshold (p99.9): 236.9672
+
+[DONE] split 3/4 (held_out=cu2) complete. Checkpoint: model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu0_du0du1.pt
+
+==========================================================================================
+  LOO SPLIT 4/4:  held_out=cu3 (cu2_du3du4du5)   train=[cu1, cu2, cu4]
+==========================================================================================
+
+[0] ABLATION 1: no beta1, no /N_DU
+
+[1] Loading 3 train topologies, fitting v0 scaler ...
+  topo[0] cu1_du2             cu_s (143836, 7)  du_s (143836, 1, 30)  (mu=-0.467, sigma=13.097)
+  topo[1] cu0_du0du1          cu_s (143836, 7)  du_s (143836, 2, 30)  (mu=-0.056, sigma=8.125)
+  topo[2] cu3_du6du7du8du9    cu_s (143836, 7)  du_s (143836, 4, 30)  (mu=+0.674, sigma=4.893)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu1_du2            total=143836  fit=115069  cal=28767
+  topo[1] cu0_du0du1         total=143836  fit=115069  cal=28767
+  topo[2] cu3_du6du7du8du9   total=143836  fit=115069  cal=28767
+
+[3] Training CalibratedTopoAR on 3 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu1_du2            N_DU=1  windows=115006  (train=103505, val=11501)
+  topo[1] cu0_du0du1         N_DU=2  windows=115006  (train=103505, val=11501)
+  topo[2] cu3_du6du7du8du9   N_DU=4  windows=115006  (train=103505, val=11501)
+  epoch   1/150  tr=23701.80000  val=22115.54259  best=inf  patience=0/5  elapsed=328s
+  epoch   5/150  tr=21826.36614  val=21761.94578  best=21797.96807  patience=0/5  elapsed=1641s
+  epoch  10/150  tr=21725.45605  val=21659.50862  best=21691.56538  patience=0/5  elapsed=3279s
+  epoch  15/150  tr=21651.93932  val=21599.84784  best=21601.84055  patience=1/5  elapsed=4910s
+  epoch  20/150  tr=21531.08922  val=21536.82386  best=21504.64897  patience=1/5  elapsed=6546s
+  epoch  25/150  tr=21455.03713  val=21387.23643  best=21424.10723  patience=0/5  elapsed=8185s
+  epoch  30/150  tr=21410.16707  val=21345.10777  best=21313.69858  patience=0/5  elapsed=9825s
+  epoch  35/150  tr=21699.32143  val=21601.27500  best=21245.56489  patience=1/5  elapsed=11457s
+  epoch  40/150  tr=21220.99259  val=21139.20422  best=21153.06486  patience=0/5  elapsed=13093s
+  epoch  45/150  tr=21134.84410  val=21073.77310  best=21104.89556  patience=1/5  elapsed=14734s
+  epoch  50/150  tr=21204.27692  val=21022.46386  best=21050.08957  patience=3/5  elapsed=16370s
+  epoch  55/150  tr=21117.01931  val=21048.56740  best=20951.41233  patience=1/5  elapsed=18005s
+  epoch  60/150  tr=20928.64400  val=20920.02565  best=20882.28362  patience=1/5  elapsed=19657s
+  epoch  65/150  tr=20835.79017  val=21650.47810  best=20762.88524  patience=0/5  elapsed=21287s
+  Early stop at epoch 69  (best_val=20762.88524)
+  Model saved -> model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu2_du3du4du5.pt  (train time 22595s)
+
+[4] Inference on held-out CAL streams (pooled for calibration) ...
+
+[5] Calibrating thresholds on pooled cal stream ...
+  CU threshold (p99.9): 172.2460   DU threshold (p99.9): 258.6476
+
+[DONE] split 4/4 (held_out=cu3) complete. Checkpoint: model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu2_du3du4du5.pt
+
+
+==========================================================================================
+  ALL 4 LOO SPLITS DONE  (total elapsed 82172s)
+==========================================================================================
+  held_out=cu4  (cu3_du6du7du8du9  )  trained_on=[cu1, cu2, cu3]  epochs=83 best=78 time=27321s  cu_thr=174.90  du_thr=223.00  ckpt=model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu3_du6du7du8du9.pt
+  held_out=cu1  (cu1_du2           )  trained_on=[cu2, cu3, cu4]  epochs=81 best=76 time=26808s  cu_thr=190.97  du_thr=220.83  ckpt=model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu1_du2.pt
+  held_out=cu2  (cu0_du0du1        )  trained_on=[cu1, cu3, cu4]  epochs=16 best=11 time=5247s  cu_thr=180.40  du_thr=236.97  ckpt=model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu0_du0du1.pt
+  held_out=cu3  (cu2_du3du4du5     )  trained_on=[cu1, cu2, cu4]  epochs=69 best=64 time=22595s  cu_thr=172.25  du_thr=258.65  ckpt=model_ABL1_noNorm_DLUDP/normfix_model_ckpt_test_cu2_du3du4du5.pt

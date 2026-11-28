@@ -1,0 +1,181 @@
+RETRAIN LOO cu1,cu2,cu3,cu4 WITH BETA1 -- device=cuda  out_dir=model_4CU_BIDIR_beta1norm_retrain  TRAIN_ONLY=True
+
+==========================================================================================
+  LOO SPLIT 1/4:  held_out=cu1 (cu1_du2)   train=[cu2, cu3, cu4]
+==========================================================================================
+
+[0] Fitting beta1 N_DU-correction live from ['cu0_du0du1', 'cu2_du3du4du5', 'cu3_du6du7du8du9'] (fit_ndu_beta1.fit_betas) ...
+  cu0_du0du1 (N_DU=2): 130119 rows
+  cu2_du3du4du5 (N_DU=3): 130119 rows
+  cu3_du6du7du8du9 (N_DU=4): 130119 rows
+  -> cpu beta1=-0.00727959  mem_pct beta1=0.0277557  mem_bytes beta1=1.8918e+07
+  -> beta1 = {'mem_pct': 0.027755742892622948, 'mem_bytes': 18917950.0, 'cpu': -0.007279585115611553}
+
+[1] Loading 3 train topologies, fitting v0 scaler ...
+  topo[0] cu0_du0du1          cu_s (130119, 7)  du_s (130119, 2, 30)  (mu=-2.413, sigma=91.945)
+  topo[1] cu2_du3du4du5       cu_s (130119, 7)  du_s (130119, 3, 30)  (mu=-2.304, sigma=91.912)
+  topo[2] cu3_du6du7du8du9    cu_s (130119, 7)  du_s (130119, 4, 30)  (mu=-2.336, sigma=96.678)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu0_du0du1         total=130119  fit=104095  cal=26024
+  topo[1] cu2_du3du4du5      total=130119  fit=104095  cal=26024
+  topo[2] cu3_du6du7du8du9   total=130119  fit=104095  cal=26024
+
+[3] Training CalibratedTopoAR on 3 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu0_du0du1         N_DU=2  windows=104032  (train=93629, val=10403)
+  topo[1] cu2_du3du4du5      N_DU=3  windows=104032  (train=93629, val=10403)
+  topo[2] cu3_du6du7du8du9   N_DU=4  windows=104032  (train=93629, val=10403)
+  epoch   1/150  tr=21883.63283  val=21153.34446  best=inf  patience=0/5  elapsed=308s
+  epoch   5/150  tr=20912.76622  val=20836.61006  best=20962.72278  patience=0/5  elapsed=1529s
+  epoch  10/150  tr=19552.94496  val=19437.46729  best=19801.52680  patience=0/5  elapsed=3055s
+  epoch  15/150  tr=19162.39754  val=19162.95374  best=19139.71564  patience=0/5  elapsed=4587s
+  epoch  20/150  tr=18982.59759  val=19029.83989  best=18988.19900  patience=0/5  elapsed=6123s
+  epoch  25/150  tr=18907.48374  val=18980.86357  best=18926.92415  patience=0/5  elapsed=7656s
+  epoch  30/150  tr=18848.35998  val=18880.17729  best=18846.33767  patience=0/5  elapsed=9178s
+  epoch  35/150  tr=18835.54955  val=18842.10623  best=18838.54761  patience=0/5  elapsed=10699s
+  epoch  40/150  tr=18788.37248  val=18805.83705  best=18803.81892  patience=0/5  elapsed=12230s
+  Early stop at epoch 44  (best_val=18803.81892)
+  Model saved -> model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu1_du2.pt  (train time 13451s)
+
+[4] Inference on held-out CAL streams (pooled for calibration) ...
+
+[5] Calibrating thresholds on pooled cal stream ...
+  CU threshold (p99.9): 264.5151   DU threshold (p99.9): 272.8532
+
+[DONE] split 1/4 (held_out=cu1) complete. Checkpoint: model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu1_du2.pt
+
+==========================================================================================
+  LOO SPLIT 2/4:  held_out=cu2 (cu0_du0du1)   train=[cu1, cu3, cu4]
+==========================================================================================
+
+[0] Fitting beta1 N_DU-correction live from ['cu1_du2', 'cu2_du3du4du5', 'cu3_du6du7du8du9'] (fit_ndu_beta1.fit_betas) ...
+  cu1_du2 (N_DU=1): 130119 rows
+  cu2_du3du4du5 (N_DU=3): 130119 rows
+  cu3_du6du7du8du9 (N_DU=4): 130119 rows
+  -> cpu beta1=0.00965199  mem_pct beta1=0.0278642  mem_bytes beta1=1.90119e+07
+  -> beta1 = {'mem_pct': 0.0278642438352108, 'mem_bytes': 19011914.0, 'cpu': 0.009651988744735718}
+
+[1] Loading 3 train topologies, fitting v0 scaler ...
+  topo[0] cu1_du2             cu_s (130119, 7)  du_s (130119, 1, 30)  (mu=-2.119, sigma=73.746)
+  topo[1] cu2_du3du4du5       cu_s (130119, 7)  du_s (130119, 3, 30)  (mu=-1.890, sigma=76.825)
+  topo[2] cu3_du6du7du8du9    cu_s (130119, 7)  du_s (130119, 4, 30)  (mu=-2.033, sigma=80.137)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu1_du2            total=130119  fit=104095  cal=26024
+  topo[1] cu2_du3du4du5      total=130119  fit=104095  cal=26024
+  topo[2] cu3_du6du7du8du9   total=130119  fit=104095  cal=26024
+
+[3] Training CalibratedTopoAR on 3 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu1_du2            N_DU=1  windows=104032  (train=93629, val=10403)
+  topo[1] cu2_du3du4du5      N_DU=3  windows=104032  (train=93629, val=10403)
+  topo[2] cu3_du6du7du8du9   N_DU=4  windows=104032  (train=93629, val=10403)
+  epoch   1/150  tr=20408.41758  val=19634.47496  best=inf  patience=0/5  elapsed=306s
+  epoch   5/150  tr=19528.03977  val=19440.58657  best=19507.99389  patience=0/5  elapsed=1518s
+  epoch  10/150  tr=18530.15342  val=18389.21772  best=18531.16729  patience=0/5  elapsed=3025s
+  epoch  15/150  tr=18273.52105  val=18206.78747  best=18332.51972  patience=1/5  elapsed=4544s
+  epoch  20/150  tr=19118.48578  val=19385.58383  best=18153.60321  patience=0/5  elapsed=6069s
+  Early stop at epoch 24  (best_val=18153.60321)
+  Model saved -> model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu0_du0du1.pt  (train time 7285s)
+
+[4] Inference on held-out CAL streams (pooled for calibration) ...
+
+[5] Calibrating thresholds on pooled cal stream ...
+  CU threshold (p99.9): 921.4317   DU threshold (p99.9): 293.9384
+
+[DONE] split 2/4 (held_out=cu2) complete. Checkpoint: model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu0_du0du1.pt
+
+==========================================================================================
+  LOO SPLIT 3/4:  held_out=cu3 (cu2_du3du4du5)   train=[cu1, cu2, cu4]
+==========================================================================================
+
+[0] Fitting beta1 N_DU-correction live from ['cu1_du2', 'cu0_du0du1', 'cu3_du6du7du8du9'] (fit_ndu_beta1.fit_betas) ...
+  cu1_du2 (N_DU=1): 130119 rows
+  cu0_du0du1 (N_DU=2): 130119 rows
+  cu3_du6du7du8du9 (N_DU=4): 130119 rows
+  -> cpu beta1=0.00652389  mem_pct beta1=0.0278182  mem_bytes beta1=1.8994e+07
+  -> beta1 = {'mem_pct': 0.027818193659186363, 'mem_bytes': 18993970.0, 'cpu': 0.006523890420794487}
+
+[1] Loading 3 train topologies, fitting v0 scaler ...
+  topo[0] cu1_du2             cu_s (130119, 7)  du_s (130119, 1, 30)  (mu=-4.178, sigma=154.621)
+  topo[1] cu0_du0du1          cu_s (130119, 7)  du_s (130119, 2, 30)  (mu=-2.992, sigma=218.934)
+  topo[2] cu3_du6du7du8du9    cu_s (130119, 7)  du_s (130119, 4, 30)  (mu=-3.839, sigma=240.826)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu1_du2            total=130119  fit=104095  cal=26024
+  topo[1] cu0_du0du1         total=130119  fit=104095  cal=26024
+  topo[2] cu3_du6du7du8du9   total=130119  fit=104095  cal=26024
+
+[3] Training CalibratedTopoAR on 3 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu1_du2            N_DU=1  windows=104032  (train=93629, val=10403)
+  topo[1] cu0_du0du1         N_DU=2  windows=104032  (train=93629, val=10403)
+  topo[2] cu3_du6du7du8du9   N_DU=4  windows=104032  (train=93629, val=10403)
+  epoch   1/150  tr=25030.91228  val=24170.05669  best=inf  patience=0/5  elapsed=297s
+  epoch   5/150  tr=23753.70087  val=23456.24995  best=23843.46724  patience=0/5  elapsed=1506s
+  epoch  10/150  tr=21910.17386  val=21772.61530  best=21930.10706  patience=0/5  elapsed=3027s
+  epoch  15/150  tr=21540.49898  val=21452.57328  best=21491.27992  patience=0/5  elapsed=4545s
+  epoch  20/150  tr=21371.67862  val=21271.98498  best=21340.45166  patience=1/5  elapsed=6058s
+  epoch  25/150  tr=21456.08342  val=21247.45770  best=21255.51151  patience=2/5  elapsed=7568s
+  epoch  30/150  tr=21251.94678  val=21215.37284  best=21172.44247  patience=1/5  elapsed=9087s
+  epoch  35/150  tr=21132.15736  val=21434.32100  best=21098.76161  patience=0/5  elapsed=10609s
+  epoch  40/150  tr=21050.36132  val=21032.11079  best=21075.03482  patience=2/5  elapsed=12119s
+  epoch  45/150  tr=21037.85934  val=21035.30429  best=21008.56407  patience=1/5  elapsed=13640s
+  epoch  50/150  tr=21685.07911  val=21853.50673  best=20976.77958  patience=0/5  elapsed=15159s
+  Early stop at epoch 54  (best_val=20976.77958)
+  Model saved -> model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu2_du3du4du5.pt  (train time 16379s)
+
+[4] Inference on held-out CAL streams (pooled for calibration) ...
+
+[5] Calibrating thresholds on pooled cal stream ...
+  CU threshold (p99.9): 286.5986   DU threshold (p99.9): 276.1822
+
+[DONE] split 3/4 (held_out=cu3) complete. Checkpoint: model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu2_du3du4du5.pt
+
+==========================================================================================
+  LOO SPLIT 4/4:  held_out=cu4 (cu3_du6du7du8du9)   train=[cu1, cu2, cu3]
+==========================================================================================
+
+[0] Fitting beta1 N_DU-correction live from ['cu1_du2', 'cu0_du0du1', 'cu2_du3du4du5'] (fit_ndu_beta1.fit_betas) ...
+  cu1_du2 (N_DU=1): 130119 rows
+  cu0_du0du1 (N_DU=2): 130119 rows
+  cu2_du3du4du5 (N_DU=3): 130119 rows
+  -> cpu beta1=0.0164558  mem_pct beta1=0.0280781  mem_bytes beta1=1.90436e+07
+  -> beta1 = {'mem_pct': 0.02807808481156826, 'mem_bytes': 19043558.0, 'cpu': 0.01645580492913723}
+
+[1] Loading 3 train topologies, fitting v0 scaler ...
+  topo[0] cu1_du2             cu_s (130119, 7)  du_s (130119, 1, 30)  (mu=-6.704, sigma=269.758)
+  topo[1] cu0_du0du1          cu_s (130119, 7)  du_s (130119, 2, 30)  (mu=-6.365, sigma=282.982)
+  topo[2] cu2_du3du4du5       cu_s (130119, 7)  du_s (130119, 3, 30)  (mu=-6.591, sigma=282.730)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu1_du2            total=130119  fit=104095  cal=26024
+  topo[1] cu0_du0du1         total=130119  fit=104095  cal=26024
+  topo[2] cu2_du3du4du5      total=130119  fit=104095  cal=26024
+
+[3] Training CalibratedTopoAR on 3 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu1_du2            N_DU=1  windows=104032  (train=93629, val=10403)
+  topo[1] cu0_du0du1         N_DU=2  windows=104032  (train=93629, val=10403)
+  topo[2] cu2_du3du4du5      N_DU=3  windows=104032  (train=93629, val=10403)
+  epoch   1/150  tr=87779.68391  val=86009.83861  best=inf  patience=0/5  elapsed=300s
+  epoch   5/150  tr=79516.32891  val=76303.20808  best=80653.36598  patience=0/5  elapsed=1508s
+  epoch  10/150  tr=64152.04374  val=62072.30294  best=64140.85166  patience=0/5  elapsed=3023s
+  epoch  15/150  tr=61092.84567  val=62709.60899  best=61141.90574  patience=0/5  elapsed=4542s
+  epoch  20/150  tr=59547.91059  val=59510.08705  best=59903.58178  patience=0/5  elapsed=6055s
+  epoch  25/150  tr=59429.58688  val=59482.45398  best=58320.74212  patience=1/5  elapsed=7567s
+  Early stop at epoch 28  (best_val=58320.74212)
+  Model saved -> model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu3_du6du7du8du9.pt  (train time 8476s)
+
+[4] Inference on held-out CAL streams (pooled for calibration) ...
+
+[5] Calibrating thresholds on pooled cal stream ...
+  CU threshold (p99.9): 279.2434   DU threshold (p99.9): 279.8031
+
+[DONE] split 4/4 (held_out=cu4) complete. Checkpoint: model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu3_du6du7du8du9.pt
+
+
+==========================================================================================
+  ALL 4 LOO SPLITS DONE  (total elapsed 45783s)
+==========================================================================================
+  held_out=cu1  (cu1_du2           )  trained_on=[cu2, cu3, cu4]  beta1={'mem_pct': 0.027756, 'mem_bytes': 18917950.0, 'cpu': -0.00728}  cu_thr=264.52  du_thr=272.85  ckpt=model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu1_du2.pt
+  held_out=cu2  (cu0_du0du1        )  trained_on=[cu1, cu3, cu4]  beta1={'mem_pct': 0.027864, 'mem_bytes': 19011914.0, 'cpu': 0.009652}  cu_thr=921.43  du_thr=293.94  ckpt=model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu0_du0du1.pt
+  held_out=cu3  (cu2_du3du4du5     )  trained_on=[cu1, cu2, cu4]  beta1={'mem_pct': 0.027818, 'mem_bytes': 18993970.0, 'cpu': 0.006524}  cu_thr=286.60  du_thr=276.18  ckpt=model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu2_du3du4du5.pt
+  held_out=cu4  (cu3_du6du7du8du9  )  trained_on=[cu1, cu2, cu3]  beta1={'mem_pct': 0.028078, 'mem_bytes': 19043558.0, 'cpu': 0.016456}  cu_thr=279.24  du_thr=279.80  ckpt=model_4CU_BIDIR_beta1norm_retrain/normfix_model_ckpt_test_cu3_du6du7du8du9.pt

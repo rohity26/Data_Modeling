@@ -1,0 +1,16 @@
+
+===============================================================================================
+test_csv_vartraffic_1cu1du -- CU + DU0, 4 stresses, OLD checkpoints, cu1_du2 held-out
+===============================================================================================
+
+--- orig-registry checkpoint (trained_on=[cu2,cu3,cu4]) ---
+  cu_eps=40.81 du_eps=153.58:
+    cu (srscu0): CPU=0.937 (tp=298,fp=40,fn=0), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.985 (tp=296,fp=6,fn=3), FLAP=0.987 (tp=294,fp=2,fn=6)
+    du0 (srsdu0): CPU=0.548 (tp=298,fp=491,fn=0), MEM=0.527 (tp=298,fp=534,fn=0), NET=0.470 (tp=255,fp=532,fn=44), FLAP=0.529 (tp=300,fp=535,fn=0)
+
+--- new-registry checkpoint (trained_on=[cu4,cu7,cu10]) ---
+  cu_eps=46.68 du_eps=189.38:
+    cu (srscu0): CPU=0.864 (tp=298,fp=94,fn=0), MEM=0.960 (tp=298,fp=25,fn=0), NET=0.898 (tp=285,fp=51,fn=14), FLAP=0.965 (tp=292,fp=13,fn=8)
+    du0 (srsdu0): CPU=0.990 (tp=292,fp=0,fn=6), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.980 (tp=287,fp=0,fn=12), FLAP=0.995 (tp=297,fp=0,fn=3)
+
+ALL DONE -- saved eval_vartraffic_1cu1du_4stress_newmodel_results.json

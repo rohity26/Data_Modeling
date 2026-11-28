@@ -1,0 +1,29 @@
+RETRAIN LOO cu1,cu2,cu3,cu4 WITH BETA1 -- device=cuda  out_dir=model_ABL2_sharedEnc_DLUDP  TRAIN_ONLY=True
+
+==========================================================================================
+  LOO SPLIT 1/4:  held_out=cu4 (cu3_du6du7du8du9)   train=[cu1, cu2, cu3]
+==========================================================================================
+
+[0] Fitting beta1 N_DU-correction live from ['cu1_du2', 'cu0_du0du1', 'cu2_du3du4du5'] (fit_ndu_beta1.fit_betas) ...
+  cu1_du2 (N_DU=1): 143836 rows
+  cu0_du0du1 (N_DU=2): 143836 rows
+  cu2_du3du4du5 (N_DU=3): 143836 rows
+  -> cpu beta1=0.00410854  mem_pct beta1=0.0280129  mem_bytes beta1=1.89904e+07
+  -> beta1 = {'mem_pct': 0.028012901544570923, 'mem_bytes': 18990406.0, 'cpu': 0.004108544904738665}
+
+[1] Loading 3 train topologies, fitting v0 scaler ...
+  topo[0] cu1_du2             cu_s (143836, 7)  du_s (143836, 1, 30)  (mu=-8.960, sigma=267.865)
+  topo[1] cu0_du0du1          cu_s (143836, 7)  du_s (143836, 2, 30)  (mu=-8.864, sigma=271.436)
+  topo[2] cu2_du3du4du5       cu_s (143836, 7)  du_s (143836, 3, 30)  (mu=-8.812, sigma=271.737)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu1_du2            total=143836  fit=115069  cal=28767
+  topo[1] cu0_du0du1         total=143836  fit=115069  cal=28767
+  topo[2] cu2_du3du4du5      total=143836  fit=115069  cal=28767
+
+[3] Training CalibratedTopoAR on 3 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu1_du2            N_DU=1  windows=115006  (train=103505, val=11501)
+  topo[1] cu0_du0du1         N_DU=2  windows=115006  (train=103505, val=11501)
+  topo[2] cu2_du3du4du5      N_DU=3  windows=115006  (train=103505, val=11501)
+  epoch   1/150  tr=95616.65380  val=86568.83420  best=inf  patience=0/5  elapsed=258s
+  epoch   5/150  tr=79251.68475  val=79434.42355  best=80426.15969  patience=0/5  elapsed=1282s

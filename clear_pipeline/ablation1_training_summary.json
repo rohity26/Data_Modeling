@@ -1,0 +1,39 @@
+{
+ "ablation": "A1_no_normalization",
+ "total_seconds": 82171.86104631424,
+ "total_hours": 22.82551695730951,
+ "splits": [
+  {
+   "held_out": "cu4",
+   "epochs_run": 83,
+   "best_epoch": 78,
+   "best_val_loss": 20183.574754050926,
+   "stop_reason": "early_stop",
+   "train_seconds": 27320.75460076332
+  },
+  {
+   "held_out": "cu1",
+   "epochs_run": 81,
+   "best_epoch": 76,
+   "best_val_loss": 21485.857262731482,
+   "stop_reason": "early_stop",
+   "train_seconds": 26808.05693745613
+  },
+  {
+   "held_out": "cu2",
+   "epochs_run": 16,
+   "best_epoch": 11,
+   "best_val_loss": 21416.704325810184,
+   "stop_reason": "early_stop",
+   "train_seconds": 5247.194153547287
+  },
+  {
+   "held_out": "cu3",
+   "epochs_run": 69,
+   "best_epoch": 64,
+   "best_val_loss": 20762.885243055556,
+   "stop_reason": "early_stop",
+   "train_seconds": 22594.63582134247
+  }
+ ]
+}

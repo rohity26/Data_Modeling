@@ -1,0 +1,19 @@
+[cu0_du0du1] nodes=67 windows total=28765 train=25889 val=2876
+  epoch 1 train=0.087510 val=0.016503 best=0.016503
+  epoch 2 train=0.019674 val=0.010170 best=0.010170
+  epoch 3 train=0.014790 val=0.009187 best=0.009187
+  epoch 10 train=0.010428 val=0.008031 best=0.008031
+  epoch 20 train=0.009407 val=0.007618 best=0.007618
+  epoch 30 train=0.008945 val=0.008562 best=0.007618
+  early stop at epoch 35
+[cu0_du0du1] validation-max threshold = 31.5834
+  CPU cu  : F1_val=0.000 F1_best(oracle)=0.738
+  CPU du0 : F1_val=0.000 F1_best(oracle)=0.597
+  CPU du1 : F1_val=0.000 F1_best(oracle)=0.566
+  MEM cu  : F1_val=0.000 F1_best(oracle)=0.692
+  MEM du0 : F1_val=0.000 F1_best(oracle)=0.779
+  MEM du1 : F1_val=0.000 F1_best(oracle)=0.700
+  NET cu  : F1_val=0.000 F1_best(oracle)=0.561
+  NET du0 : F1_val=0.000 F1_best(oracle)=0.870
+  NET du1 : F1_val=0.069 F1_best(oracle)=0.884
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/gdn_native_cu0_du0du1_results.json

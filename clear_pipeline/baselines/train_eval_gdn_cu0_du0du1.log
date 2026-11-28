@@ -1,0 +1,45 @@
+[cu0_du0du1] cu_id=srscu0 du_ids=['srsdu0', 'srsdu1'] pci_ids=[1, 2]
+[cu0_du0du1] node_num (feats) = 67, n_rows = 143836
+[cu0_du0du1] windows: total=28765 train=25889 val=2876
+  epoch 1/100  train_mse=44090.736368  val_mse=49309.165621  (best)
+  epoch 2/100  train_mse=42248.489749  val_mse=47809.485366  (best)
+  epoch 3/100  train_mse=40617.839016  val_mse=46593.365180  (best)
+  epoch 4/100  train_mse=39835.391491  val_mse=46401.616064  (best)
+  epoch 5/100  train_mse=39704.048499  val_mse=46343.314690  (best)
+  epoch 6/100  train_mse=39633.252970  val_mse=46343.381956  (no improve 1/15)
+  epoch 7/100  train_mse=39602.240406  val_mse=46313.784152  (best)
+  epoch 8/100  train_mse=39948.328890  val_mse=46334.091690  (no improve 1/15)
+  epoch 9/100  train_mse=39907.060350  val_mse=46301.785522  (best)
+  epoch 10/100  train_mse=39710.637594  val_mse=45945.379037  (best)
+  epoch 11/100  train_mse=39560.318517  val_mse=46280.742993  (no improve 1/15)
+  epoch 12/100  train_mse=39855.372113  val_mse=46293.899244  (no improve 2/15)
+  epoch 13/100  train_mse=39623.813120  val_mse=46309.935672  (no improve 3/15)
+  epoch 14/100  train_mse=39875.486134  val_mse=46356.716409  (no improve 4/15)
+  epoch 15/100  train_mse=39605.904472  val_mse=46351.513009  (no improve 5/15)
+  epoch 16/100  train_mse=39586.825612  val_mse=46353.367089  (no improve 6/15)
+  epoch 17/100  train_mse=39610.293917  val_mse=46327.594441  (no improve 7/15)
+  epoch 18/100  train_mse=39869.550843  val_mse=46350.192416  (no improve 8/15)
+  epoch 19/100  train_mse=39665.731216  val_mse=46350.432777  (no improve 9/15)
+  epoch 20/100  train_mse=39829.498231  val_mse=46346.982141  (no improve 10/15)
+  epoch 21/100  train_mse=39607.929567  val_mse=46345.883125  (no improve 11/15)
+  epoch 22/100  train_mse=39622.888593  val_mse=46346.111190  (no improve 12/15)
+  epoch 23/100  train_mse=39626.253707  val_mse=46361.525119  (no improve 13/15)
+  epoch 24/100  train_mse=39611.560822  val_mse=46360.147747  (no improve 14/15)
+  epoch 25/100  train_mse=39617.283612  val_mse=46364.749668  (no improve 15/15)
+  early stopping at epoch 25
+[cu0_du0du1] checkpoint saved -> /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/checkpoints/gdn_cu0_du0du1.pt (best_val_mse=45945.379037)
+
+==========================================================================================
+GDN baseline -- cu0_du0du1, test_csv_dl_udp_2iface
+==========================================================================================
+  CPU CU   (srscu0): F1=1.000 thr=1290.5282 tp=238 fp=0 fn=0
+  CPU DU0 (srsdu0): F1=0.998 thr=5278.7189 tp=270 fp=1 fn=0
+  CPU DU1 (srsdu1): F1=1.000 thr=2942.8616 tp=241 fp=0 fn=0
+  MEM CU   (srscu0): F1=1.000 thr=1198.8591 tp=234 fp=0 fn=0
+  MEM DU0 (srsdu0): F1=0.987 thr=41.2644 tp=230 fp=6 fn=0
+  MEM DU1 (srsdu1): F1=0.996 thr=189.0012 tp=253 fp=2 fn=0
+  NET CU   (srscu0): F1=0.998 thr=74994.4764 tp=239 fp=1 fn=0
+  NET DU0 (srsdu0): F1=0.996 thr=78003.0485 tp=234 fp=2 fn=0
+  NET DU1 (srsdu1): F1=0.992 thr=15635.2095 tp=248 fp=4 fn=0
+
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/gdn_cu0_du0du1_results.json

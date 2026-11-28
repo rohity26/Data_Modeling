@@ -1,0 +1,14 @@
+[cu1_du2] feats=37 (cu 7, du 30 each) rows=143836 train_win=2023 heldout_win=224 chunks=[(0, 37)] dev=cuda
+  [cu1_du2 cols 0:37] epoch 20/100 loss=0.06637
+  [cu1_du2 cols 0:37] epoch 40/100 loss=0.05463
+  [cu1_du2 cols 0:37] epoch 60/100 loss=0.04647
+  [cu1_du2 cols 0:37] epoch 80/100 loss=0.04361
+  [cu1_du2 cols 0:37] epoch 100/100 loss=0.04256
+[cu1_du2] thresholds: held-out max median=0.9608
+  CPU cu: F1_val=0.542 (tp=250 fp=423 fn=0) F1_p999=0.542
+  CPU du0: F1_val=0.881 (tp=245 fp=64 fn=2) F1_p999=0.647
+  MEM cu: F1_val=0.541 (tp=237 fp=402 fn=0) F1_p999=0.541
+  MEM du0: F1_val=0.978 (tp=240 fp=2 fn=9) F1_p999=0.608
+  NET cu: F1_val=0.000 (tp=0 fp=5 fn=243) F1_p999=0.024
+  NET du0: F1_val=0.541 (tp=261 fp=442 fn=0) F1_p999=0.541
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/spotlight_native_cu1_du2_results.json

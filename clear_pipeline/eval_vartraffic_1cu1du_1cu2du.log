@@ -1,0 +1,49 @@
+==========================================================================================
+PART 1: LOO (orig-registry held-out checkpoints)
+==========================================================================================
+1cu1du: ckpt held_out=cu1_du2 cu_eps=43.98 du_eps=152.56
+  [LOO 1cu1du]
+    cu: CPU=0.936 (tp=298,fp=41,fn=0), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.988 (tp=298,fp=6,fn=1), FLAP=0.988 (tp=294,fp=1,fn=6)
+    du0: CPU=0.526 (tp=298,fp=537,fn=0), MEM=0.526 (tp=298,fp=537,fn=0), NET=0.509 (tp=285,fp=536,fn=14), FLAP=0.529 (tp=300,fp=535,fn=0)
+1cu2du: ckpt held_out=cu0_du0du1 cu_eps=40.69 du_eps=154.08
+  [LOO 1cu2du]
+    cu: CPU=0.998 (tp=297,fp=0,fn=1), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.985 (tp=290,fp=0,fn=9), FLAP=0.990 (tp=294,fp=0,fn=6)
+    du0: CPU=0.541 (tp=298,fp=506,fn=0), MEM=0.579 (tp=298,fp=433,fn=0), NET=0.654 (tp=188,fp=88,fn=111), FLAP=0.700 (tp=297,fp=251,fn=3)
+    du1: CPU=0.604 (tp=298,fp=391,fn=0), MEM=0.746 (tp=298,fp=203,fn=0), NET=0.839 (tp=216,fp=0,fn=83), FLAP=0.867 (tp=300,fp=92,fn=0)
+==========================================================================================
+PART 2: Big->Small (new-registry cu1,4,7,10 checkpoints)
+==========================================================================================
+ckpt=cu1 (held_out=cu1_du2, trained_on=['cu4', 'cu7', 'cu10']) cu_eps=56.96 du_eps=194.13
+  [cu1-ckpt -> 1cu1du]
+    cu: CPU=0.876 (tp=298,fp=84,fn=0), MEM=0.993 (tp=298,fp=4,fn=0), NET=0.916 (tp=299,fp=55,fn=0), FLAP=0.978 (tp=294,fp=7,fn=6)
+    du0: CPU=0.990 (tp=292,fp=0,fn=6), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.980 (tp=287,fp=0,fn=12), FLAP=0.995 (tp=297,fp=0,fn=3)
+  [cu1-ckpt -> 1cu2du]
+    cu: CPU=0.998 (tp=297,fp=0,fn=1), MEM=0.998 (tp=298,fp=1,fn=0), NET=0.993 (tp=295,fp=0,fn=4), FLAP=0.988 (tp=294,fp=1,fn=6)
+    du0: CPU=0.993 (tp=294,fp=0,fn=4), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.619 (tp=134,fp=0,fn=165), FLAP=0.995 (tp=297,fp=0,fn=3)
+    du1: CPU=0.992 (tp=293,fp=0,fn=5), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.741 (tp=176,fp=0,fn=123), FLAP=0.995 (tp=297,fp=0,fn=3)
+ckpt=cu4 (held_out=cu3_du6du7du8du9, trained_on=['cu1', 'cu7', 'cu10']) cu_eps=44.93 du_eps=179.94
+  [cu4-ckpt -> 1cu1du]
+    cu: CPU=0.968 (tp=298,fp=20,fn=0), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.977 (tp=291,fp=6,fn=8), FLAP=0.990 (tp=294,fp=0,fn=6)
+    du0: CPU=0.997 (tp=296,fp=0,fn=2), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.981 (tp=288,fp=0,fn=11), FLAP=0.995 (tp=297,fp=0,fn=3)
+  [cu4-ckpt -> 1cu2du]
+    cu: CPU=0.998 (tp=297,fp=0,fn=1), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.990 (tp=293,fp=0,fn=6), FLAP=0.990 (tp=294,fp=0,fn=6)
+    du0: CPU=0.998 (tp=297,fp=0,fn=1), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.809 (tp=203,fp=0,fn=96), FLAP=0.995 (tp=297,fp=0,fn=3)
+    du1: CPU=0.997 (tp=296,fp=0,fn=2), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.832 (tp=213,fp=0,fn=86), FLAP=0.995 (tp=297,fp=0,fn=3)
+ckpt=cu7 (held_out=cu0_7du, trained_on=['cu1', 'cu4', 'cu10']) cu_eps=40.71 du_eps=155.55
+  [cu7-ckpt -> 1cu1du]
+    cu: CPU=0.946 (tp=298,fp=34,fn=0), MEM=0.995 (tp=298,fp=3,fn=0), NET=0.937 (tp=276,fp=14,fn=23), FLAP=0.982 (tp=294,fp=5,fn=6)
+    du0: CPU=0.997 (tp=296,fp=0,fn=2), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.938 (tp=264,fp=0,fn=35), FLAP=0.940 (tp=297,fp=35,fn=3)
+  [cu7-ckpt -> 1cu2du]
+    cu: CPU=0.990 (tp=297,fp=5,fn=1), MEM=0.985 (tp=298,fp=9,fn=0), NET=0.982 (tp=293,fp=5,fn=6), FLAP=0.985 (tp=294,fp=3,fn=6)
+    du0: CPU=0.849 (tp=298,fp=106,fn=0), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.812 (tp=250,fp=67,fn=49), FLAP=0.893 (tp=297,fp=68,fn=3)
+    du1: CPU=0.939 (tp=298,fp=39,fn=0), MEM=0.831 (tp=298,fp=121,fn=0), NET=0.832 (tp=213,fp=0,fn=86), FLAP=0.993 (tp=297,fp=1,fn=3)
+ckpt=cu10 (held_out=cu0_10du, trained_on=['cu1', 'cu4', 'cu7']) cu_eps=45.28 du_eps=194.99
+  [cu10-ckpt -> 1cu1du]
+    cu: CPU=0.934 (tp=298,fp=42,fn=0), MEM=0.995 (tp=298,fp=3,fn=0), NET=0.959 (tp=291,fp=17,fn=8), FLAP=0.980 (tp=294,fp=6,fn=6)
+    du0: CPU=0.979 (tp=286,fp=0,fn=12), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.976 (tp=285,fp=0,fn=14), FLAP=0.995 (tp=297,fp=0,fn=3)
+  [cu10-ckpt -> 1cu2du]
+    cu: CPU=0.990 (tp=297,fp=5,fn=1), MEM=0.992 (tp=298,fp=5,fn=0), NET=0.987 (tp=295,fp=4,fn=4), FLAP=0.987 (tp=294,fp=2,fn=6)
+    du0: CPU=0.988 (tp=291,fp=0,fn=7), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.764 (tp=185,fp=0,fn=114), FLAP=0.995 (tp=297,fp=0,fn=3)
+    du1: CPU=0.978 (tp=285,fp=0,fn=13), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.837 (tp=215,fp=0,fn=84), FLAP=0.995 (tp=297,fp=0,fn=3)
+
+ALL DONE

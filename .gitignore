@@ -36,3 +36,15 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Ablation/baseline additions: vendored repos, archives, large outputs
+clear_pipeline/baselines/spotlight_repo/
+clear_pipeline/baselines/checkpoints/
+*.zip
+*.tar
+*.tar.gz
+*.npy
+*.pkl
+*.h5
+clear_pipeline/model_ABL*/
+clear_pipeline/scratchpad/

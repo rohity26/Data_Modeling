@@ -1,0 +1,14 @@
+[cu1_du2] feats=37 rows=143836
+  epoch 1/5 mean_loss=0.011192
+  epoch 2/5 mean_loss=0.004367
+  epoch 3/5 mean_loss=0.002501
+  epoch 4/5 mean_loss=0.001628
+  epoch 5/5 mean_loss=0.000986
+[cu1_du2] train scores mean=0.000493 p99=0.001410 p99.9=0.007180
+  CPU cu  : F1_PA=1.000 F1_pointwise=0.996 thr=0.02498
+  CPU du0 : F1_PA=0.998 F1_pointwise=0.994 thr=0.00825
+  MEM cu  : F1_PA=1.000 F1_pointwise=0.996 thr=0.02500
+  MEM du0 : F1_PA=1.000 F1_pointwise=0.994 thr=0.02511
+  NET cu  : F1_PA=0.000 F1_pointwise=0.000 thr=0.03528
+  NET du0 : F1_PA=1.000 F1_pointwise=0.998 thr=0.01420
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_native2_cu1_du2_results.json

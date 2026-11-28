@@ -1,0 +1,31 @@
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_model.py:96: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer was not TransformerEncoderLayer
+  self.transformer_encoder = nn.TransformerEncoder(encoder_layers, 1)
+[cu0_du0du1] train scores n=143836 mean=45406.57197 p99.9=2522009.93267
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  CPU cu  : F1_PA=0.000 F1_pointwise=0.000 thr=2596554.82036
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  CPU du0 : F1_PA=0.000 F1_pointwise=0.000 thr=2744618.29387
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  CPU du1 : F1_PA=0.000 F1_pointwise=0.000 thr=2743943.72378
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  MEM cu  : F1_PA=0.000 F1_pointwise=0.000 thr=2686956.84675
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  MEM du0 : F1_PA=0.000 F1_pointwise=0.000 thr=2722856.92197
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  MEM du1 : F1_PA=0.000 F1_pointwise=0.000 thr=2744618.29387
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  NET cu  : F1_PA=0.000 F1_pointwise=0.000 thr=2601832.55218
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  NET du0 : F1_PA=1.000 F1_pointwise=0.050 thr=2737198.02280
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  NET du1 : F1_PA=1.000 F1_pointwise=0.136 thr=2669096.42383
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_native_cu0_du0du1_results.json

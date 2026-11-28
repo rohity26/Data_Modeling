@@ -1,0 +1,22 @@
+
+===============================================================================================
+Big->Small: test_csv_vartraffic_1cu2du (target=cu0_du0du1) scored by each NEW-registry (cu1,4,7,10) OLD checkpoint
+===============================================================================================
+  ckpt=cu1 (cu1_du2, trained_on=['cu4', 'cu7', 'cu10']) cu_eps=56.96 du_eps=194.13:
+    cu (srscu0): CPU=0.998 (tp=297,fp=0,fn=1), MEM=0.998 (tp=298,fp=1,fn=0), NET=0.993 (tp=295,fp=0,fn=4), FLAP=0.988 (tp=294,fp=1,fn=6)
+    du0 (srsdu0): CPU=0.993 (tp=294,fp=0,fn=4), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.619 (tp=134,fp=0,fn=165), FLAP=0.995 (tp=297,fp=0,fn=3)
+    du1 (srsdu1): CPU=0.992 (tp=293,fp=0,fn=5), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.741 (tp=176,fp=0,fn=123), FLAP=0.995 (tp=297,fp=0,fn=3)
+  ckpt=cu4 (cu3_du6du7du8du9, trained_on=['cu1', 'cu7', 'cu10']) cu_eps=44.93 du_eps=179.94:
+    cu (srscu0): CPU=0.998 (tp=297,fp=0,fn=1), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.990 (tp=293,fp=0,fn=6), FLAP=0.990 (tp=294,fp=0,fn=6)
+    du0 (srsdu0): CPU=0.998 (tp=297,fp=0,fn=1), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.809 (tp=203,fp=0,fn=96), FLAP=0.995 (tp=297,fp=0,fn=3)
+    du1 (srsdu1): CPU=0.997 (tp=296,fp=0,fn=2), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.832 (tp=213,fp=0,fn=86), FLAP=0.995 (tp=297,fp=0,fn=3)
+  ckpt=cu7 (cu0_7du, trained_on=['cu1', 'cu4', 'cu10']) cu_eps=40.71 du_eps=155.55:
+    cu (srscu0): CPU=0.990 (tp=297,fp=5,fn=1), MEM=0.985 (tp=298,fp=9,fn=0), NET=0.982 (tp=293,fp=5,fn=6), FLAP=0.985 (tp=294,fp=3,fn=6)
+    du0 (srsdu0): CPU=0.849 (tp=298,fp=106,fn=0), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.812 (tp=250,fp=67,fn=49), FLAP=0.893 (tp=297,fp=68,fn=3)
+    du1 (srsdu1): CPU=0.939 (tp=298,fp=39,fn=0), MEM=0.831 (tp=298,fp=121,fn=0), NET=0.832 (tp=213,fp=0,fn=86), FLAP=0.993 (tp=297,fp=1,fn=3)
+  ckpt=cu10 (cu0_10du, trained_on=['cu1', 'cu4', 'cu7']) cu_eps=45.28 du_eps=194.99:
+    cu (srscu0): CPU=0.990 (tp=297,fp=5,fn=1), MEM=0.992 (tp=298,fp=5,fn=0), NET=0.987 (tp=295,fp=4,fn=4), FLAP=0.987 (tp=294,fp=2,fn=6)
+    du0 (srsdu0): CPU=0.988 (tp=291,fp=0,fn=7), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.764 (tp=185,fp=0,fn=114), FLAP=0.995 (tp=297,fp=0,fn=3)
+    du1 (srsdu1): CPU=0.978 (tp=285,fp=0,fn=13), MEM=1.000 (tp=298,fp=0,fn=0), NET=0.837 (tp=215,fp=0,fn=84), FLAP=0.995 (tp=297,fp=0,fn=3)
+
+ALL DONE -- saved eval_vartraffic_1cu2du_bigtosmall_results.json

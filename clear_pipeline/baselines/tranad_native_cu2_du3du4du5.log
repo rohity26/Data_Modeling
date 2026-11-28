@@ -1,0 +1,40 @@
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_model.py:96: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer was not TransformerEncoderLayer
+  self.transformer_encoder = nn.TransformerEncoder(encoder_layers, 1)
+[cu2_du3du4du5] train scores n=143836 mean=44562.40609 p99.9=2534528.02275
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  CPU cu  : F1_PA=0.000 F1_pointwise=0.000 thr=2689726.20179
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  CPU du0 : F1_PA=0.000 F1_pointwise=0.000 thr=2689726.20179
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  CPU du1 : F1_PA=0.000 F1_pointwise=0.000 thr=2689726.20179
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  CPU du2 : F1_PA=0.000 F1_pointwise=0.000 thr=2689726.20179
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  MEM cu  : F1_PA=1.000 F1_pointwise=0.008 thr=2689259.51346
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  MEM du0 : F1_PA=0.000 F1_pointwise=0.000 thr=2689726.20179
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  MEM du1 : F1_PA=0.000 F1_pointwise=0.000 thr=2643298.17972
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  MEM du2 : F1_PA=0.000 F1_pointwise=0.000 thr=2689726.20179
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  NET cu  : F1_PA=0.000 F1_pointwise=0.000 thr=2689726.20179
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  NET du0 : F1_PA=1.000 F1_pointwise=0.525 thr=2634548.26524
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  NET du1 : F1_PA=1.000 F1_pointwise=0.410 thr=2578758.84087
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/rescore_tranad_native.py:68: RuntimeWarning: invalid value encountered in scalar divide
+  gamma = _u(1 + z * peaks) - 1; sigma = gamma / z; ll = _loglik(peaks, gamma, sigma)
+  NET du2 : F1_PA=1.000 F1_pointwise=0.716 thr=2633872.61703
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_native_cu2_du3du4du5_results.json

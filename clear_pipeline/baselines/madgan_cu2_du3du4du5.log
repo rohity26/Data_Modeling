@@ -1,0 +1,24 @@
+[cu2_du3du4du5] feats=97 rows=143836 windows=14382
+  epoch 20/100 D=1.3127 G=0.7767
+  epoch 40/100 D=1.2736 G=0.8269
+  epoch 60/100 D=1.2907 G=0.7803
+  epoch 80/100 D=1.2935 G=0.7866
+  epoch 100/100 D=1.2974 G=0.7661
+[cu2_du3du4du5] inversion sigma=12.839
+
+================================================================================
+MAD-GAN baseline -- cu2_du3du4du5
+================================================================================
+  CPU CU : F1=1.000 tp=245 fp=0 fn=0
+  CPU DU0: F1=1.000 tp=267 fp=0 fn=0
+  CPU DU1: F1=1.000 tp=248 fp=0 fn=0
+  CPU DU2: F1=1.000 tp=250 fp=0 fn=0
+  MEM CU : F1=1.000 tp=247 fp=0 fn=0
+  MEM DU0: F1=1.000 tp=240 fp=0 fn=0
+  MEM DU1: F1=1.000 tp=231 fp=0 fn=0
+  MEM DU2: F1=1.000 tp=230 fp=0 fn=0
+  NET CU : F1=0.988 tp=250 fp=6 fn=0
+  NET DU0: F1=1.000 tp=251 fp=0 fn=0
+  NET DU1: F1=1.000 tp=261 fp=0 fn=0
+  NET DU2: F1=1.000 tp=250 fp=0 fn=0
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/madgan_cu2_du3du4du5_results.json

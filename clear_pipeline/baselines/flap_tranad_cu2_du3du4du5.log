@@ -1,0 +1,8 @@
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_model.py:96: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer was not TransformerEncoderLayer
+  self.transformer_encoder = nn.TransformerEncoder(encoder_layers, 1)
+[cu2_du3du4du5] train scores mean=0.000519 p99=0.001526 p99.9=0.010039
+  FLAP cu  : F1_PA=1.000 F1_pointwise=0.993 thr=0.01364
+  FLAP du0 : F1_PA=0.998 F1_pointwise=0.993 thr=0.01260
+  FLAP du1 : F1_PA=1.000 F1_pointwise=0.995 thr=0.01685
+  FLAP du2 : F1_PA=1.000 F1_pointwise=0.993 thr=0.01687
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_native2_cu2_du3du4du5_results.json

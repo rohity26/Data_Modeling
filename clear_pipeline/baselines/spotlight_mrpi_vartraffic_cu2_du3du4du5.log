@@ -1,0 +1,22 @@
+[cu2_du3du4du5] feats=97 chunks=[(0, 64), (64, 97)] JVGAN stage reused from checkpoint; held-out-max thr median=0.9998
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/spotlight_repo/src_extract/SpotLight-internal/CSDI/diff_models.py:11: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  return nn.TransformerEncoder(encoder_layer, num_layers=layers)
+  loaded /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/checkpoints/csdi_mrpi_cu2_du3du4du5_chunk0.pt
+  loaded /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/checkpoints/csdi_mrpi_cu2_du3du4du5_chunk1.pt
+  CPU cu: JVGAN F1=0.526 (tp=298 fp=538 fn=0)  ->  +MRPI F1=0.698 (tp=298 fp=258 fn=0)  [25s]
+  CPU du0: JVGAN F1=0.618 (tp=298 fp=368 fn=0)  ->  +MRPI F1=0.629 (tp=298 fp=351 fn=0)  [27s]
+  CPU du1: JVGAN F1=0.619 (tp=297 fp=365 fn=1)  ->  +MRPI F1=0.659 (tp=285 fp=282 fn=13)  [30s]
+  CPU du2: JVGAN F1=0.911 (tp=288 fp=46 fn=10)  ->  +MRPI F1=0.891 (tp=246 fp=8 fn=52)  [34s]
+  MEM cu: JVGAN F1=0.522 (tp=295 fp=538 fn=3)  ->  +MRPI F1=0.638 (tp=292 fp=326 fn=6)  [31s]
+  MEM du0: JVGAN F1=0.561 (tp=297 fp=463 fn=1)  ->  +MRPI F1=0.955 (tp=297 fp=27 fn=1)  [34s]
+  MEM du1: JVGAN F1=0.804 (tp=289 fp=132 fn=9)  ->  +MRPI F1=0.929 (tp=280 fp=25 fn=18)  [34s]
+  MEM du2: JVGAN F1=0.884 (tp=298 fp=78 fn=0)  ->  +MRPI F1=0.911 (tp=298 fp=58 fn=0)  [34s]
+  NET cu: JVGAN F1=0.007 (tp=1 fp=2 fn=298)  ->  +MRPI F1=0.000 (tp=0 fp=1 fn=299)  [34s]
+  NET du0: JVGAN F1=0.642 (tp=299 fp=333 fn=0)  ->  +MRPI F1=0.654 (tp=299 fp=316 fn=0)  [31s]
+  NET du1: JVGAN F1=0.655 (tp=294 fp=305 fn=5)  ->  +MRPI F1=0.712 (tp=293 fp=231 fn=6)  [29s]
+  NET du2: JVGAN F1=0.824 (tp=297 fp=125 fn=2)  ->  +MRPI F1=0.944 (tp=297 fp=33 fn=2)  [35s]
+  FLAP cu: JVGAN F1=0.000 (tp=0 fp=0 fn=300)  ->  +MRPI F1=0.000 (tp=0 fp=0 fn=300)  [17s]
+  FLAP du0: JVGAN F1=0.000 (tp=0 fp=0 fn=300)  ->  +MRPI F1=0.000 (tp=0 fp=0 fn=300)  [17s]
+  FLAP du1: JVGAN F1=0.595 (tp=281 fp=364 fn=19)  ->  +MRPI F1=0.620 (tp=273 fp=307 fn=27)  [17s]
+  FLAP du2: JVGAN F1=0.586 (tp=300 fp=424 fn=0)  ->  +MRPI F1=0.652 (tp=297 fp=314 fn=3)  [34s]
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/spotlight_mrpi_vartraffic_cu2_du3du4du5_results.json

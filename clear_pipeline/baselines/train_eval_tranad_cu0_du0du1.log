@@ -1,0 +1,25 @@
+[cu0_du0du1] cu_id=srscu0 du_ids=['srsdu0', 'srsdu1'] pci_ids=[1, 2]
+[cu0_du0du1] combined feature dim = 67, n_rows = 143836
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_model.py:96: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer was not TransformerEncoderLayer
+  self.transformer_encoder = nn.TransformerEncoder(encoder_layers, 1)
+  epoch 1/5  mean_loss=45398.860440
+  epoch 2/5  mean_loss=45403.028739
+  epoch 3/5  mean_loss=45414.522296
+  epoch 4/5  mean_loss=45406.016731
+  epoch 5/5  mean_loss=45408.807881
+[cu0_du0du1] checkpoint saved -> /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/checkpoints/tranad_cu0_du0du1.pt
+
+==========================================================================================
+TranAD baseline -- cu0_du0du1, test_csv_dl_udp_2iface
+==========================================================================================
+  CPU CU   (srscu0): F1=0.998 thr=438701.2845 tp=237 fp=1 fn=0
+  CPU DU0 (srsdu0): F1=0.996 thr=203864.0044 tp=269 fp=2 fn=0
+  CPU DU1 (srsdu1): F1=0.998 thr=1788249.4381 tp=241 fp=1 fn=0
+  MEM CU   (srscu0): F1=0.998 thr=2512704.6899 tp=234 fp=1 fn=0
+  MEM DU0 (srsdu0): F1=0.998 thr=2513585.3922 tp=229 fp=1 fn=0
+  MEM DU1 (srsdu1): F1=0.998 thr=1785017.9442 tp=252 fp=1 fn=0
+  NET CU   (srscu0): F1=0.998 thr=1805912.0019 tp=238 fp=1 fn=0
+  NET DU0 (srsdu0): F1=1.000 thr=2511499.6435 tp=233 fp=0 fn=0
+  NET DU1 (srsdu1): F1=1.000 thr=2558995.3082 tp=247 fp=0 fn=0
+
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_cu0_du0du1_results.json

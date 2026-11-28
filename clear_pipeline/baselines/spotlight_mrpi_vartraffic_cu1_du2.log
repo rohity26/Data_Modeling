@@ -1,0 +1,13 @@
+[cu1_du2] feats=37 chunks=[(0, 37)] JVGAN stage reused from checkpoint; held-out-max thr median=0.9125
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/spotlight_repo/src_extract/SpotLight-internal/CSDI/diff_models.py:11: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  return nn.TransformerEncoder(encoder_layer, num_layers=layers)
+  loaded /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/checkpoints/csdi_mrpi_cu1_du2_chunk0.pt
+  CPU cu: JVGAN F1=0.526 (tp=298 fp=538 fn=0)  ->  +MRPI F1=0.635 (tp=298 fp=343 fn=0)  [17s]
+  CPU du0: JVGAN F1=0.613 (tp=297 fp=374 fn=1)  ->  +MRPI F1=0.613 (tp=292 fp=362 fn=6)  [17s]
+  MEM cu: JVGAN F1=0.526 (tp=298 fp=538 fn=0)  ->  +MRPI F1=0.567 (tp=298 fp=456 fn=0)  [17s]
+  MEM du0: JVGAN F1=0.833 (tp=285 fp=101 fn=13)  ->  +MRPI F1=0.907 (tp=279 fp=38 fn=19)  [17s]
+  NET cu: JVGAN F1=0.007 (tp=1 fp=2 fn=298)  ->  +MRPI F1=0.007 (tp=1 fp=1 fn=298)  [17s]
+  NET du0: JVGAN F1=0.623 (tp=299 fp=362 fn=0)  ->  +MRPI F1=0.625 (tp=299 fp=359 fn=0)  [19s]
+  FLAP cu: JVGAN F1=0.000 (tp=0 fp=0 fn=300)  ->  +MRPI F1=0.000 (tp=0 fp=0 fn=300)  [0s]
+  FLAP du0: JVGAN F1=0.000 (tp=0 fp=0 fn=300)  ->  +MRPI F1=0.000 (tp=0 fp=0 fn=300)  [0s]
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/spotlight_mrpi_vartraffic_cu1_du2_results.json

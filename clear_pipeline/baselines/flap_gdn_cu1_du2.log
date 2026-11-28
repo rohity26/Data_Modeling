@@ -1,0 +1,3 @@
+  FLAP cu: F1_val=0.000 F1_best(oracle)=0.977
+  FLAP du0: F1_val=0.897 F1_best(oracle)=0.938
+saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/flap_gdn_cu1_du2_results.json
