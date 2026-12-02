@@ -61,3 +61,4 @@ BASELINE settrans (SetTransformerBaseline) 6-topo LOO WITH BETA1 -- device=cuda 
   epoch  32/150  tr=18044.15412  val=18000.42793  best=18040.35500  patience=2/5  elapsed=27047s
   epoch  33/150  tr=18040.87745  val=18088.03521  best=18000.42793  patience=0/5  elapsed=27892s
   epoch  34/150  tr=18038.51373  val=17995.15356  best=18000.42793  patience=1/5  elapsed=28745s
+  epoch  35/150  tr=18016.98605  val=17962.56051  best=17995.15356  patience=0/5  elapsed=29594s
