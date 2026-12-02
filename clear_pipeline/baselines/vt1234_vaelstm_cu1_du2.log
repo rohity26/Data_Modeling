@@ -1,0 +1,10 @@
+[vaelstm cu1_du2] test dir /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/data_input/test_csv_cu1234du_vartraffic_CPU_MEM_NET_FLAP
+  CPU cu  : F1_val=0.998 F1_oracle=1.000
+  CPU du0 : F1_val=0.000 F1_oracle=1.000
+  MEM cu  : F1_val=1.000 F1_oracle=1.000
+  MEM du0 : F1_val=0.993 F1_oracle=0.997
+  NET cu  : F1_val=0.000 F1_oracle=0.674
+  NET du0 : F1_val=0.143 F1_oracle=0.880
+  FLAP cu  : F1_val=0.793 F1_oracle=0.856
+  FLAP du0 : F1_val=0.668 F1_oracle=0.870
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/vaelstm_native_vt1234_cu1_du2_results.json

@@ -1,0 +1,10 @@
+[madgan cu1_du2] test dir /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/data_input/test_csv_cu1234du_vartraffic_CPU_MEM_NET_FLAP
+  CPU cu  : F1_val=1.000 F1_oracle=1.000
+  CPU du0 : F1_val=0.615 F1_oracle=1.000
+  MEM cu  : F1_val=1.000 F1_oracle=1.000
+  MEM du0 : F1_val=0.542 F1_oracle=0.997
+  NET cu  : F1_val=0.000 F1_oracle=0.623
+  NET du0 : F1_val=0.540 F1_oracle=0.944
+  FLAP cu  : F1_val=0.712 F1_oracle=0.921
+  FLAP du0 : F1_val=0.538 F1_oracle=0.942
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/madgan_native_vt1234_cu1_du2_results.json

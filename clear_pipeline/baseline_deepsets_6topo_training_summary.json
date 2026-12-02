@@ -1,0 +1,48 @@
+{
+ "models": {
+  "cu1": {
+   "epochs_run": 101,
+   "best_epoch": 96,
+   "stop_reason": "early_stop",
+   "train_seconds": 7237.2,
+   "split_total_seconds": 7269.1
+  },
+  "cu2": {
+   "epochs_run": 54,
+   "best_epoch": 49,
+   "stop_reason": "early_stop",
+   "train_seconds": 3874.9,
+   "split_total_seconds": 3906.0
+  },
+  "cu3": {
+   "epochs_run": 93,
+   "best_epoch": 88,
+   "stop_reason": "early_stop",
+   "train_seconds": 6659.7,
+   "split_total_seconds": 6690.6
+  },
+  "cu4": {
+   "epochs_run": 86,
+   "best_epoch": 81,
+   "stop_reason": "early_stop",
+   "train_seconds": 6169.3,
+   "split_total_seconds": 6200.1
+  },
+  "cu7": {
+   "epochs_run": 76,
+   "best_epoch": 71,
+   "stop_reason": "early_stop",
+   "train_seconds": 5173.0,
+   "split_total_seconds": 5202.0
+  },
+  "cu10": {
+   "epochs_run": 68,
+   "best_epoch": 63,
+   "stop_reason": "early_stop",
+   "train_seconds": 4833.9,
+   "split_total_seconds": 4864.1
+  }
+ },
+ "total_elapsed_seconds": 34132,
+ "finished": "2026-12-01T23:12:58"
+}

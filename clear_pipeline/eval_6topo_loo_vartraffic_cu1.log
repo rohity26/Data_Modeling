@@ -1,0 +1,4 @@
+cu1-held beta1={'mem_pct': 0.029618, 'mem_bytes': 18983654.0, 'cpu': 0.004028} cu_eps=44.51 du_eps=172.05
+ CU {'CPU': 0.853, 'MEM': 0.998, 'NET': 0.972, 'FLAP': 0.98}
+ du0 {'CPU': 0.988, 'MEM': 0.998, 'NET': 0.934, 'FLAP': 0.995}
+ALL DONE

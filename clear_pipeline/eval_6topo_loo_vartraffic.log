@@ -1,0 +1,37 @@
+cu10-held beta1={'mem_pct': 0.030129, 'mem_bytes': 18999130.0, 'cpu': -0.005987} cu_eps=43.46 du_eps=162.25
+ CU {'CPU': 1.0, 'MEM': 0.998, 'NET': 0.99, 'FLAP': 0.997}
+ du0 {'CPU': 0.985, 'MEM': 1.0, 'NET': 0.985, 'FLAP': 0.995}
+ du1 {'CPU': 0.986, 'MEM': 0.998, 'NET': 0.986, 'FLAP': 0.982}
+ du2 {'CPU': 0.983, 'MEM': 1.0, 'NET': 0.983, 'FLAP': 0.995}
+ du3 {'CPU': 0.99, 'MEM': 1.0, 'NET': 0.99, 'FLAP': 0.995}
+ du4 {'CPU': 0.986, 'MEM': 1.0, 'NET': 0.954, 'FLAP': 0.993}
+ du5 {'CPU': 0.986, 'MEM': 1.0, 'NET': 0.939, 'FLAP': 0.997}
+ du6 {'CPU': 0.99, 'MEM': 1.0, 'NET': 0.947, 'FLAP': 0.997}
+ du7 {'CPU': 0.986, 'MEM': 0.988, 'NET': 0.947, 'FLAP': 0.997}
+ du8 {'CPU': 0.985, 'MEM': 1.0, 'NET': 0.965, 'FLAP': 0.997}
+ du9 {'CPU': 0.985, 'MEM': 1.0, 'NET': 0.978, 'FLAP': 0.995}
+cu2-held beta1={'mem_pct': 0.029458, 'mem_bytes': 18990558.0, 'cpu': 0.00462} cu_eps=44.15 du_eps=168.19
+ CU {'CPU': 0.998, 'MEM': 0.995, 'NET': 0.992, 'FLAP': 0.99}
+ du0 {'CPU': 0.986, 'MEM': 0.998, 'NET': 0.781, 'FLAP': 0.995}
+ du1 {'CPU': 0.981, 'MEM': 0.998, 'NET': 0.776, 'FLAP': 0.997}
+cu7-held beta1={'mem_pct': 0.029091, 'mem_bytes': 18983006.0, 'cpu': 0.007356} cu_eps=38.49 du_eps=150.12
+ CU {'CPU': 0.987, 'MEM': 1.0, 'NET': 0.998, 'FLAP': 1.0}
+ du0 {'CPU': 0.911, 'MEM': 0.998, 'NET': 0.997, 'FLAP': 0.99}
+ du1 {'CPU': 0.866, 'MEM': 0.984, 'NET': 0.988, 'FLAP': 0.98}
+ du2 {'CPU': 0.98, 'MEM': 1.0, 'NET': 0.998, 'FLAP': 1.0}
+ du3 {'CPU': 0.929, 'MEM': 0.99, 'NET': 0.99, 'FLAP': 1.0}
+ du4 {'CPU': 0.936, 'MEM': 1.0, 'NET': 0.985, 'FLAP': 1.0}
+ du5 {'CPU': 0.975, 'MEM': 1.0, 'NET': 0.993, 'FLAP': 0.984}
+ du6 {'CPU': 0.668, 'MEM': 1.0, 'NET': 0.993, 'FLAP': 0.993}
+cu4-held beta1={'mem_pct': 0.029417, 'mem_bytes': 18987340.0, 'cpu': 0.004597} cu_eps=40.07 du_eps=158.79
+ CU {'CPU': 1.0, 'MEM': 1.0, 'NET': 0.99, 'FLAP': 0.99}
+ du0 {'CPU': 0.99, 'MEM': 1.0, 'NET': 0.852, 'FLAP': 0.995}
+ du1 {'CPU': 0.99, 'MEM': 1.0, 'NET': 0.899, 'FLAP': 0.995}
+ du2 {'CPU': 0.988, 'MEM': 1.0, 'NET': 0.921, 'FLAP': 0.987}
+ du3 {'CPU': 0.99, 'MEM': 1.0, 'NET': 0.863, 'FLAP': 0.997}
+cu3-held beta1={'mem_pct': 0.029418, 'mem_bytes': 18986342.0, 'cpu': 0.004642} cu_eps=41.23 du_eps=168.96
+ CU {'CPU': 1.0, 'MEM': 0.998, 'NET': 0.993, 'FLAP': 0.997}
+ du0 {'CPU': 0.992, 'MEM': 0.998, 'NET': 0.936, 'FLAP': 0.993}
+ du1 {'CPU': 0.992, 'MEM': 1.0, 'NET': 0.947, 'FLAP': 0.995}
+ du2 {'CPU': 0.992, 'MEM': 0.998, 'NET': 0.943, 'FLAP': 0.997}
+ALL DONE

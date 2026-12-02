@@ -210,3 +210,42 @@ Required file layout on a new machine: `<root>/src/` and `<root>/clear_pipeline/
 Note: `src/` already contains `model_ablation_A1..A6_*.py` variants (A1 no topology norm, A2 fully shared / no type sharing, A3 meanpool, A4 stateless MLP, A5 no hidden LayerNorm, A6 open-loop only) — reuse these for ablations 2-5 (import only; don't modify). Ablation-1 training on cu1,4,7,10 is meant to be run on a second GPU server (copy `src/`, `CLAUDE.md`, `clear_pipeline/retrain_loo_abl1_nonorm_1_4_7_10.py`, `clear_pipeline/CU_1_4_7_10_STRESS/`; the cu1-4 run was started on the first server and writes `model_ABL1_noNorm_DLUDP/`).
 
 **Ablation 2 (fully shared encoder), cu1-4 downlink:** `retrain_loo_abl2_shared.py` -> `model_ABL2_sharedEnc_DLUDP/`, logs `ablation2_training_log.jsonl` + `ablation2_training_summary.json`. Uses `FullySharedTopoAR` unchanged; the script overrides `model.cu_idx=[0,1,2,4,5,28,29]` so CU keeps all 7 features (DU 30). Any eval must set `model.cu_idx` that way BEFORE `load_state_dict`. Normalization ON. Eval uses the same metrics/heatmaps as Ablation 1 (F1, NDT + SVR dynamic alpha, vartraffic test sets).
+
+## 6-TOPOLOGY LOO TRAINING (cu1,cu2,cu3,cu4,cu7,cu10) -- 3 GPU servers, 2 models each (set 2026-11-30)
+
+Goal: evaluate the FULL model (beta1 N_DU correction on CU cpu/mem_pct/mem_bytes + /N_DU on CU tx-rx and tx/rx --
+ALL normalization ON) in LOO over 6 topologies: each model trains on the other 5 and is held out on 1. Downlink-only
+training data (FLAP is test-only; training sets contain CPU/MEM/NET stress). Hyperparameters unchanged: EMBED 32,
+WINDOW 64, BATCH 256, EPOCHS 150, PATIENCE 5, LR 5e-4, VAL 0.1, CAL 0.2, SEED 42. Ablation study is ON HOLD (Ablation 2 stopped).
+(Ablation 2 checkpoints for cu4/cu1 held-out remain in model_ABL2_sharedEnc_DLUDP/ -- unrelated, ignore.)
+
+Script (all servers, identical): `clear_pipeline/retrain_loo_6topo_beta1.py <held-out labels in order>`
+(copy of retrain_loo_newreg_beta1.py; labels cu1 cu2 cu3 cu4 cu7 cu10; never modify src/).
+Data dir `clear_pipeline/CU_6TOPO_DL/` = 6 symlinked topology folders (cu1-4 -> CU_DL_UDP_STRESS, cu7/cu10 -> CU_1_4_7_10_STRESS).
+Recreate it on a new machine (from clear_pipeline/) if missing or if the symlinks broke in transfer:
+  mkdir -p CU_6TOPO_DL && cd CU_6TOPO_DL && for t in cu1_du2 cu0_du0du1 cu2_du3du4du5 cu3_du6du7du8du9; do ln -sfn ../CU_DL_UDP_STRESS/${t}_stress3 ${t}_stress3; done; for t in cu0_7du cu0_10du; do ln -sfn ../CU_1_4_7_10_STRESS/${t}_stress3 ${t}_stress3; done
+Required layout: <root>/src/ and <root>/clear_pipeline/ (scripts import ../src). Output: clear_pipeline/model_6TOPO_LOO_beta1norm/normfix_model_ckpt_test_<topo>.pt
+
+SERVER ASSIGNMENT (each server runs its 2 models sequentially):
+- Server A (the original machine, already running):  `python3 -u retrain_loo_6topo_beta1.py cu10 cu1`
+- Server B:  `python3 -u retrain_loo_6topo_beta1.py cu7 cu2`
+- **Server C (THIS machine if you are reading this on the third server):**
+  `cd clear_pipeline && nohup python3 -u retrain_loo_6topo_beta1.py cu4 cu3 > retrain_loo_6topo_serverC.log 2>&1 &`
+  i.e. first held-out cu4 (train cu1,cu2,cu3,cu7,cu10), then held-out cu3 (train cu1,cu2,cu4,cu7,cu10).
+  -> START THIS TRAINING when the user asks; check CU_6TOPO_DL exists first; do not start anything else.
+
+Tracking (required, already built into the script): per-epoch lines in the .log; at model completion the log prints
+`##### TRAINING COMPLETE | finished=... | stop_reason | epochs_run | best_epoch | best_val_loss | train_time #####`;
+also one line per model appended to `clear_pipeline/train_log_6topo_<cuX>.jsonl` (epochs_run, best_epoch, stop_reason,
+train_seconds, split_total_seconds, ts, host, beta1, thresholds). Epoch ~584 s on server A (5 topologies, larger cu7/cu10 data);
+expect ~55-60 epochs, ~9-10 h per model, ~20 h per server. Report epochs + exact times per model on STATUS.
+After training: copy the 6 checkpoints (~90 KB each) back to server A; evaluation (NDT + SVR dynamic alpha, point-wise F1,
+CPU/MEM/NET/FLAP, vartraffic test folders, CU and DU heatmaps as a NEW artifact link) is done on server A. Log everything in
+eval_results_log.jsonl. Open question not yet confirmed by user: vartraffic-only test data vs also restart folders.
+
+**Ablation 3 (mean pooling), 6-topology LOO (cu1,2,3,4,7,10), downlink-only:** `retrain_loo_abl3_meanpool_6topo.py` (copy of `retrain_loo_6topo_beta1.py` with `MeanPoolTopoAR` from `src/model_ablation_A3_meanpool_no_attention.py`, unchanged; beta1 + /N_DU kept) -> `model_ABL3_meanpool_6TOPO/`, logs `ablation3_training_log.jsonl` + `ablation3_training_summary.json`. All 6 models run on ONE server, one at a time, order cu1 cu2 cu3 cu4 cu7 cu10 (started 2026-11-30). Evaluate afterwards like the 6-topology full model (`eval_6topo_loo_vartraffic.py`, with `MeanPoolTopoAR` and the A3 ckpt dir); same heatmap format, NEW artifact link.
+
+**Ablation 3 -- SPLIT ACROSS SERVERS (set 2026-12-01):** cu1,cu2,cu3 done on server A, cu4 running on A (a watcher kills A's process after cu4, so A never starts cu7/cu10).
+- **Server B (cu7 held out):** `cd clear_pipeline && nohup python3 -u retrain_loo_abl3_meanpool_6topo.py cu7 > retrain_loo_abl3_serverB.log 2>&1 &`
+- **Server C (cu10 held out):** `cd clear_pipeline && nohup python3 -u retrain_loo_abl3_meanpool_6topo.py cu10 > retrain_loo_abl3_serverC.log 2>&1 &`
+Needs on each server: `<root>/src/`, `clear_pipeline/retrain_loo_abl3_meanpool_6topo.py`, and `clear_pipeline/CU_6TOPO_DL/` (+ the real data in `CU_DL_UDP_STRESS/` and `CU_1_4_7_10_STRESS/`; recreate symlinks with the command in the 6-TOPOLOGY section if broken). Do not change anything else; hyperparameters/normalization are unchanged (beta1 + /N_DU kept, downlink-only). Output: `model_ABL3_meanpool_6TOPO/normfix_model_ckpt_test_<topo>.pt` (cu7 -> cu0_7du, cu10 -> cu0_10du); one line is appended to `ablation3_training_log.jsonl` (epochs_run, best_epoch, train_seconds). The `ablation3_training_summary.json` written there covers only that one model (ignore it). When finished, copy the .pt back to server A into `model_ABL3_meanpool_6TOPO/` and tell the user epochs + exact training time. START ONLY WHEN THE USER ASKS; do nothing else.

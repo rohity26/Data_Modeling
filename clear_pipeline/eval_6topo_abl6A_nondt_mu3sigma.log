@@ -1,0 +1,40 @@
+cu1-held beta1={'mem_pct': 0.029618, 'mem_bytes': 18983654.0, 'cpu': 0.004028} cu_eps=16.98 du_eps=32.80
+ CU {'CPU': 0.711, 'MEM': 0.886, 'NET': 0.848, 'FLAP': 0.939}
+ du0 {'CPU': 1.0, 'MEM': 0.995, 'NET': 0.92, 'FLAP': 0.995}
+cu2-held beta1={'mem_pct': 0.029458, 'mem_bytes': 18990558.0, 'cpu': 0.00462} cu_eps=15.83 du_eps=32.97
+ CU {'CPU': 0.963, 'MEM': 0.9, 'NET': 0.961, 'FLAP': 0.962}
+ du0 {'CPU': 0.995, 'MEM': 0.998, 'NET': 0.852, 'FLAP': 0.995}
+ du1 {'CPU': 0.998, 'MEM': 0.998, 'NET': 0.946, 'FLAP': 0.997}
+cu3-held beta1={'mem_pct': 0.029418, 'mem_bytes': 18986342.0, 'cpu': 0.004642} cu_eps=16.24 du_eps=32.58
+ CU {'CPU': 0.998, 'MEM': 0.982, 'NET': 0.966, 'FLAP': 0.983}
+ du0 {'CPU': 0.963, 'MEM': 0.998, 'NET': 0.997, 'FLAP': 0.993}
+ du1 {'CPU': 0.975, 'MEM': 1.0, 'NET': 0.997, 'FLAP': 0.995}
+ du2 {'CPU': 0.998, 'MEM': 0.997, 'NET': 0.988, 'FLAP': 0.997}
+cu4-held beta1={'mem_pct': 0.029417, 'mem_bytes': 18987340.0, 'cpu': 0.004597} cu_eps=15.62 du_eps=31.74
+ CU {'CPU': 0.998, 'MEM': 0.998, 'NET': 0.995, 'FLAP': 0.99}
+ du0 {'CPU': 0.998, 'MEM': 0.992, 'NET': 0.992, 'FLAP': 0.969}
+ du1 {'CPU': 1.0, 'MEM': 0.997, 'NET': 0.978, 'FLAP': 0.995}
+ du2 {'CPU': 0.998, 'MEM': 1.0, 'NET': 0.995, 'FLAP': 0.921}
+ du3 {'CPU': 0.96, 'MEM': 1.0, 'NET': 0.847, 'FLAP': 0.969}
+cu7-held beta1={'mem_pct': 0.029091, 'mem_bytes': 18983006.0, 'cpu': 0.007356} cu_eps=16.17 du_eps=30.48
+ CU {'CPU': 0.529, 'MEM': 0.529, 'NET': 0.529, 'FLAP': 0.529}
+ du0 {'CPU': 0.529, 'MEM': 0.529, 'NET': 0.529, 'FLAP': 0.529}
+ du1 {'CPU': 0.529, 'MEM': 0.529, 'NET': 0.529, 'FLAP': 0.529}
+ du2 {'CPU': 0.529, 'MEM': 0.529, 'NET': 0.529, 'FLAP': 0.529}
+ du3 {'CPU': 0.529, 'MEM': 0.529, 'NET': 0.529, 'FLAP': 0.529}
+ du4 {'CPU': 0.529, 'MEM': 0.529, 'NET': 0.529, 'FLAP': 0.529}
+ du5 {'CPU': 0.529, 'MEM': 0.529, 'NET': 0.529, 'FLAP': 0.529}
+ du6 {'CPU': 0.529, 'MEM': 0.529, 'NET': 0.529, 'FLAP': 0.529}
+cu10-held beta1={'mem_pct': 0.030129, 'mem_bytes': 18999130.0, 'cpu': -0.005987} cu_eps=17.56 du_eps=33.15
+ CU {'CPU': 0.992, 'MEM': 0.971, 'NET': 0.961, 'FLAP': 0.992}
+ du0 {'CPU': 0.998, 'MEM': 1.0, 'NET': 0.982, 'FLAP': 0.995}
+ du1 {'CPU': 0.998, 'MEM': 0.944, 'NET': 0.987, 'FLAP': 0.96}
+ du2 {'CPU': 0.997, 'MEM': 1.0, 'NET': 0.988, 'FLAP': 0.995}
+ du3 {'CPU': 1.0, 'MEM': 1.0, 'NET': 0.995, 'FLAP': 0.964}
+ du4 {'CPU': 0.998, 'MEM': 1.0, 'NET': 0.925, 'FLAP': 0.993}
+ du5 {'CPU': 0.998, 'MEM': 1.0, 'NET': 0.959, 'FLAP': 0.997}
+ du6 {'CPU': 1.0, 'MEM': 0.957, 'NET': 0.684, 'FLAP': 0.993}
+ du7 {'CPU': 1.0, 'MEM': 0.977, 'NET': 0.859, 'FLAP': 0.997}
+ du8 {'CPU': 0.998, 'MEM': 1.0, 'NET': 1.0, 'FLAP': 0.964}
+ du9 {'CPU': 0.998, 'MEM': 1.0, 'NET': 0.993, 'FLAP': 0.995}
+ALL DONE

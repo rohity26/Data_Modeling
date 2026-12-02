@@ -1,0 +1,178 @@
+RETRAIN LOO cu1,cu4,cu7,cu10 (new registry) WITH BETA1 -- device=cuda  out_dir=model_6TOPO_LOO_beta1norm  TRAIN_ONLY=True
+
+==========================================================================================
+  LOO SPLIT 1/2:  held_out=cu10 (cu0_10du)   train=[cu1, cu2, cu3, cu4, cu7]
+==========================================================================================
+
+[0] Fitting beta1 N_DU-correction live from ['cu1_du2', 'cu0_du0du1', 'cu2_du3du4du5', 'cu3_du6du7du8du9', 'cu0_7du'] (fit_betas_newreg, BASE_DIR=CU_6TOPO_DL) ...
+  cu1_du2 (N_DU=1): 143836 rows
+  cu0_du0du1 (N_DU=2): 143836 rows
+  cu2_du3du4du5 (N_DU=3): 143836 rows
+  cu3_du6du7du8du9 (N_DU=4): 143836 rows
+  cu0_7du (N_DU=7): 179795 rows
+  -> cpu beta1=-0.00598694  mem_pct beta1=0.0301292  mem_bytes beta1=1.89991e+07
+  -> beta1 = {'mem_pct': 0.03012920916080475, 'mem_bytes': 18999130.0, 'cpu': -0.00598694384098053}
+
+[1] Loading 5 train topologies, fitting v0 scaler ...
+  topo[0] cu1_du2             cu_s (143836, 7)  du_s (143836, 1, 30)  (mu=-1.001, sigma=30.427)
+  topo[1] cu0_du0du1          cu_s (143836, 7)  du_s (143836, 2, 30)  (mu=-0.893, sigma=27.815)
+  topo[2] cu2_du3du4du5       cu_s (143836, 7)  du_s (143836, 3, 30)  (mu=-0.943, sigma=27.475)
+  topo[3] cu3_du6du7du8du9    cu_s (143836, 7)  du_s (143836, 4, 30)  (mu=-0.969, sigma=27.303)
+  topo[4] cu0_7du             cu_s (179795, 7)  du_s (179795, 7, 30)  (mu=-0.745, sigma=20.500)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu1_du2            total=143836  fit=115069  cal=28767
+  topo[1] cu0_du0du1         total=143836  fit=115069  cal=28767
+  topo[2] cu2_du3du4du5      total=143836  fit=115069  cal=28767
+  topo[3] cu3_du6du7du8du9   total=143836  fit=115069  cal=28767
+  topo[4] cu0_7du            total=179795  fit=143836  cal=35959
+
+[3] Training CalibratedTopoAR on 5 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu1_du2            N_DU=1  windows=115006  (train=103505, val=11501)
+  topo[1] cu0_du0du1         N_DU=2  windows=115006  (train=103505, val=11501)
+  topo[2] cu2_du3du4du5      N_DU=3  windows=115006  (train=103505, val=11501)
+  topo[3] cu3_du6du7du8du9   N_DU=4  windows=115006  (train=103505, val=11501)
+  topo[4] cu0_7du            N_DU=7  windows=143773  (train=129396, val=14377)
+  epoch   1/150  tr=20466.18208  val=19465.39997  best=inf  patience=0/5  elapsed=587s
+  epoch   2/150  tr=19418.04129  val=19354.65159  best=19465.39997  patience=0/5  elapsed=1171s
+  epoch   3/150  tr=19367.71473  val=19334.72591  best=19354.65159  patience=0/5  elapsed=1747s
+  epoch   4/150  tr=19349.12259  val=19312.33190  best=19334.72591  patience=0/5  elapsed=2331s
+  epoch   5/150  tr=19330.84026  val=19304.98928  best=19312.33190  patience=0/5  elapsed=2916s
+  epoch   6/150  tr=19313.43080  val=19277.71533  best=19304.98928  patience=0/5  elapsed=3502s
+  epoch   7/150  tr=19294.96386  val=19263.50341  best=19277.71533  patience=0/5  elapsed=4082s
+  epoch   8/150  tr=19280.63300  val=19254.25545  best=19263.50341  patience=0/5  elapsed=4664s
+  epoch   9/150  tr=19270.50539  val=19233.87678  best=19254.25545  patience=0/5  elapsed=5245s
+  epoch  10/150  tr=19256.39584  val=19226.05284  best=19233.87678  patience=0/5  elapsed=5828s
+  epoch  11/150  tr=19246.28577  val=19212.41978  best=19226.05284  patience=0/5  elapsed=6408s
+  epoch  12/150  tr=19234.57285  val=19224.95613  best=19212.41978  patience=0/5  elapsed=6993s
+  epoch  13/150  tr=19223.63020  val=19210.47716  best=19212.41978  patience=1/5  elapsed=7574s
+  epoch  14/150  tr=19214.53573  val=19179.64814  best=19210.47716  patience=0/5  elapsed=8146s
+  epoch  15/150  tr=19204.27995  val=19170.36291  best=19179.64814  patience=0/5  elapsed=8728s
+  epoch  16/150  tr=19194.35929  val=19154.52612  best=19170.36291  patience=0/5  elapsed=9318s
+  epoch  17/150  tr=19185.47701  val=19154.31592  best=19154.52612  patience=0/5  elapsed=9901s
+  epoch  18/150  tr=19180.09074  val=19149.63073  best=19154.31592  patience=0/5  elapsed=10484s
+  epoch  19/150  tr=19170.73437  val=19144.46673  best=19149.63073  patience=0/5  elapsed=11071s
+  epoch  20/150  tr=19165.66635  val=19137.54316  best=19144.46673  patience=0/5  elapsed=11652s
+  epoch  21/150  tr=19157.65475  val=19126.76653  best=19137.54316  patience=0/5  elapsed=12238s
+  epoch  22/150  tr=19150.20227  val=19117.48499  best=19126.76653  patience=0/5  elapsed=12820s
+  epoch  23/150  tr=19145.73261  val=19113.05330  best=19117.48499  patience=0/5  elapsed=13405s
+  epoch  24/150  tr=19139.72998  val=19115.34674  best=19113.05330  patience=0/5  elapsed=13984s
+  epoch  25/150  tr=19136.45055  val=19100.60982  best=19113.05330  patience=1/5  elapsed=14572s
+  epoch  26/150  tr=19165.50554  val=19110.31347  best=19100.60982  patience=0/5  elapsed=15157s
+  epoch  27/150  tr=19122.20677  val=19096.28826  best=19100.60982  patience=1/5  elapsed=15742s
+  epoch  28/150  tr=19132.98728  val=19088.33457  best=19096.28826  patience=0/5  elapsed=16324s
+  epoch  29/150  tr=19125.76118  val=19123.78786  best=19088.33457  patience=0/5  elapsed=16907s
+  epoch  30/150  tr=19134.80738  val=19085.40582  best=19088.33457  patience=1/5  elapsed=17491s
+  epoch  31/150  tr=19112.30224  val=19076.11667  best=19085.40582  patience=0/5  elapsed=18077s
+  epoch  32/150  tr=19103.42586  val=19072.70894  best=19076.11667  patience=0/5  elapsed=18652s
+  epoch  33/150  tr=19116.16072  val=19094.07807  best=19072.70894  patience=0/5  elapsed=19236s
+  epoch  34/150  tr=19114.72426  val=19059.72386  best=19072.70894  patience=1/5  elapsed=19816s
+  epoch  35/150  tr=19092.37848  val=19068.77717  best=19059.72386  patience=0/5  elapsed=20392s
+  epoch  36/150  tr=19178.31340  val=19496.57500  best=19059.72386  patience=1/5  elapsed=20971s
+  epoch  37/150  tr=19466.00835  val=19438.47751  best=19059.72386  patience=2/5  elapsed=21551s
+  epoch  38/150  tr=19455.87551  val=19410.78630  best=19059.72386  patience=3/5  elapsed=22135s
+  epoch  39/150  tr=19420.03302  val=19383.31035  best=19059.72386  patience=4/5  elapsed=22716s
+  Early stop at epoch 39  (best_val=19059.72386)
+  Model saved -> model_6TOPO_LOO_beta1norm/normfix_model_ckpt_test_cu0_10du.pt  (train time 22716s)
+
+  ##### TRAINING COMPLETE | finished=2026-11-30T00:53:29 | stop_reason=early_stop | epochs_run=39 | best_epoch=34 | best_val_loss=19059.72386 | train_time=22716s (6.31h) #####
+
+
+[4] Inference on held-out CAL streams (pooled for calibration) ...
+
+[5] Calibrating thresholds on pooled cal stream ...
+  CU threshold (p99.9): 187.4953   DU threshold (p99.9): 214.4358
+
+[DONE] split 1/2 (held_out=cu10) complete. Checkpoint: model_6TOPO_LOO_beta1norm/normfix_model_ckpt_test_cu0_10du.pt
+
+==========================================================================================
+  LOO SPLIT 2/2:  held_out=cu1 (cu1_du2)   train=[cu2, cu3, cu4, cu7, cu10]
+==========================================================================================
+
+[0] Fitting beta1 N_DU-correction live from ['cu0_du0du1', 'cu2_du3du4du5', 'cu3_du6du7du8du9', 'cu0_7du', 'cu0_10du'] (fit_betas_newreg, BASE_DIR=CU_6TOPO_DL) ...
+  cu0_du0du1 (N_DU=2): 143836 rows
+  cu2_du3du4du5 (N_DU=3): 143836 rows
+  cu3_du6du7du8du9 (N_DU=4): 143836 rows
+  cu0_7du (N_DU=7): 179795 rows
+  cu0_10du (N_DU=10): 142031 rows
+  -> cpu beta1=0.00402772  mem_pct beta1=0.0296178  mem_bytes beta1=1.89837e+07
+  -> beta1 = {'mem_pct': 0.02961776778101921, 'mem_bytes': 18983654.0, 'cpu': 0.004027721006423235}
+
+[1] Loading 5 train topologies, fitting v0 scaler ...
+  topo[0] cu0_du0du1          cu_s (143836, 7)  du_s (143836, 2, 30)  (mu=-0.776, sigma=24.291)
+  topo[1] cu2_du3du4du5       cu_s (143836, 7)  du_s (143836, 3, 30)  (mu=-0.810, sigma=23.895)
+  topo[2] cu3_du6du7du8du9    cu_s (143836, 7)  du_s (143836, 4, 30)  (mu=-0.828, sigma=23.494)
+  topo[3] cu0_7du             cu_s (179795, 7)  du_s (179795, 7, 30)  (mu=-0.633, sigma=17.591)
+  topo[4] cu0_10du            cu_s (142031, 7)  du_s (142031, 10, 30)  (mu=-0.653, sigma=20.450)
+
+[2] Per-topology fit/cal split (cal_frac=0.2) ...
+  topo[0] cu0_du0du1         total=143836  fit=115069  cal=28767
+  topo[1] cu2_du3du4du5      total=143836  fit=115069  cal=28767
+  topo[2] cu3_du6du7du8du9   total=143836  fit=115069  cal=28767
+  topo[3] cu0_7du            total=179795  fit=143836  cal=35959
+  topo[4] cu0_10du           total=142031  fit=113625  cal=28406
+
+[3] Training CalibratedTopoAR on 5 topologies (cu_dim=7, du_dim=30, embed=32) ...
+  topo[0] cu0_du0du1         N_DU=2  windows=115006  (train=103505, val=11501)
+  topo[1] cu2_du3du4du5      N_DU=3  windows=115006  (train=103505, val=11501)
+  topo[2] cu3_du6du7du8du9   N_DU=4  windows=115006  (train=103505, val=11501)
+  topo[3] cu0_7du            N_DU=7  windows=143773  (train=129396, val=14377)
+  topo[4] cu0_10du           N_DU=10  windows=113562  (train=102206, val=11356)
+  epoch   1/150  tr=19931.98771  val=18960.82329  best=inf  patience=0/5  elapsed=589s
+  epoch   2/150  tr=18940.76457  val=18887.33790  best=18960.82329  patience=0/5  elapsed=1180s
+  epoch   3/150  tr=18902.59687  val=18868.37970  best=18887.33790  patience=0/5  elapsed=1764s
+  epoch   4/150  tr=18889.32248  val=18865.71344  best=18868.37970  patience=0/5  elapsed=2351s
+  epoch   5/150  tr=18876.93084  val=18856.55397  best=18865.71344  patience=0/5  elapsed=2937s
+  epoch   6/150  tr=18865.29270  val=18838.96821  best=18856.55397  patience=0/5  elapsed=3501s
+  epoch   7/150  tr=18854.90033  val=18824.37610  best=18838.96821  patience=0/5  elapsed=4035s
+  epoch   8/150  tr=18845.03729  val=18812.67410  best=18824.37610  patience=0/5  elapsed=4624s
+  epoch   9/150  tr=18840.19138  val=18826.90559  best=18812.67410  patience=0/5  elapsed=5215s
+  epoch  10/150  tr=18831.40396  val=18800.90166  best=18812.67410  patience=1/5  elapsed=5803s
+  epoch  11/150  tr=18818.52267  val=18785.32946  best=18800.90166  patience=0/5  elapsed=6394s
+  epoch  12/150  tr=18807.99567  val=18774.96005  best=18785.32946  patience=0/5  elapsed=6982s
+  epoch  13/150  tr=18797.90069  val=18766.03247  best=18774.96005  patience=0/5  elapsed=7569s
+  epoch  14/150  tr=18787.47858  val=18753.86216  best=18766.03247  patience=0/5  elapsed=8151s
+  epoch  15/150  tr=18778.89658  val=18748.68463  best=18753.86216  patience=0/5  elapsed=8741s
+  epoch  16/150  tr=18770.82364  val=18749.18529  best=18748.68463  patience=0/5  elapsed=9330s
+  epoch  17/150  tr=18767.35432  val=18745.37767  best=18748.68463  patience=1/5  elapsed=9922s
+  epoch  18/150  tr=18760.04137  val=18726.08755  best=18745.37767  patience=0/5  elapsed=10510s
+  epoch  19/150  tr=18752.50339  val=18721.56159  best=18726.08755  patience=0/5  elapsed=11094s
+  epoch  20/150  tr=18749.65504  val=18723.31405  best=18721.56159  patience=0/5  elapsed=11680s
+  epoch  21/150  tr=18748.56861  val=18718.49417  best=18721.56159  patience=1/5  elapsed=12268s
+  epoch  22/150  tr=18748.73443  val=18717.13567  best=18718.49417  patience=0/5  elapsed=12853s
+  epoch  23/150  tr=18742.23212  val=18711.64917  best=18717.13567  patience=0/5  elapsed=13438s
+  epoch  24/150  tr=18735.19941  val=18717.79528  best=18711.64917  patience=0/5  elapsed=14021s
+  epoch  25/150  tr=18731.39806  val=18699.21278  best=18711.64917  patience=1/5  elapsed=14608s
+  epoch  26/150  tr=18749.04994  val=18841.69210  best=18699.21278  patience=0/5  elapsed=15195s
+  epoch  27/150  tr=18800.23786  val=18731.14240  best=18699.21278  patience=1/5  elapsed=15785s
+  epoch  28/150  tr=18735.09865  val=18729.07034  best=18699.21278  patience=2/5  elapsed=16372s
+  epoch  29/150  tr=18730.86403  val=18746.56003  best=18699.21278  patience=3/5  elapsed=16961s
+  epoch  30/150  tr=18726.15814  val=18692.00359  best=18699.21278  patience=4/5  elapsed=17547s
+  epoch  31/150  tr=18721.26239  val=18684.44169  best=18692.00359  patience=0/5  elapsed=18129s
+  epoch  32/150  tr=18717.35063  val=18690.92087  best=18684.44169  patience=0/5  elapsed=18716s
+  epoch  33/150  tr=18715.99194  val=18690.50471  best=18684.44169  patience=1/5  elapsed=19300s
+  epoch  34/150  tr=18707.81079  val=18679.92955  best=18684.44169  patience=2/5  elapsed=19889s
+  epoch  35/150  tr=18708.16170  val=18694.58034  best=18679.92955  patience=0/5  elapsed=20478s
+  epoch  36/150  tr=18703.41745  val=18701.00475  best=18679.92955  patience=1/5  elapsed=21068s
+  epoch  37/150  tr=18864.02067  val=18837.42738  best=18679.92955  patience=2/5  elapsed=21652s
+  epoch  38/150  tr=18833.46799  val=18779.71442  best=18679.92955  patience=3/5  elapsed=22236s
+  epoch  39/150  tr=18773.71459  val=18714.83687  best=18679.92955  patience=4/5  elapsed=22817s
+  Early stop at epoch 39  (best_val=18679.92955)
+  Model saved -> model_6TOPO_LOO_beta1norm/normfix_model_ckpt_test_cu1_du2.pt  (train time 22817s)
+
+  ##### TRAINING COMPLETE | finished=2026-11-30T07:15:30 | stop_reason=early_stop | epochs_run=39 | best_epoch=34 | best_val_loss=18679.92955 | train_time=22817s (6.34h) #####
+
+
+[4] Inference on held-out CAL streams (pooled for calibration) ...
+
+[5] Calibrating thresholds on pooled cal stream ...
+  CU threshold (p99.9): 193.6374   DU threshold (p99.9): 193.8795
+
+[DONE] split 2/2 (held_out=cu1) complete. Checkpoint: model_6TOPO_LOO_beta1norm/normfix_model_ckpt_test_cu1_du2.pt
+
+
+==========================================================================================
+  ALL 2 LOO SPLITS DONE  (total elapsed 45729s)
+==========================================================================================
+  held_out=cu10 (cu0_10du          )  trained_on=[cu1, cu2, cu3, cu4, cu7]  beta1={'mem_pct': 0.030129, 'mem_bytes': 18999130.0, 'cpu': -0.005987}  cu_thr=187.50  du_thr=214.44  ckpt=model_6TOPO_LOO_beta1norm/normfix_model_ckpt_test_cu0_10du.pt
+  held_out=cu1  (cu1_du2           )  trained_on=[cu2, cu3, cu4, cu7, cu10]  beta1={'mem_pct': 0.029618, 'mem_bytes': 18983654.0, 'cpu': 0.004028}  cu_thr=193.64  du_thr=193.88  ckpt=model_6TOPO_LOO_beta1norm/normfix_model_ckpt_test_cu1_du2.pt
