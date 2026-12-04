@@ -1,0 +1,10 @@
+[vaelstm cu1_du2] calib rows=14320 mu=0.60573 sigma=2.3609 eps=6.3009
+  CPU cu  : F1=0.765 tp=298 fp=183 fn=0
+  CPU du0 : F1=0.998 tp=297 fp=0 fn=1
+  MEM cu  : F1=0.564 tp=298 fp=460 fn=0
+  MEM du0 : F1=0.974 tp=298 fp=16 fn=0
+  NET cu  : F1=0.601 tp=297 fp=393 fn=2
+  NET du0 : F1=0.836 tp=299 fp=117 fn=0
+  FLAP cu  : F1=0.764 tp=300 fp=185 fn=0
+  FLAP du0 : F1=0.874 tp=297 fp=83 fn=3
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/vaelstm_topaz_eval_vt1234_cu1_du2_results.json

@@ -1,0 +1,12 @@
+/home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_model.py:96: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer was not TransformerEncoderLayer
+  self.transformer_encoder = nn.TransformerEncoder(encoder_layers, 1)
+[tranad cu1_du2] calib rows=14320 p99 thr=0.0013989
+  CPU cu  : F1=0.524 tp=297 fp=539 fn=0
+  CPU du0 : F1=0.524 tp=297 fp=539 fn=0
+  MEM cu  : F1=0.524 tp=297 fp=539 fn=0
+  MEM du0 : F1=0.524 tp=297 fp=539 fn=0
+  NET cu  : F1=0.526 tp=298 fp=538 fn=0
+  NET du0 : F1=0.526 tp=298 fp=538 fn=0
+  FLAP cu  : F1=0.527 tp=299 fp=537 fn=0
+  FLAP du0 : F1=0.527 tp=299 fp=537 fn=0
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/tranad_p99_vt1234_cu1_du2_results.json

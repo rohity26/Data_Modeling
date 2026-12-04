@@ -1,0 +1,6 @@
+[madgan cu2_du3du4du5] test dir /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/data_input/test_csv_portflap_11gb_marked
+  FLAP cu  : F1_val=0.433 F1_oracle=0.838
+  FLAP du0 : F1_val=0.768 F1_oracle=0.993
+  FLAP du1 : F1_val=0.352 F1_oracle=0.796
+  FLAP du2 : F1_val=0.101 F1_oracle=0.724
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/madgan_native_2iface_flap_cu2_du3du4du5_results.json

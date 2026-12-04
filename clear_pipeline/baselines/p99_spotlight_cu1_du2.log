@@ -1,0 +1,10 @@
+[spotlight cu1_du2] held-out rows=14336 cu_eps=17.33 du_eps=75.18
+  CPU cu  : F1=0.526 tp=298 fp=538 fn=0
+  CPU du0 : F1=0.678 tp=298 fp=283 fn=0
+  MEM cu  : F1=0.526 tp=298 fp=538 fn=0
+  MEM du0 : F1=0.897 tp=297 fp=67 fn=1
+  NET cu  : F1=0.000 tp=0 fp=6 fn=299
+  NET du0 : F1=0.527 tp=273 fp=464 fn=26
+  FLAP cu  : F1=0.000 tp=0 fp=0 fn=300
+  FLAP du0 : F1=0.000 tp=0 fp=0 fn=300
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/spotlight_p99_vt1234_cu1_du2_results.json

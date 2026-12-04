@@ -1,0 +1,10 @@
+[gdn cu1_du2] calib rows=14320 mu=3.186 sigma=5.455 eps=19.623
+  CPU cu  : F1=0.000 tp=0 fp=0 fn=298
+  CPU du0 : F1=0.000 tp=0 fp=0 fn=298
+  MEM cu  : F1=0.000 tp=0 fp=0 fn=298
+  MEM du0 : F1=0.000 tp=0 fp=0 fn=298
+  NET cu  : F1=0.000 tp=0 fp=0 fn=299
+  NET du0 : F1=0.320 tp=75 fp=95 fn=224
+  FLAP cu  : F1=0.007 tp=1 fp=0 fn=299
+  FLAP du0 : F1=0.995 tp=297 fp=0 fn=3
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/gdn_topaz_eval_vt1234_cu1_du2_results.json

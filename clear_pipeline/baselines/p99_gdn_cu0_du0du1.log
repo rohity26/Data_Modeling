@@ -1,0 +1,14 @@
+[gdn cu0_du0du1] calib rows=14320 p99 thr=33.453
+  CPU cu  : F1=0.000 tp=0 fp=0 fn=298
+  CPU du0 : F1=0.000 tp=0 fp=0 fn=298
+  CPU du1 : F1=0.000 tp=0 fp=0 fn=298
+  MEM cu  : F1=0.000 tp=0 fp=0 fn=298
+  MEM du0 : F1=0.000 tp=0 fp=0 fn=298
+  MEM du1 : F1=0.000 tp=0 fp=0 fn=298
+  NET cu  : F1=0.000 tp=0 fp=0 fn=299
+  NET du0 : F1=0.000 tp=0 fp=0 fn=299
+  NET du1 : F1=0.000 tp=0 fp=0 fn=298
+  FLAP cu  : F1=0.558 tp=116 fp=0 fn=184
+  FLAP du0 : F1=0.000 tp=0 fp=0 fn=300
+  FLAP du1 : F1=0.089 tp=14 fp=0 fn=286
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/gdn_p99_vt1234_cu0_du0du1_results.json

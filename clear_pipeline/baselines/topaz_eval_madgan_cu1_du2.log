@@ -1,0 +1,10 @@
+[madgan cu1_du2] calib rows=14320 mu=0.44893 sigma=0.016999 eps=0.48676
+  CPU cu  : F1=0.899 tp=298 fp=67 fn=0
+  CPU du0 : F1=0.526 tp=298 fp=538 fn=0
+  MEM cu  : F1=0.545 tp=298 fp=497 fn=0
+  MEM du0 : F1=0.526 tp=298 fp=538 fn=0
+  NET cu  : F1=0.545 tp=296 fp=491 fn=3
+  NET du0 : F1=0.527 tp=299 fp=537 fn=0
+  FLAP cu  : F1=0.553 tp=299 fp=483 fn=1
+  FLAP du0 : F1=0.528 tp=300 fp=536 fn=0
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/madgan_topaz_eval_vt1234_cu1_du2_results.json

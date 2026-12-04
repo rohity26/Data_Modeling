@@ -1,0 +1,4 @@
+[gdn cu1_du2] test dir /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/data_input/test_csv_portflap_11gb_marked
+  FLAP cu  : F1_val=0.000 F1_oracle=0.977
+  FLAP du0 : F1_val=0.897 F1_oracle=0.938
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/gdn_native_2iface_flap_cu1_du2_results.json

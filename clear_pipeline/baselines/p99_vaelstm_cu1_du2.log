@@ -1,0 +1,10 @@
+[vaelstm cu1_du2] calib rows=14320 p99 thr=15.729
+  CPU cu  : F1=0.988 tp=298 fp=7 fn=0
+  CPU du0 : F1=0.020 tp=3 fp=0 fn=295
+  MEM cu  : F1=0.658 tp=298 fp=310 fn=0
+  MEM du0 : F1=0.990 tp=296 fp=4 fn=2
+  NET cu  : F1=0.565 tp=179 fp=156 fn=120
+  NET du0 : F1=0.512 tp=120 fp=50 fn=179
+  FLAP cu  : F1=0.756 tp=219 fp=60 fn=81
+  FLAP du0 : F1=0.651 tp=154 fp=19 fn=146
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/vaelstm_p99_vt1234_cu1_du2_results.json

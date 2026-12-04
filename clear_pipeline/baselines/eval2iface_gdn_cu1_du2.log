@@ -1,0 +1,8 @@
+[gdn cu1_du2] test dir /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/data_input/test_csv_dl_udp_2iface
+  CPU cu  : F1_val=0.000 F1_oracle=0.740
+  CPU du0 : F1_val=0.000 F1_oracle=0.629
+  MEM cu  : F1_val=0.000 F1_oracle=0.717
+  MEM du0 : F1_val=0.000 F1_oracle=0.679
+  NET cu  : F1_val=0.000 F1_oracle=0.575
+  NET du0 : F1_val=0.059 F1_oracle=0.941
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/gdn_native_2iface_cu1_du2_results.json

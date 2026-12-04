@@ -1,0 +1,6 @@
+[vaelstm cu2_du3du4du5] test dir /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/data_input/test_csv_portflap_11gb_marked
+  FLAP cu  : F1_val=0.630 F1_oracle=0.885
+  FLAP du0 : F1_val=0.646 F1_oracle=0.805
+  FLAP du1 : F1_val=0.639 F1_oracle=0.950
+  FLAP du2 : F1_val=0.643 F1_oracle=0.878
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/vaelstm_native_2iface_flap_cu2_du3du4du5_results.json

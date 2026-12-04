@@ -1,0 +1,11 @@
+[vaelstm cu0_du0du1] test dir /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/data_input/test_csv_dl_udp_2iface
+  CPU cu  : F1_val=0.000 F1_oracle=0.994
+  CPU du0 : F1_val=0.000 F1_oracle=0.957
+  CPU du1 : F1_val=0.000 F1_oracle=0.821
+  MEM cu  : F1_val=0.987 F1_oracle=0.991
+  MEM du0 : F1_val=0.980 F1_oracle=0.993
+  MEM du1 : F1_val=0.992 F1_oracle=0.992
+  NET cu  : F1_val=0.000 F1_oracle=0.909
+  NET du0 : F1_val=0.000 F1_oracle=0.991
+  NET du1 : F1_val=0.000 F1_oracle=0.990
+ALL DONE -- saved /home/cs26mtech02007/Rohit_data_modeling-2/clear_pipeline/baselines/vaelstm_native_2iface_cu0_du0du1_results.json
